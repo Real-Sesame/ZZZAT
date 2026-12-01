@@ -76,6 +76,8 @@ function stagesOf(modeId) {
   const b = (m.buffs || []).find(x => x.id === (state.buffs[m.id] || (m.buffs[0] || {}).id));
   return m.stages.map(s => ({ ...s, favor: { specs: [...((s.favor || {}).specs || []), ...(b ? b.favor.specs : [])], attrs: [...((s.favor || {}).attrs || []), ...(b ? b.favor.attrs : [])] } }));
 }
+const isStale = m => !!(m && m.end && Date.now() > new Date(m.end + 'T05:00:00+08:00').getTime());
+const modeBadge = m => m.id === 'free' ? '' : `${m.auto ? '<span class="chip ok" title="공개 게임 데이터에서 자동 갱신">자동 갱신</span>' : ''}${isStale(m) ? '<span class="chip bad" title="데이터 기간이 지났습니다. 다음 자동 갱신(하루 두 번) 전까지는 자유 편성을 쓰세요.">기간 지남 · 갱신 대기</span>' : ''}`;
 const wr = s => `${(s.weak || []).length ? `<span class="wk">약점 ${attrs(s.weak)}</span>` : ''}${(s.resist || []).length ? `<span class="rs">저항 ${attrs(s.resist)}</span>` : ''}`;
 
 // ---------- 홈 ----------
@@ -84,7 +86,7 @@ views.home = () => {
   const top = teams.list.filter(t => t.top);
   return `
   <div class="hero">
-    <span class="chip acc">${esc(meta.gameVersion)} 버전 · 데이터 ${esc(characters.updated || meta.updated)}</span>
+    <span class="chip acc">${esc(contents.live || meta.gameVersion)} 버전 · 자동 갱신 ${esc(contents.updated || characters.updated || meta.updated)}</span>
     <h1>보유 에이전트만 체크하면<br><em>강습전 · 시유 3파티</em>를 한 번에</h1>
     <p class="note" style="margin:0">젠레스 존 제로 엔드 콘텐츠 자동 편성 · 추가 능력 발동 체크 · 약점 속성 · 에이전트 도감</p>
     <div class="row"><a class="btn primary" href="${href('builder')}" data-link>⚡ 자동 편성</a><a class="btn" href="${href('content')}" data-link>이번 콘텐츠 보기</a></div>
@@ -93,7 +95,7 @@ views.home = () => {
   <div class="sec-h"><h2>지금 진행 중인 콘텐츠</h2><a class="btn sm" href="${href('content')}" data-link>자세히</a></div>
   <div class="grid two">${MODES.filter(m => m.id !== 'free').map(m => `
     <a class="card mode-card" href="${href('builder?mode=' + m.id)}" data-link>
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(m.name)}</h3><span class="note">${esc(m.period)} · ${esc(m.version)}</span></div>
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(m.name)} ${modeBadge(m)}</h3><span class="note">${esc(m.period)} · ${esc(m.version)}</span></div>
       <ol class="stage-mini">${m.stages.map(s => `<li><b>${esc(s.name)}</b><span class="chips">${wr(s)}</span></li>`).join('')}</ol>
       <span class="btn sm primary">이 콘텐츠로 3파티 짜기 →</span>
     </a>`).join('')}</div>
@@ -143,7 +145,7 @@ views.builder = (q) => {
   <div class="page-h"><h1>파티 편성</h1><p>보유 에이전트로 겹치지 않는 1~3파티를 짭니다. 추가 능력이 켜지는지, 딜러 + 격파 + 보조(또는 이상 2명 무질서) 구성인지, 방마다 약점 · 저항 · 버프가 맞는지로 점수를 매깁니다.</p></div>
   <div class="card filters">
     <div class="seg" id="b-mode" role="tablist" aria-label="콘텐츠">${MODES.map(x => `<button data-v="${x.id}" aria-pressed="${x.id === state.mode}">${esc(x.name)}</button>`).join('')}</div>
-    <span class="note" id="b-mode-info">${m.period ? `${esc(m.period)} · ${esc(m.version)}` : ''}</span>
+    <span class="note" id="b-mode-info">${m.period ? `${esc(m.period)} · ${esc(m.version)}` : ''}</span>${modeBadge(m)}
     ${m.buffs ? `<select id="b-buff" aria-label="강습전 버프">${m.buffs.map(b => `<option value="${b.id}" ${(state.buffs[m.id] || m.buffs[0].id) === b.id ? 'selected' : ''}>버프: ${esc(b.name)}</option>`).join('')}</select>` : ''}
   </div>
   <div class="card filters">
@@ -271,9 +273,9 @@ function suggest(stage, n = 6) {
     .sort((a, b) => b.s - a.s).slice(0, n).map(x => x.c);
 }
 views.content = () => `
-  <div class="page-h"><h1>엔드 콘텐츠 ${conf('community')}</h1><p>지금 진행 중인 위험한 강습전 · 시유 방어전의 방별 보스 · 약점 · 저항 · 버프를 한 화면에. 각 방에 맞는 딜러 후보는 약점 · 버프 기준 추정입니다.</p></div>
+  <div class="page-h"><h1>엔드 콘텐츠</h1><p>지금 진행 중인 위험한 강습전 · 시유 방어전의 방별 보스 · 약점 · 저항 · 버프를 한 화면에. 공개 게임 데이터에서 하루 두 번 자동으로 갱신되며(${esc(contents.updated || '-')}), 각 방에 맞는 딜러 후보는 약점 · 버프 기준 추정입니다.</p></div>
   ${MODES.filter(m => m.id !== 'free').map(m => `
-  <div class="sec-h"><h2>${esc(m.name)}</h2><a class="btn sm primary" href="${href('builder?mode=' + m.id)}" data-link>이 콘텐츠로 편성</a></div>
+  <div class="sec-h"><h2>${esc(m.name)} ${modeBadge(m)}</h2><a class="btn sm primary" href="${href('builder?mode=' + m.id)}" data-link>이 콘텐츠로 편성</a></div>
   <p class="note" style="margin:-6px 0 0">${esc(m.period)} · ${esc(m.version)} — ${esc(m.rule)}</p>
   ${m.buffs ? `<div class="card"><h3>선택 버프 (모든 방에 공통 적용)</h3><ul class="plain">${m.buffs.map(b => `<li><b>${esc(b.name)}</b> <span class="note">${esc(b.desc)}</span></li>`).join('')}</ul></div>` : ''}
   <div class="grid three">${m.stages.map((s, i) => `<div class="card stage">
@@ -287,7 +289,7 @@ views.content = () => `
   </div>`).join('')}</div>
   ${m.extra ? `<div class="card"><b>${esc(m.extra.name)}</b> <span class="chips" style="display:inline-flex">${wr(m.extra)}</span> <span class="note">${esc(m.extra.tip || '')}</span></div>` : ''}
   <p class="note">출처: ${srcLinks(m.sources)}</p>`).join('')}
-  <div class="card notice">ⓘ 기간이 바뀌면 <code>src/data/contents.json</code>의 보스 · 약점 · 저항 · 버프만 고치면 편성 화면에 바로 반영됩니다. 데이터가 늦으면 파티 편성의 <b>자유 편성</b>에서 약점 · 저항을 직접 고르세요.</div>`;
+  <div class="card notice">ⓘ 새 기간이 시작되면(04:00 교체) 그날 06:17 또는 18:17 자동 갱신 때 반영됩니다. 그 사이에 '기간 지남' 표시가 보이면 파티 편성의 <b>자유 편성</b>에서 약점 · 저항을 직접 고르세요. 보스 이름 · 버프 문구는 데이터 원문(한국어가 없으면 영어)입니다.</div>`;
 
 // ---------- 에이전트 ----------
 let chFilter = { spec: '', attr: '', rank: '', faction: '', q: '' };
@@ -432,7 +434,7 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; themeBtn.te
 let theme = 'dark'; try { theme = localStorage.getItem('zzzat-theme') || 'dark'; } catch (e) { /* 무시 */ }
 applyTheme(theme);
 themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(theme); try { localStorage.setItem('zzzat-theme', theme); } catch (e) { /* 무시 */ } });
-$('#foot-ver').textContent = `데이터 v${meta.dataVersion} · 에이전트 ${characters.updated || meta.updated} · 콘텐츠 ${meta.updated}`;
+$('#foot-ver').textContent = `자동 갱신 · 에이전트 ${characters.updated || meta.updated} · 콘텐츠 ${contents.updated || meta.updated}`;
 
 route(true);
 loadImages().then(() => route(true));

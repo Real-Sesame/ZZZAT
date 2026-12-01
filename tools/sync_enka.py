@@ -36,6 +36,22 @@ SLUG = {"Soldier 0 - Anby": "anby0", "Starlight - Billy": "billy-starlight", "Or
         "Nangong Yu": "nangongyu", "Soldier 11": "soldier11", "Jane": "jane"}
 
 report = {"new": [], "changed": [], "warn": [], "noimg": []}
+LIVE = None
+ZZZBP = "https://raw.githubusercontent.com/LoTwT/zzzbp/main/"
+
+
+def max_ver(cs):
+    vs = [c.get("ver", "") for c in cs if re.match(r"^\d+\.\d+$", str(c.get("ver", "")))]
+    return max(vs, key=lambda v: tuple(map(int, v.split(".")))) if vs else "?"
+
+
+def live_version():
+    try:
+        v = json.loads(get("https://static.nanoka.cc/manifest.json"))["zzz"]["live"]
+        m = re.match(r"^(\d+\.\d+)", str(v))
+        return m.group(1) if m else None
+    except Exception:
+        return None
 
 
 def get(url, binary=False, retries=2):
@@ -106,6 +122,14 @@ def save_icon(cid, icon_name):
             src = ("enka", get(ICON.format(icon_name), binary=True))
         except Exception:
             src = None
+    if not src and not OFFLINE and icon_name:
+        # 예비: zzzbp 저장소의 게임 아이콘(얼굴 자른 판). 폴더 이름이 바뀌어도 catalog.json에서 읽음
+        try:
+            rev = json.loads(get(ZZZBP + "shared/agents/catalog.json"))["imageAssets"]["revision"]
+            n = icon_name.replace("IconRoleCircle", "")
+            src = ("zzzbp", get(ZZZBP + f"public/images/agents/{rev}/IconRoleCrop{n}.webp", binary=True))
+        except Exception:
+            src = None
     if not src:
         return None
     try:
@@ -125,6 +149,8 @@ def save_icon(cid, icon_name):
 
 
 def main():
+    global LIVE
+    LIVE = None if OFFLINE else live_version()
     chp = os.path.join(DATA, "characters.json")
     ch = json.load(open(chp, encoding="utf-8")) if os.path.exists(chp) else {"list": []}
     old = {c["gid"]: c for c in ch["list"] if "gid" in c}
@@ -197,6 +223,9 @@ def main():
                 c[k] = prev[k]
         if not prev:
             c["auto"] = True
+            c["ver"] = LIVE or max_ver(old.values())  # 새 에이전트 = 지금 라이브 버전 출시로 봄
+            if c["rank"] == "S":
+                c["limited"] = True  # 상시 S급은 출시 초기 6명뿐이라 새 S급은 한정으로 봄
             report["new"].append(f"{nm_ko} ({nm_en}, {c['rank']}급 {spec} · {attr} · {faction})")
         elif prev.get("auto"):
             c["auto"] = True

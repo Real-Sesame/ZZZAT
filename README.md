@@ -22,7 +22,7 @@
 ```
 src/data/meta.json          속성 · 특성 · 진영 이름 · 출처 · 버전
 src/data/characters.json    에이전트(자동 갱신) + 사람이 넣는 ver · tier · limited
-src/data/contents.json      강습전 · 시유 방(보스 · 약점 · 저항 · 버프)  ← 2주마다 여기만 고치면 됨
+src/data/contents.json      강습전 · 시유 방(보스 · 약점 · 저항 · 버프 · 기간) — 자동 갱신
 src/data/teams.json         추천 3인 편성
 src/data/guide.json         가이드
 src/data/builder-rules.json 자동 편성 점수표
@@ -30,22 +30,27 @@ src/data/builder-rules.json 자동 편성 점수표
 - 필드 설명은 `docs/SCHEMA.md`. 고친 뒤 `npm run check`로 참조 오류를 확인합니다(배포 때도 자동 점검, 오류가 있으면 배포가 멈춤).
 
 ## 자동 갱신 (공개 게임 데이터)
-`게임 데이터 자동 갱신` 워크플로(`.github/workflows/sync.yml`)가 **하루 두 번(06:17 · 18:17)** 돌고, **Actions → 게임 데이터 자동 갱신 → Run workflow**로 바로 돌릴 수도 있습니다.
+`게임 데이터 자동 갱신` 워크플로(`.github/workflows/sync.yml`)가 **하루 두 번(06:17 · 18:17, 한국 시간)** 돌고, **Actions → 게임 데이터 자동 갱신 → Run workflow**로 바로 돌릴 수도 있습니다.
 
-| 하는 일 | 내용 |
-|---|---|
-| 에이전트 목록 | [EnkaNetwork/API-docs](https://github.com/EnkaNetwork/API-docs)의 `store/zzz`에서 이름(한국어) · 등급 · 특성 · 속성을, `tooltip-data/zzz/KR·EN`에서 추가 능력 이름 · 조건 · 효과를 읽어 `characters.json`을 고침 |
-| 진영 | [ZenlessAssetScrape](https://github.com/seriaati/ZenlessAssetScrape)의 `agent_data.json` |
-| 새 에이전트 | `"auto": true`로 자동 추가 → 편성 · 도감에 바로 나옴('자동 추가' 배지). `ver`만 채우고 `auto`를 지우면 됨 |
-| 아이콘 | `assets-src/manual/<id>.png`(직접 넣기) → EnkaNetwork 원형 아이콘 순서로 받아 256px WebP로 편집 |
-| 마무리 | 데이터 점검 → 바뀌었으면 커밋 · 재배포 → **`[자동] 데이터 검토 필요` 이슈** 갱신(검토할 게 없으면 자동으로 닫힘) |
+| 항목 | 자동 | 출처 |
+|---|---|---|
+| 에이전트 목록 · 이름 · 등급 · 특성 · 속성 · 추가 능력(조건 · 효과) | ✅ | [EnkaNetwork/API-docs](https://github.com/EnkaNetwork/API-docs) `store/zzz` · `tooltip-data/zzz/KR·EN` |
+| 진영 | ✅ | [ZenlessAssetScrape](https://github.com/seriaati/ZenlessAssetScrape) `agent_data.json` |
+| 새 에이전트(출시 버전 · 한정 여부 포함) | ✅ | 위와 같음. 출시 버전은 nanoka 라이브 버전, 새 S급은 한정 |
+| 아이콘 | ✅ | `assets-src/manual/<id>.png`(직접 넣기) → EnkaNetwork 원형 아이콘 → zzzbp 저장소 아이콘 |
+| **강습전 · 시유 기간 · 보스 · 약점 · 저항 · 버프 · 역경 모드** | ✅ | 1순위 nanoka(`static.nanoka.cc`, 한국어 → 영어) · 2순위 npm `@randomplay/data` + [ShiyuStats](https://github.com/LvlUrArti/ShiyuStats) 기간표 |
+| 버프가 유리하게 보는 특성 · 속성, 속성 이상이 약한 보스 | ✅ | 위 버프 · 기믹 문장에서 자동 판별 |
+| 게임 버전 표시 · 갱신 날짜 | ✅ | 위 데이터 |
+| 추천 편성(`teams.json`) · 진영 한국어 이름(`meta.json`) · `tier` | ✋ 사람 | 공개 데이터에 없음. 없어도 자동 편성은 동작 |
 
-- 콘텐츠(강습전 · 시유) 보스 · 버프는 공개 데이터에 없어 **수동**입니다. 새 기간이 시작되면 `contents.json`을 고치거나, 그 전까지는 편성 화면의 **자유 편성**에서 약점 · 저항을 직접 고르세요.
-- 내 컴퓨터에서 받은 데이터로만 다시 만들 땐 `python3 tools/sync_enka.py --offline`(캐시 `tools/.cache` 사용).
+- 바뀌면 커밋 → 사이트 재배포 → 새 에이전트 · 경고가 있으면 **`[자동] 데이터 검토 필요` 이슈**가 열리고, 없으면 자동으로 닫힙니다. 실행 결과는 Actions 실행 화면의 요약에도 나옵니다.
+- 콘텐츠 출처가 모두 실패하면 기존 데이터를 그대로 두고, 기간이 지난 콘텐츠에는 화면에 **'기간 지남 · 갱신 대기'** 표시가 붙습니다(그동안은 자유 편성).
+- `main`이 아닌 브랜치에서 Run workflow를 누르면 그 브랜치에만 커밋하고 배포 · 이슈는 건너뜁니다(시험용).
+- 내 컴퓨터: `python3 tools/sync_enka.py`(`--offline`이면 캐시만), `python3 tools/sync_contents.py`(`--npm`이면 2순위만).
 
 ## 데이터 기준
 - 에이전트: 3.3 버전까지 62명(2026-12-01 공개 데이터 기준). 클라렛 · 록시 · 세베리안 · 피닉스 아이콘은 첫 자동 갱신 때 받습니다(그 전엔 이니셜).
-- 콘텐츠: 위험한 강습전 3.3 3기(11/20 ~ 12/04), 시유 방어전 5방어선 3.3 3기(11/27 ~ 12/11). 보스 이름은 공략 사이트 영문 표기.
+- 콘텐츠: 지금 기간을 자동으로 받습니다(이 PR 시점: 강습전 3.3.3 11/20 ~ 12/02, 시유 5방어선 3.3.3 11/27 ~ 12/11). 보스 이름 · 버프 문구는 데이터 원문이라 한국어가 없으면 영어로 나옵니다.
 - 진영 한국어 표기 중 일부(스타즈 오브 리라 · 스푸크 섁 · 망상 엔젤 · 다야트 맹약)는 인게임 표기와 다를 수 있습니다(`meta.json`에서 이름만 고치면 됨).
 - 전투력은 등급 · 출시 버전 기준 추정입니다. 에이전트에 `tier`를 넣으면 그 값을 씁니다.
 

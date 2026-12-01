@@ -5,7 +5,7 @@
   "dataVersion": "0.1.0",
   "gameVersion": "3.3",
   "updated": "2026-12-01",
-  "dataBasis": "에이전트 이름 · 등급 · 특성 · 속성 · 추가 능력은 공개 게임 데이터(EnkaNetwork) 기준으로 자동 갱신됩니다. 콘텐츠 보스 · 약점 · 버프는 3.3 버전 기준이며, 새 기간이 시작되면 src/data/contents.json만 고치면 됩니다.",
+  "dataBasis": "에이전트(이름 · 등급 · 특성 · 속성 · 진영 · 추가 능력 · 아이콘)와 엔드 콘텐츠(강습전 · 시유 방의 보스 · 약점 · 저항 · 버프 · 기간)는 공개 게임 데이터에서 하루 두 번 자동으로 갱신됩니다. 추천 편성과 진영 한국어 이름만 사람이 고칩니다.",
   "labels": {
     "spec": {
       "attack": "강공",
@@ -46,13 +46,55 @@
     }
   },
   "attrs": [
-    { "id": "physical", "name": "물리", "color": "#e8b931", "icon": "IconPhysical", "anomaly": "강타" },
-    { "id": "fire", "name": "불", "color": "#ff5a2e", "icon": "IconFire", "anomaly": "연소" },
-    { "id": "ice", "name": "얼음", "color": "#4cc6f2", "icon": "IconIce", "anomaly": "동결 · 쇄빙" },
-    { "id": "electric", "name": "전기", "color": "#4d8dff", "icon": "IconElectric", "anomaly": "감전" },
-    { "id": "ether", "name": "에테르", "color": "#f05ac8", "icon": "IconEther", "anomaly": "침식" },
-    { "id": "wind", "name": "바람", "color": "#3fd6a0", "icon": "IconWind", "anomaly": "바람 속성 이상" },
-    { "id": "lumen", "name": "루멘", "color": "#ffe27a", "icon": "IconLumiflux", "anomaly": "루멘 속성 이상" }
+    {
+      "id": "physical",
+      "name": "물리",
+      "color": "#e8b931",
+      "icon": "IconPhysical",
+      "anomaly": "강타"
+    },
+    {
+      "id": "fire",
+      "name": "불",
+      "color": "#ff5a2e",
+      "icon": "IconFire",
+      "anomaly": "연소"
+    },
+    {
+      "id": "ice",
+      "name": "얼음",
+      "color": "#4cc6f2",
+      "icon": "IconIce",
+      "anomaly": "동결 · 쇄빙"
+    },
+    {
+      "id": "electric",
+      "name": "전기",
+      "color": "#4d8dff",
+      "icon": "IconElectric",
+      "anomaly": "감전"
+    },
+    {
+      "id": "ether",
+      "name": "에테르",
+      "color": "#f05ac8",
+      "icon": "IconEther",
+      "anomaly": "침식"
+    },
+    {
+      "id": "wind",
+      "name": "바람",
+      "color": "#3fd6a0",
+      "icon": "IconWind",
+      "anomaly": "바람 속성 이상"
+    },
+    {
+      "id": "lumen",
+      "name": "루멘",
+      "color": "#ffe27a",
+      "icon": "IconLumiflux",
+      "anomaly": "루멘 속성 이상"
+    }
   ],
   "subAttrs": {
     "frost": "서리(얼음 취급)",
@@ -60,32 +102,138 @@
     "honed": "특수 물리"
   },
   "factions": [
-    { "id": "cunning", "name": "교활한 토끼굴", "en": "Cunning Hares" },
-    { "id": "victoria", "name": "빅토리아 하우스키핑", "en": "Victoria Housekeeping Co." },
-    { "id": "belobog", "name": "벨로보그 중공업", "en": "Belobog Heavy Industries" },
-    { "id": "calydon", "name": "칼리돈의 아들", "en": "Sons of Calydon" },
-    { "id": "section6", "name": "대공동 6과", "en": "Hollow Special Operations Section 6" },
-    { "id": "publicsec", "name": "치안국", "en": "New Eridu Public Security" },
-    { "id": "obol", "name": "오볼루스 소대", "en": "Obol Squad" },
-    { "id": "lyra", "name": "스타즈 오브 리라", "en": "Stars of Lyra" },
-    { "id": "mockingbird", "name": "모킹버드", "en": "Mockingbird" },
-    { "id": "yunkui", "name": "운규산", "en": "Yunkui Summit" },
-    { "id": "spook", "name": "스푸크 섁", "en": "Spook Shack" },
-    { "id": "krampus", "name": "크람푸스의 검은 가지", "en": "Krampus Compliance Authority" },
-    { "id": "angels", "name": "망상 엔젤", "en": "Angels of Delusion" },
-    { "id": "phaethon", "name": "파에톤", "en": "Phaethon" },
-    { "id": "roscaelifer", "name": "로스캘리퍼", "en": "Roscaelifer" },
-    { "id": "dayat", "name": "다야트 맹약", "en": "Covenant of Dayat" },
-    { "id": "unknown", "name": "미확인", "en": "Unknown" }
+    {
+      "id": "cunning",
+      "name": "교활한 토끼굴",
+      "en": "Cunning Hares"
+    },
+    {
+      "id": "victoria",
+      "name": "빅토리아 하우스키핑",
+      "en": "Victoria Housekeeping Co."
+    },
+    {
+      "id": "belobog",
+      "name": "벨로보그 중공업",
+      "en": "Belobog Heavy Industries"
+    },
+    {
+      "id": "calydon",
+      "name": "칼리돈의 아들",
+      "en": "Sons of Calydon"
+    },
+    {
+      "id": "section6",
+      "name": "대공동 6과",
+      "en": "Hollow Special Operations Section 6"
+    },
+    {
+      "id": "publicsec",
+      "name": "치안국",
+      "en": "New Eridu Public Security"
+    },
+    {
+      "id": "obol",
+      "name": "오볼루스 소대",
+      "en": "Obol Squad"
+    },
+    {
+      "id": "lyra",
+      "name": "스타즈 오브 리라",
+      "en": "Stars of Lyra"
+    },
+    {
+      "id": "mockingbird",
+      "name": "모킹버드",
+      "en": "Mockingbird"
+    },
+    {
+      "id": "yunkui",
+      "name": "운규산",
+      "en": "Yunkui Summit"
+    },
+    {
+      "id": "spook",
+      "name": "스푸크 섁",
+      "en": "Spook Shack"
+    },
+    {
+      "id": "krampus",
+      "name": "크람푸스의 검은 가지",
+      "en": "Krampus Compliance Authority"
+    },
+    {
+      "id": "angels",
+      "name": "망상 엔젤",
+      "en": "Angels of Delusion"
+    },
+    {
+      "id": "phaethon",
+      "name": "파에톤",
+      "en": "Phaethon"
+    },
+    {
+      "id": "roscaelifer",
+      "name": "로스캘리퍼",
+      "en": "Roscaelifer"
+    },
+    {
+      "id": "dayat",
+      "name": "다야트 맹약",
+      "en": "Covenant of Dayat"
+    },
+    {
+      "id": "unknown",
+      "name": "미확인",
+      "en": "Unknown"
+    }
   ],
   "factionNote": "진영 한국어 표기 중 일부(스타즈 오브 리라 · 스푸크 섁 · 망상 엔젤 · 다야트 맹약)는 인게임 표기와 다를 수 있습니다. meta.json에서 이름만 고치면 됩니다.",
   "sources": [
-    { "id": "enka", "name": "EnkaNetwork 공개 게임 데이터", "url": "https://github.com/EnkaNetwork/API-docs" },
-    { "id": "scrape", "name": "ZenlessAssetScrape (진영)", "url": "https://github.com/seriaati/ZenlessAssetScrape" },
-    { "id": "labz", "name": "ZZZ Team Forge (콘텐츠 보스 · 버프 정리)", "url": "https://labz55.com/zzzteamforge/en/deadly-assault" },
-    { "id": "game8", "name": "Game8 Deadly Assault", "url": "https://game8.co/games/Zenless-Zone-Zero/archives/489103" },
-    { "id": "hoyo", "name": "호요버스 3.3 버전 안내", "url": "https://www.hoyoverse.com/ko-kr/news/166759" },
-    { "id": "yt-33", "name": "3.3 위험한 강습전 공략 영상", "url": "https://www.youtube.com/watch?v=SBfOBtcl_KE" },
-    { "id": "community", "name": "국내 커뮤니티 정리", "url": "https://arca.live/b/zenlesszonezero" }
+    {
+      "id": "enka",
+      "name": "EnkaNetwork 공개 게임 데이터",
+      "url": "https://github.com/EnkaNetwork/API-docs"
+    },
+    {
+      "id": "scrape",
+      "name": "ZenlessAssetScrape (진영)",
+      "url": "https://github.com/seriaati/ZenlessAssetScrape"
+    },
+    {
+      "id": "labz",
+      "name": "ZZZ Team Forge (콘텐츠 보스 · 버프 정리)",
+      "url": "https://labz55.com/zzzteamforge/en/deadly-assault"
+    },
+    {
+      "id": "game8",
+      "name": "Game8 Deadly Assault",
+      "url": "https://game8.co/games/Zenless-Zone-Zero/archives/489103"
+    },
+    {
+      "id": "hoyo",
+      "name": "호요버스 3.3 버전 안내",
+      "url": "https://www.hoyoverse.com/ko-kr/news/166759"
+    },
+    {
+      "id": "yt-33",
+      "name": "3.3 위험한 강습전 공략 영상",
+      "url": "https://www.youtube.com/watch?v=SBfOBtcl_KE"
+    },
+    {
+      "id": "community",
+      "name": "국내 커뮤니티 정리",
+      "url": "https://arca.live/b/zenlesszonezero"
+    },
+    {
+      "id": "nanoka",
+      "name": "nanoka 공개 게임 데이터 (강습전 · 시유)",
+      "url": "https://static.nanoka.cc"
+    },
+    {
+      "id": "npm-data",
+      "name": "@randomplay/data (nanoka 데이터 묶음) + ShiyuStats 기간표",
+      "url": "https://www.npmjs.com/package/@randomplay/data"
+    }
   ]
 }

@@ -34,7 +34,7 @@
 - `stages[]`(방 3개, 순서대로 1~3파티): `name` · `weak[]` 약점 · `resist[]` 저항 · `favor{specs, attrs}` 버프가 유리하게 보는 특성 · 속성 · `avoid{specs}` 불리한 특성 · `buff` `tip` 설명
 - `extra`: 역경 모드처럼 따로 도는 1파티 보스(표시만)
 
-기간이 바뀌면 이 파일의 `stages`만 고치면 편성 · 콘텐츠 화면에 바로 반영된다.
+`deadly` · `shiyu`는 `tools/sync_contents.py`가 하루 두 번 통째로 다시 쓴다(`auto: true`, `start` · `end`, `source`). `rule`(설명 문장)만 유지되고, `free`는 손대지 않는다. 손으로 고쳐도 다음 갱신 때 덮어쓰이니 고칠 게 있으면 스크립트의 판별 낱말(SPEC_WORDS · ATTR_WORDS)을 고친다.
 
 ## teams.json
 `members`(3명, 첫 번째가 메인) · `swaps[{out,in}]` · `top`(홈 노출) · `note` · `confidence` · `sources`. 자동 편성에서 일치하면 가점.
