@@ -4,6 +4,7 @@
 const ROLE = { attack: 'dps', anomaly: 'dps', rupture: 'dps', armorer: 'dps', stun: 'stun', support: 'support', defense: 'support' };
 export const roleOf = u => ROLE[u.spec] || 'support';
 
+const phaseNum = v => { const m = String(v || '').match(/(\d+)\.(\d+)(?:\.(\d+))?/); return m ? +m[1] * 10000 + +m[2] * 100 + +(m[3] || 0) : 0; };
 const verNum = v => { const m = String(v || '').match(/(\d+)\.(\d+)/); return m ? +m[1] + +m[2] / 10 : 0; };
 export function power(u, P) {
   if (u.tier && P.tier[u.tier] != null) return P.tier[u.tier];
@@ -38,37 +39,37 @@ function pickMain(team, fixedMain, P) {
 }
 
 
-// ---- 실전 데이터 · 돌파 반영: 추정 점수(h)와 실전 통계를 '기대 점수(0~100+)' 하나로 합침 ----
-// team: 에이전트 객체 3개(첫 번째가 메인), d: 이 방 실전 통계(없으면 null), o: 전체 인기 통계, dupes: {id: 돌파 0~6}
+// ---- 실전 데이터 · 돌파 · 엔진 반영: 추정 점수(h)와 실전 통계를 '기대 점수(이 방 상위 조합 = 100)' 하나로 합침 ----
+// team: 에이전트 객체 3개(첫 번째가 메인), d: 이 방 실전 통계, o: 전체(최신) 인기 통계
+// ctx.mult: {gid: 배율} — 돌파 · 엔진 보정(1 = 평균 유저), ctx.newest: 이 방 과거 기록 중 최신 버전(숫자)
 export const teamKey = gids => { const [a, b, c] = gids.slice().sort((x, y) => x - y); return a * 1e8 + b * 1e4 + c; };
-export function combine(h, team, d, o, dupes, D) {
-  const ms = u => Math.max(0, Math.min(6, +(dupes && dupes[u.id]) || 0));
-  const lim = team.filter(u => u.rank === 'S' && u.limited);
-  const m1ok = lim.length > 0 && lim.every(u => ms(u) >= 1);
-  let mind = 0;
-  team.forEach((u, i) => { const extra = u.rank === 'S' ? Math.max(0, ms(u) - 1) : (ms(u) >= 6 ? 1 : 0); mind += extra * (i === 0 ? D.mindMain : D.mindSub); });
-  mind = Math.min(D.mindCap, mind);
-  const main = team[0];
-  const m0pen = main.rank === 'S' && main.limited && ms(main) === 0 ? D.m0Main : 1;
+export function combine(h, team, d, o, ctx, D) {
+  const mult = ctx.mult || {};
+  let m = 1;
+  team.forEach((u, i) => { const f = mult[u.gid] || 1; m *= 1 + (i === 0 ? D.wMain : D.wSub) * (f - 1); });
   const pop = x => Math.min(D.popMax, D.popK * Math.log(1 + (x || 0)));
+  const est = Math.max(0, h) / D.heurScale * D.heurCap;
+  const blend = (base, x) => { const trust = Math.min(1, Math.max(x.app || 0, x.app1 || 0) / D.trustApp); return [trust * base + (1 - trust) * Math.max(est, base * D.lowSampleFloor), trust]; };
   if (d) {
-    const rel = m1ok && d.rel1 > 0 ? d.rel1 : d.rel || d.rel1;
-    const base = 100 * rel * (D.confBase + (1 - D.confBase) * (d.conf ?? 1)) * (m1ok ? 1 : m0pen);
-    // 사용률이 낮은 조합(표본이 적음)은 실전 점수를 덜 믿고 추정 점수 쪽으로 당김
-    const trust = Math.min(1, Math.max(d.app || 0, d.app1 || 0) / D.trustApp);
-    const est = Math.max(0, h) / D.heurScale * D.heurCap;
-    const s = trust * (base + pop(m1ok ? Math.max(d.app1, d.app) : d.app)) + (1 - trust) * Math.max(est, base * D.lowSampleFloor);
-    return { score: Math.round(s + mind + D.tiebreak * h), src: 'stage', m1: m1ok && d.rel1 > 0, mind, trust };
+    let rel = d.rel || d.rel1;
+    // 이 방 기록이 최신 기간보다 오래됐으면 최신 전체 통계와 섞음(메타 변화 반영). 최신 통계에 없으면 지금은 거의 안 쓰는 조합
+    if (ctx.stale) rel = o ? (1 - D.staleBlend) * rel + D.staleBlend * (o.rel || o.rel1) : rel * D.staleMissing;
+    const [v, trust] = blend(100 * rel * (D.confBase + (1 - D.confBase) * (d.conf ?? 1)) + pop(d.app), d);
+    return { score: Math.round(v * m + D.tiebreak * h), src: 'stage', mult: m, trust };
   }
-  if (o) {
-    const rel = m1ok && o.rel1 > 0 ? o.rel1 : o.rel || o.rel1;
-    const trust = Math.min(1, Math.max(o.app || 0, o.app1 || 0) / D.trustApp);
-    const base = 100 * rel * D.overallFactor * (m1ok ? 1 : m0pen) + pop(o.app) / 2;
-    const est = Math.max(0, h) / D.heurScale * D.heurCap;
-    return { score: Math.round(trust * base + (1 - trust) * Math.max(est, base * D.lowSampleFloor) + mind + D.tiebreak * h), src: 'overall', m1: m1ok && o.rel1 > 0, mind, trust };
+  if (o && !d) {
+    // 이 방 과거 기록이 이 에이전트 출시 전 기간뿐이면(그때는 쓸 수 없던 조합) 최신 전체 통계를 거의 그대로 믿음
+    const isNew = ctx.newest > 0 && team.some(u => verNum(u.ver) > ctx.newest);
+    const rel = o.rel || o.rel1;
+    const [v, trust] = blend(100 * rel * (isNew ? D.overallNew : D.overallFactor) + (isNew ? pop(o.app) : pop(o.app) / 2), o);
+    return { score: Math.round(v * m + D.tiebreak * h), src: 'overall', mult: m, trust, isNew };
   }
-  return { score: Math.round(Math.max(0, h) / D.heurScale * D.heurCap + mind / 2), src: 'heur', m1: false, mind };
+  return { score: Math.round(est * m), src: 'heur', mult: m };
 }
+
+// 화면용 배치: 1번 메인, 2번 격파, 그다음 딜러, 방어, 지원 순
+const SLOT = { stun: 0, attack: 1, anomaly: 1, rupture: 1, armorer: 1, defense: 2, support: 3 };
+export const arrange = (main, others) => [main, ...others.slice().sort((a, b) => (SLOT[a.spec] ?? 2) - (SLOT[b.spec] ?? 2))];
 
 // team: 에이전트 3명. ctx: { rules, stage: {weak, resist, favor, avoid}, presets, fixedMain, data, overall, dupes }
 export function scoreTeam(team, ctx) {
@@ -89,7 +90,11 @@ export function scoreTeam(team, ctx) {
   const anom = team.filter(u => u.spec === 'anomaly');
   let archetype = '';
   if (dps.length === 0) add(C.noDps, 'bad', 'noDps');
-  else if (dps.length >= 3) add(C.threeDps, 'bad', 'threeDps');
+  else if (dps.length >= 3) {
+    // 이상 3명(속성 2종 이상)은 무질서를 계속 돌리는 정식 조합(예: 레미엘 · 피닉스 · 벨리나)
+    if (anom.length === 3 && new Set(anom.map(u => u.attr)).size >= 2) { add(C.disorder, 'good', 'anomTrio'); archetype = 'disorder'; }
+    else add(C.threeDps, 'bad', 'threeDps');
+  }
   else if (dps.length === 2) {
     if (anom.length === 2) {
       if (anom[0].attr !== anom[1].attr) { add(C.disorder, 'good', 'disorder'); archetype = 'disorder'; }
@@ -148,17 +153,17 @@ export function scoreTeam(team, ctx) {
     if (variants.some(v => v.slice().sort().join() === ids)) { add(S.presetMatch, 'good', 'preset', p.name); break; }
   }
 
-  const ord = [main, ...allies];
+  const ord = arrange(main, allies);
   const k = teamKey(ord.map(u => u.gid));
   const d = ctx.data ? ctx.data.get(k) : null;
-  const o = !d && ctx.overall ? ctx.overall.get(k) : null;
-  const c = combine(score, ord, d || null, o || null, ctx.dupes, S.data);
+  const o = ctx.overall ? ctx.overall.get(k) : null;
+  const c = combine(score, ord, d || null, o || null, ctx, S.data);
   if (c.src === 'stage') reasons.unshift({ t: c.trust >= 0.5 ? 'good' : 'warn', k: c.trust >= 0.5 ? 'data' : 'dataLow', v: d });
-  else if (c.src === 'overall') reasons.unshift({ t: 'warn', k: 'dataAll', v: o });
+  else if (c.src === 'overall') reasons.unshift({ t: c.isNew ? 'good' : 'warn', k: c.isNew ? 'dataNew' : 'dataAll', v: o });
   else reasons.unshift({ t: 'warn', k: 'noData' });
-  if (c.m1) reasons.push({ t: 'good', k: 'm1' });
-  if (c.mind > 0) reasons.push({ t: 'good', k: 'mind', v: Math.round(c.mind) });
-  return { team: ord, main, score: c.score, heur: score, src: c.src, stat: d || o || null, reasons, abil, archetype };
+  if (c.src === 'stage' && ctx.stale) reasons.push({ t: o ? 'good' : 'warn', k: o ? 'staleMix' : 'staleGone', v: o });
+  if (Math.abs(c.mult - 1) >= 0.01) reasons.push({ t: c.mult > 1 ? 'good' : 'bad', k: 'mult', v: c.mult });
+  return { team: ord, main, score: c.score, heur: score, src: c.src, stat: d || o || null, mult: c.mult, reasons, abil, archetype };
 }
 
 // ---- 빠른 채점: 전체 조합(수만 개)을 숫자로만 채점하고, 상위 후보만 scoreTeam으로 자세히 다시 계산 ----
@@ -201,7 +206,10 @@ export function fastScore(X, t, ctx) {
   }
   let score = 0, arch = 0; // 1 disorder/anomaly/double (second dps counts)
   if (nd === 0) score += C.noDps;
-  else if (nd >= 3) score += C.threeDps;
+  else if (nd >= 3) {
+    if (anom[t[0]] && anom[t[1]] && anom[t[2]] && !(list[t[0]].attr === list[t[1]].attr && list[t[1]].attr === list[t[2]].attr)) { score += C.disorder; arch = 1; }
+    else score += C.threeDps;
+  }
   else if (nd === 2) {
     let a1 = -1, a2 = -1, allAtk = true, anyWant = false;
     for (let k = 0; k < 3; k++) { const i = t[k]; if (role[i] !== 0) continue; if (anom[i]) { if (a1 < 0) a1 = i; else a2 = i; } if (!atk[i]) allAtk = false; else if (wantAtk[i]) anyWant = true; }
@@ -240,11 +248,11 @@ export function fastScore(X, t, ctx) {
   const key = t.slice().sort((a, b) => a - b).join();
   if (X.preset.has(key)) score += S.presetMatch;
   // 메인을 맨 앞으로 놓고 실전 데이터 · 돌파 반영
-  const ord = [main, ...t.filter(i => i !== main)].map(i => list[i]);
+  const ord = arrange(list[main], t.filter(i => i !== main).map(i => list[i]));
   const k = teamKey(ord.map(u => u.gid));
   const d = ctx.data ? ctx.data.get(k) : null;
-  const o = !d && ctx.overall ? ctx.overall.get(k) : null;
-  return combine(score, ord, d || null, o || null, ctx.dupes, S.data).score;
+  const o = ctx.overall ? ctx.overall.get(k) : null;
+  return combine(score, ord, d || null, o || null, ctx, S.data).score;
 }
 
 // opts: { parties, stages[], fixedMains[], pinned[] (id 배열 또는 null) }
@@ -258,7 +266,7 @@ export function buildParties(data, ownedIds, opts = {}) {
   const toMap = list => { const m = new Map(); for (const t of list || []) if (t.ids && t.ids.length === 3) m.set(teamKey(t.ids), t); return m; };
   const dataMaps = (opts.usageStages || []).map(toMap);
   const overallMap = toMap(opts.usageOverall);
-  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '', data: dataMaps[i] || null, overall: overallMap, dupes: opts.dupes || {} });
+  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '', data: dataMaps[i] || null, overall: overallMap, mult: opts.mult || {}, newest: verNum((opts.stageNewest || [])[i] || ''), stale: phaseNum((opts.stageNewest || [])[i]) > 0 && phaseNum(opts.overallNewest) > phaseNum((opts.stageNewest || [])[i]) });
 
   const parties = Array(N).fill(null);
   const used = new Set();

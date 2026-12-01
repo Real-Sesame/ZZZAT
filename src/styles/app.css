@@ -296,3 +296,14 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); colo
 .pop-mini .row { gap: 4px; }
 .pop-mini .pf.xs { width: 34px; }
 .pop-none { margin: 0; }
+
+.train { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); margin-top: 10px; }
+.tr { display: grid; grid-template-columns: 40px 72px 1fr 1.6fr 44px; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 10px; background: var(--surface-2); font-size: 13px; }
+.tr b { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr select { min-height: 32px; padding: 2px 6px; font-size: 12px; min-width: 0; }
+.tr .up { color: var(--good); font-weight: 800; } .tr .down { color: var(--bad); font-weight: 800; }
+.roster small { color: var(--gold); font-weight: 800; }
+.slot.gear { color: var(--gold); }
+@media (max-width: 760px) { .train { grid-template-columns: 1fr; } }
+.reasons .chip, .alts .alt { white-space: normal; text-align: left; }
+.party { min-width: 0; overflow-wrap: anywhere; }

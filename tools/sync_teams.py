@@ -24,6 +24,7 @@ MAX_PHASES = 15        # 최근 몇 개 기간까지 볼지
 DECAY = 0.8            # 한 기간 오래될수록 가중치 × 0.8
 MIN_APP_FOR_MAX = 0.5  # 기준(상위) 점수는 사용률 0.5% 이상 조합 중에서
 KEEP = 160             # 방마다 저장할 조합 수
+ENKA = "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/zzz/"
 lines = []
 
 
@@ -142,11 +143,43 @@ def build(versions, slugs, contents, fetch):
                 same = [(lab, rows) for lab, idx, boss, rows in per[mode] if target and norm(boss) == target and idx == i]
                 recs = same or recs
             matched = sorted({lab for lab, _ in recs}, key=label_key, reverse=True)
-            stages.append({"nameEn": st.get("nameEn", ""), "matched": matched, "teams": aggregate(recs, slug2gid, newest) if recs else []})
+            stages.append({"nameEn": st.get("nameEn", ""), "matched": matched, "newest": matched[0] if matched else "", "teams": aggregate(recs, slug2gid, newest) if recs else []})
             if not recs:
                 lines.append(f"- {key} {i + 1}번 '{st.get('nameEn') or st.get('name')}': 과거 기록 없음 → 전체 인기 조합으로 대신")
         res["stages"][mode] = stages
+    res["agents"] = agent_builds(sorted({l for m in res["phases"].values() for l in m}, key=label_key, reverse=True), slug2gid, fetch)
     return res
+
+
+def agent_builds(labels, slug2gid, fetch):
+    """캐릭터별 엔진(사용률 · 평균 점수)과 돌파별 평균 점수. 최신 기간 우선, 없는 캐릭터는 이전 기간에서."""
+    try:
+        weapons = fetch(ENKA + "weapons.json")
+        locs = fetch(ENKA + "locs.json")
+        en2ko = {locs["en"].get(v.get("ItemName"), ""): (locs["ko"].get(v.get("ItemName"), ""), v.get("Rarity")) for v in weapons.values()}
+    except Exception:
+        en2ko = {}
+    out = {}
+    for label in labels[:3]:
+        try:
+            rows = fetch(f"{HF}{label}/builds.json")
+        except Exception:
+            continue
+        for r in rows if isinstance(rows, list) else []:
+            gid = slug2gid.get(r.get("char"))
+            if not gid or str(gid) in out:
+                continue
+            eng = []
+            for n in range(1, 11):
+                name = r.get(f"weapons_{n}")
+                if not name:
+                    continue
+                ko, rar = en2ko.get(name, ("", None))
+                eng.append([ko or name, round(num(r.get(f"weapons_{n}_app")), 2), int(num(r.get(f"weapons_{n}_round_sd"))), int(num(r.get(f"weapons_{n}_round_da"))), 1 if rar == 4 else 0])
+            ms = {m: [int(num(r.get(f"round_{k}_{m}"))) for k in range(7)] for m in ("sd", "da")}
+            mp = [round(num(r.get(f"app_{k}")), 2) for k in range(7)]
+            out[str(gid)] = {"e": eng[:8], "ms": ms, "mp": mp, "phase": label}
+    return out
 
 
 def main():
@@ -170,7 +203,7 @@ def finish(res):
     changed = False
     if res is not None:
         old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
-        cmp = lambda d: json.dumps({k: d.get(k) for k in ("stages", "overall", "phases")}, sort_keys=True)
+        cmp = lambda d: json.dumps({k: d.get(k) for k in ("stages", "overall", "phases", "agents")}, sort_keys=True)
         if cmp(old) != cmp(res):
             open(OUT, "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, separators=(",", ":")) + "\n")
             changed = True
