@@ -6,13 +6,13 @@
       "name": "위험한 강습전",
       "short": "강습전",
       "period": "2026-11-20 ~ 12-02",
-      "version": "3.3 · 3.3.3",
+      "version": "3.3 · 690501",
       "rule": "보스 3마리를 서로 다른 3파티로 각각 3분 동안 공격해 점수를 냅니다. 같은 에이전트는 한 번만 쓸 수 있습니다.",
       "buffs": [
         {
           "id": "b1",
-          "name": "Sweeping Frost",
-          "desc": "Agents' Wind DMG increases by 30%. When attacks hit enemies, ignore 30% of their Wind RES. Attack specialty Agents' CRIT DMG increases by 40% and Basic Attack…",
+          "name": "휩쓰는 서리",
+          "desc": "에이전트가 주는 바람 속성 피해가 30% 증가하고, 공격이 적 명중 시 해당 적의 바람 속성 피해 저항을 30% 무시한다. [강공] 특성 에이전트의 치명타 피해가 40% 증가하고, [일반 공격]으로 주는 피해가 50% 증가한다.",
           "favor": {
             "specs": [
               "attack"
@@ -24,8 +24,8 @@
         },
         {
           "id": "b2",
-          "name": "Surging Thunder",
-          "desc": "Agents' DEF increases by 10%, and their Sharp DMG increases by 15%. After an Agent uses an EX Special Attack, Special Attack, or Ultimate, Electric DMG and…",
+          "name": "몰아치는 뇌전",
+          "desc": "에이전트의 방어력이 10% 증가하고, 예리 피해가 15% 증가한다. 에이전트가 [강화 특수 스킬], [특수 스킬], [궁극기]를 시전하면 전기 속성 피해와 바람 속성 피해가 20% 증가한다. 지속 시간: 15초, 중복 발동 시 지속 시간이 갱신된다.",
           "favor": {
             "specs": [],
             "attrs": [
@@ -36,25 +36,22 @@
         },
         {
           "id": "b3",
-          "name": "Spirit Zenith",
-          "desc": "Anomaly specialty Agents' ATK increases by 10%, and Fire and Wind Anomaly Buildup Rate increases by 10%. When an Agent deals Attribute Anomaly DMG and…",
+          "name": "극도의 혼",
+          "desc": "[이상] 특성 에이전트의 공격력이 10% 증가하고, 불 속성과 바람 속성 이상 축적 효율이 10% 증가한다. 에이전트가 속성 이상 피해를 주고 치명타를 발동한 후, 모든 파티원이 에너지를 20pt 획득하고, 속성 이상 피해가 20% 증가한다. 지속 시간: 20초, 해당 효과는 20초…",
           "favor": {
             "specs": [
               "anomaly"
             ],
-            "attrs": [
-              "fire",
-              "wind"
-            ]
+            "attrs": []
           }
         }
       ],
       "stages": [
         {
-          "name": "Infernal Revenant",
+          "name": "연옥을 누비는 자",
           "weak": [
-            "ice",
-            "wind"
+            "wind",
+            "ice"
           ],
           "resist": [
             "physical"
@@ -62,8 +59,8 @@
           "favor": {
             "specs": [],
             "attrs": [
-              "ice",
-              "wind"
+              "wind",
+              "ice"
             ]
           },
           "avoid": {
@@ -71,10 +68,10 @@
               "anomaly"
             ]
           },
-          "tip": "After Infernal Revenant enters the Infernal state, the Attribute Anomaly DMG it takes is reduced by 30%. Every flintstone shattered gives 20 Energy…"
+          "tip": "연옥을 누비는 자가 [연옥] 상태에 진입한 후, 해당 적이 받는 속성 이상 피해가 30% 감소한다. 부싯돌을 1개 부술 때마다 모든 파티원이 추가로 에너지를 20pt 회복한다. 을 1회 발동할 때마다 보스가 1스택의 [과열]을 획득한다. [패링 지원] 혹은 [극한…"
         },
         {
-          "name": "Kusarikku",
+          "name": "쿠사리쿠",
           "weak": [
             "fire",
             "electric"
@@ -96,13 +93,13 @@
               "anomaly"
             ]
           },
-          "tip": "Attribute Anomaly DMG taken by Kusarikku is reduced by 40%. When an Agent successfully uses a Defensive Assist against Kusarikku's , applies 1 stack…"
+          "tip": "쿠사리쿠가 받는 속성 이상 피해가 40% 감소한다. 에이전트가 [패링 지원]으로 쿠사리쿠의 에 성공적으로 대응하면 [발각] 1스택을 부여하며, 쿠사리쿠가 그로기 상태에 진입하면 [발각] 2스택을 부여한다. [발각] 1스택마다 해당 적이 받는 절상 피해가 20%…"
         },
         {
-          "name": "Phaethon of the Scorched Horizon",
+          "name": "태양의 잔불·파에톤",
           "weak": [
-            "ice",
-            "wind"
+            "wind",
+            "ice"
           ],
           "resist": [
             "physical"
@@ -112,25 +109,25 @@
               "anomaly"
             ],
             "attrs": [
-              "ice",
-              "wind"
+              "wind",
+              "ice"
             ]
           },
-          "tip": "After Scorched Horizon activates Gale Scorcher, they gain 5 stacks of Into Flames. Each stack of Into Flames increases DMG dealt by 10% and reduces…"
+          "tip": "태양의 잔불은 [풍염] 상태 개방 후 [불구덩이] 5스택을 획득하며, [불구덩이] 스택당 자신이 주는 피해가 10% 증가하고, 받는 치명타 피해가 25% 감소한다. 태양의 잔불이 [불구덩이]를 보유한 상태에서 이상 상태에 진입할 때마다 [불구덩이]를 1스택…"
         }
       ],
       "extra": {
-        "name": "역경 모드: Integrated - Girtablullu",
+        "name": "역경 모드: 융합·기르타블리르",
         "weak": [
-          "fire",
-          "wind"
+          "wind",
+          "fire"
         ],
         "resist": [],
-        "tip": "When an Agent's attack hits a Boss, the Boss gains 1 point of Dissonance. The same Agent can apply 1 point of Dissonance at most once every 1s. When…"
+        "tip": "에이전트의 공격이 보스 적에게 명중 시, 보스 적이 [부조화 수치] 1pt를 획득한다. 동일한 에이전트 한 명당 1초마다 최대 1pt의 [부조화 수치]를 부여할 수 있다. 보스 적이 보유한 [부조화 수치]가 10pt에 도달하면 즉시 모든 [부조화 수치]를 제거하고…"
       },
       "confidence": "official",
       "sources": [
-        "npm-data"
+        "nanoka"
       ],
       "start": "2026-11-20",
       "end": "2026-12-02",
@@ -141,14 +138,14 @@
       "name": "시유 방어전",
       "short": "시유",
       "period": "2026-11-27 ~ 12-11",
-      "version": "3.3 · 격변 구간 5방어선 (3.3.3)",
+      "version": "3.3 · 격변 구간 5방어선 (62062)",
       "rule": "5방어선은 보스전 3번을 서로 다른 3파티로 치릅니다. 5분 안에 처치해야 하며 방마다 버프가 다릅니다.",
       "stages": [
         {
-          "name": "1번방 · Conqueror",
+          "name": "1번방 · 「정복자」",
           "weak": [
-            "electric",
-            "wind"
+            "wind",
+            "electric"
           ],
           "resist": [
             "physical"
@@ -162,10 +159,10 @@
               "electric"
             ]
           },
-          "buff": "Attack specialty Agents' Wind DMG increases by 30% and CRIT DMG increases by 40%. After an Agent uses EX Special Attack, attacks ignore 20% of the enemy's Wind RES on…"
+          "buff": "[강공] 특성 에이전트의 바람 속성 피해가 30% 증가하고, 치명타 피해가 40% 증가한다. 에이전트가 [강화 특수 스킬] 시전 후, 공격이 적 명중 시 해당 적의 바람 속성 피해 저항을 20% 무시한다. 지속 시간: 15초, 중복 발동 시 지속 시간이 갱신된다."
         },
         {
-          "name": "2번방 · Miasmic - Terror Raptor",
+          "name": "2번방 · 도플갱어·스타라이트·빌리",
           "weak": [
             "fire",
             "electric"
@@ -182,13 +179,13 @@
               "electric"
             ]
           },
-          "buff": "Armorer specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%. When an Agent's attack hits an enemy, it ignores 10% of the enemy's Fire RES and…"
+          "buff": "[단조] 특성 에이전트의 방어력이 15% 증가하고, 에이전트의 예리 피해가 15% 증가한다. 에이전트의 공격이 적에게 명중 시, 해당 적의 불 속성 피해 저항과 전기 속성 피해 저항을 10% 무시한다."
         },
         {
-          "name": "3번방 · Miasmic - Thracian",
+          "name": "3번방 · 미아즈믹·트라키안",
           "weak": [
-            "wind",
-            "ether"
+            "ether",
+            "wind"
           ],
           "resist": [
             "electric"
@@ -202,12 +199,12 @@
               "wind"
             ]
           },
-          "buff": "Agents' Anomaly Proficiency increases by 30. After Stunning an enemy, their Stun recovery rate decreases by 10% for 15s; repeated triggers refresh the duration. While…"
+          "buff": "에이전트의 이상 마스터리가 30pt 증가하며, 적을 그로기 상태로 만들면 해당 적의 그로기 회복 속도가 10% 감소한다. 지속 시간: 15초, 중복 발동 시 지속 시간이 갱신된다. [에테르 장막] 중에 있는 에이전트의 공격력이 15% 증가하며, 적 명중 시 해당 적의 에테르 피해 저항을 20% 무시한다."
         }
       ],
       "confidence": "official",
       "sources": [
-        "npm-data"
+        "nanoka"
       ],
       "start": "2026-11-27",
       "end": "2026-12-11",
@@ -253,5 +250,5 @@
   ],
   "updated": "2026-12-01",
   "live": "3.3",
-  "source": "npm"
+  "source": "nanoka"
 }
