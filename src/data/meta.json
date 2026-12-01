@@ -183,6 +183,11 @@
       "en": "Covenant of Dayat"
     },
     {
+      "id": "unknownrealm",
+      "name": "미지의 영역",
+      "en": "Unknown Realm"
+    },
+    {
       "id": "unknown",
       "name": "미확인",
       "en": "Unknown"

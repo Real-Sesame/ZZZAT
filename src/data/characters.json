@@ -1669,6 +1669,124 @@
    "icon": "IconRoleCircle1641",
    "ver": "3.3",
    "limited": true
+  },
+  {
+   "id": "sunbringer",
+   "gid": 1601,
+   "name": "태양을 가져온 자",
+   "nameEn": "Sunbringer",
+   "rank": "S",
+   "spec": "armorer",
+   "attr": "fire",
+   "subName": "요원",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "defense",
+     "armorer"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "리더의 증표",
+    "cond": "파티에 [격파] 캐릭터, [방어] 캐릭터 혹은 다른 [단조] 캐릭터 존재 시 발동:",
+    "desc": "전투 진입 시, 혹은 태양을 가져온 자가 임의의 [강화 특수 스킬], [일반 공격: 깃발을 든 자·모인 칼날], [콤보 스킬], [대시 공격: 원정·그림자 영역 급습] 시전 시, 파티 내 모든 [단조] 에이전트가  상태에 진입한다. [하나의 소원] 상태에서는 가 25% 증가한다. 지속 시간: 45초, [하나의 소원] 상태에 다시 진입하면 지속 시간이 새로고침된다."
+   },
+   "icon": "IconRoleCircle1601",
+   "ver": "3.4",
+   "upcoming": true,
+   "limited": true
+  },
+  {
+   "id": "kafka",
+   "gid": 1651,
+   "name": "카프카",
+   "nameEn": "Kafka",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "electric",
+   "faction": "unknownrealm",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "anomaly",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "자비와 무관한 용서",
+    "cond": "파티에 [지원] 캐릭터 혹은 다른 [이상] 캐릭터 존재 시 발동:",
+    "desc": "카프카가 적에게 [감전] 효과를 부여할 때 해당 효과의 지속 시간이 3초 증가한다. [일반 공격: 무질서한 메아리]로 연장할 수 있는 전기 속성 이상 상태의 지속 시간 최대치가 13초로 증가한다.\n교전 상태 진입 시 혹은 파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 때, 카프카의 초기 에너지 자동 회복이 1.2pt를 초과하면, 초과한 0.12pt마다 자신의 이상 장악력이 10pt 증가한다. 최대 증가: 140pt, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle1651",
+   "ver": "3.5",
+   "upcoming": true,
+   "limited": true
+  },
+  {
+   "id": "robin",
+   "gid": 1661,
+   "name": "로빈",
+   "nameEn": "Robin",
+   "rank": "S",
+   "spec": "defense",
+   "attr": "ether",
+   "faction": "unknownrealm",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "armorer"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "강음 공진",
+    "cond": "파티에 [단조] 혹은 [격파] 캐릭터가 있을 때 발동:",
+    "desc": "전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+   },
+   "icon": "IconRoleCircle1661",
+   "ver": "3.4",
+   "upcoming": true,
+   "limited": true
+  },
+  {
+   "id": "agent1671",
+   "gid": 1671,
+   "name": "신규 에이전트 1671(이름 미정)",
+   "nameEn": "Unannounced 1671",
+   "rank": "S",
+   "spec": "support",
+   "attr": "wind",
+   "faction": "angels",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack",
+     "stun"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "",
+    "cond": "",
+    "desc": ""
+   },
+   "icon": "IconRoleCircle1671",
+   "ver": "3.5",
+   "upcoming": true,
+   "limited": true
   }
  ],
  "starborn": {

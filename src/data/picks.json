@@ -1,23 +1,95 @@
 {
-  "_note": "기간별 커뮤니티 추천 조합(사람이 넣음). start가 contents.json의 그 콘텐츠 start와 같을 때만 적용되고, 기간이 바뀌면 자동으로 꺼집니다. best = 베스트, alt = 차선책, upcoming = 출시 예정 에이전트가 들어간 조합(표시만). 순서는 [메인, 2번, 3번].",
+  "_note": "기간별 커뮤니티 추천 조합(사람이 넣음). start가 contents.json의 그 콘텐츠 start와 같을 때만 적용되고, 기간이 바뀌면 자동으로 꺼집니다. best = 베스트, alt = 차선책, 순서는 [메인, 2번, 3번]. 출시 예정 에이전트도 그대로 넣으면 되고, 보유 체크 전까지는 '미보유(출시 예정)'로 표시됩니다.",
   "shiyu": {
     "start": "2026-11-27",
     "end": "2026-12-11",
     "source": "커뮤니티 추천 (사용자 제보, 2026-12-01)",
     "stages": [
       {
-        "best": [["severian", "roxy", "sunna"], ["severian", "norma", "sunna"]],
-        "alt": [["sigrid", "norma", "sunna"], ["cissia", "seed", "astra"], ["yeshunguang", "dialyn", "sunna"]],
-        "notes": { "yeshunguang,dialyn,sunna": "물리 저항을 무시하는 조합" }
+        "best": [
+          [
+            "severian",
+            "roxy",
+            "sunna"
+          ],
+          [
+            "severian",
+            "norma",
+            "sunna"
+          ]
+        ],
+        "alt": [
+          [
+            "sigrid",
+            "norma",
+            "sunna"
+          ],
+          [
+            "cissia",
+            "seed",
+            "astra"
+          ],
+          [
+            "yeshunguang",
+            "dialyn",
+            "sunna"
+          ]
+        ],
+        "notes": {
+          "yeshunguang,dialyn,sunna": "물리 저항을 무시하는 조합"
+        }
       },
       {
-        "best": [],
-        "alt": [["claret", "roxy", "rina"], ["claret", "norma", "rina"]],
-        "upcoming": [{ "names": "선브링어 · 록시 · 로빈", "tier": "best" }, { "names": "선브링어 · 노르마 · 로빈", "tier": "best" }]
+        "best": [
+          [
+            "sunbringer",
+            "roxy",
+            "robin"
+          ],
+          [
+            "sunbringer",
+            "norma",
+            "robin"
+          ]
+        ],
+        "alt": [
+          [
+            "claret",
+            "roxy",
+            "rina"
+          ],
+          [
+            "claret",
+            "norma",
+            "rina"
+          ]
+        ]
       },
       {
-        "best": [["aria", "nangongyu", "sunna"], ["aria", "velina", "remielle"]],
-        "alt": [["yeshunguang", "dialyn", "sunna"], ["yixuan", "dialyn", "lucia"]]
+        "best": [
+          [
+            "aria",
+            "nangongyu",
+            "sunna"
+          ],
+          [
+            "aria",
+            "velina",
+            "remielle"
+          ]
+        ],
+        "alt": [
+          [
+            "yeshunguang",
+            "dialyn",
+            "sunna"
+          ],
+          [
+            "yixuan",
+            "dialyn",
+            "lucia"
+          ]
+        ]
       }
     ]
   }
