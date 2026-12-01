@@ -9,23 +9,28 @@ jobs:
       - run: |
           cat > /tmp/p.py <<'PY'
           import json, urllib.request
-          def get(u):
+          def get(u, raw=False):
               try:
-                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "probe"}), timeout=30) as r: return r.read().decode()
+                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "probe"}), timeout=30) as r:
+                      b = r.read(); return (r.status, len(b), r.headers.get("content-type")) if raw else b.decode()
               except Exception as e: return f"ERR {e}"
-          B = "https://static.nanoka.cc"
-          m = json.loads(get(B + "/manifest.json"))["zzz"]
-          print("ZZZ manifest:", json.dumps({k: v for k, v in m.items() if k != "new"}, ensure_ascii=False)[:600])
-          print("NEW:", json.dumps(m.get("new", {}).get("character"), ensure_ascii=False))
-          beta = m["latest"]; live = m["live"]
-          bc = json.loads(get(f"{B}/zzz/{beta}/character.json")); lc = json.loads(get(f"{B}/zzz/{live}/character.json"))
-          print("keys of one entry:", list(bc["1011"].keys()))
-          for cid in sorted(set(bc) - set(lc)) + ["1641", "1631"]:
-              e = bc[cid]
-              print(cid, {k: e.get(k) for k in ("code", "rank", "type", "element", "elements", "camp", "icon", "en", "ko", "release", "version")})
-          nid = sorted(set(bc) - set(lc))[:1] or ["1641"]
-          for pat in ["{b}/ko/character/{i}.json", "{b}/kr/character/{i}.json", "{b}/en/character/{i}.json", "{b}/character/{i}.json"]:
-              u = pat.format(b=f"{B}/zzz/{beta}", i=nid[0]); t = get(u)
-              print("==", u, t[:900].replace("\n", " "))
+          B = "https://static.nanoka.cc"; beta = json.loads(get(B + "/manifest.json"))["zzz"]["latest"]
+          for lang in ("en", "ko"):
+              d = json.loads(get(f"{B}/zzz/{beta}/{lang}/character/1601.json"))
+              print(lang, "TOP KEYS", list(d.keys()))
+              print(lang, "camp", d.get("camp"))
+              def walk(o, path=""):
+                  if isinstance(o, dict):
+                      for k, v in o.items(): walk(v, path + "/" + str(k))
+                  elif isinstance(o, list):
+                      for i, v in enumerate(o): walk(v, path + f"[{i}]")
+                  elif isinstance(o, str) and ("Additional Ability" in o or "추가 능력" in o):
+                      print(lang, "AA@", path, o[:300].replace("\n", " "))
+              walk(d)
+          for u in ["https://enka.network/ui/zzz/IconRoleCircle1601.png", "https://enka.network/ui/zzz/IconRoleCircle1641.png",
+                    "https://api.hakush.in/zzz/UI/IconRoleCircle1601.webp", "https://api.hakush.in/zzz/UI/IconRole1601.webp",
+                    f"{B}/assets/zzz/IconRoleCircle1601.webp", f"{B}/zzz/assets/IconRoleCircle1601.webp", f"{B}/assets/zzz/IconRole1601.webp",
+                    "https://static.nanoka.cc/assets/zzz/IconRoleCircle1641.webp"]:
+              print("IMG", u, get(u, raw=True))
           PY
           python3 /tmp/p.py
