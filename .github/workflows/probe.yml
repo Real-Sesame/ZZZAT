@@ -7,10 +7,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          B=https://static.nanoka.cc
-          curl -s $B/manifest.json | head -c 3000; echo
-          for v in $(curl -s $B/manifest.json | python3 -c "import json,sys; d=json.load(sys.stdin)['zzz']; print(' '.join(sorted({str(x) for x in d.values() if isinstance(x,(str,int,float))})))"); do
-            for f in character.json avatar.json agent.json ko/character.json en/character.json; do
-              echo "== $v/$f"; curl -s -o /tmp/o -w "%{http_code} %{size_download}\n" $B/zzz/$v/$f; head -c 700 /tmp/o; echo
-            done
-          done
+          cat > /tmp/p.py <<'PY'
+          import json, urllib.request
+          def get(u):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "probe"}), timeout=30) as r: return r.read().decode()
+              except Exception as e: return f"ERR {e}"
+          B = "https://static.nanoka.cc"
+          m = json.loads(get(B + "/manifest.json"))["zzz"]
+          print("ZZZ manifest:", json.dumps({k: v for k, v in m.items() if k != "new"}, ensure_ascii=False)[:600])
+          print("NEW:", json.dumps(m.get("new", {}).get("character"), ensure_ascii=False))
+          beta = m["latest"]; live = m["live"]
+          bc = json.loads(get(f"{B}/zzz/{beta}/character.json")); lc = json.loads(get(f"{B}/zzz/{live}/character.json"))
+          print("keys of one entry:", list(bc["1011"].keys()))
+          for cid in sorted(set(bc) - set(lc)) + ["1641", "1631"]:
+              e = bc[cid]
+              print(cid, {k: e.get(k) for k in ("code", "rank", "type", "element", "elements", "camp", "icon", "en", "ko", "release", "version")})
+          nid = sorted(set(bc) - set(lc))[:1] or ["1641"]
+          for pat in ["{b}/ko/character/{i}.json", "{b}/kr/character/{i}.json", "{b}/en/character/{i}.json", "{b}/character/{i}.json"]:
+              u = pat.format(b=f"{B}/zzz/{beta}", i=nid[0]); t = get(u)
+              print("==", u, t[:900].replace("\n", " "))
+          PY
+          python3 /tmp/p.py
