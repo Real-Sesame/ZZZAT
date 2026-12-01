@@ -1,952 +1,1707 @@
 {
-  "_note": "elements = 인게임 속성 표기(첫 번째가 주 공격 원소). gains/consumes/requires = 각인(조율 표식) 원소. tier = 국내 정리(S~C), gwTier = GameWith CBT 티어. CBT 기준이며 정식판에서 바뀔 수 있음.",
-  "list": [
-    {
-      "id": "xiaoyu",
-      "officialId": "tushan-xiaoyu",
-      "name": "도산소옥",
-      "nameEn": "Tushan Xiaoyu",
-      "rarity": 5,
-      "limited": true,
-      "elements": [
-        "wind",
-        "light"
-      ],
-      "prof": "assault",
-      "group": "dps",
-      "gains": [
-        "wind"
-      ],
-      "consumes": [
-        "wind",
-        "light"
-      ],
-      "requires": [],
-      "tier": "S",
-      "gwTier": "T0",
-      "obtain": [
-        "첫 한정 픽업(운명 관측)"
-      ],
-      "summary": "원거리 맹공 딜러. 바람 각인을 쓰고 다시 모으기를 반복하며 버프를 쌓고, 결전 스킬을 자주 돌립니다.",
-      "passive": "강공격 · 완벽 패링 · 동료 · 결전 스킬 발동 때 각인 강도와 공격력이 올라가며 최대 4중첩",
-      "pros": [
-        "원거리라 날아다니는 적도 문제없음",
-        "바람 각인 하나로 굴러가 파티 짜기 쉬움"
-      ],
-      "cons": [
-        "바람 각인 공급원(릴리 · 성림자 등)이 있어야 최대 성능"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 1,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "shalle",
-      "name": "샬레",
-      "nameEn": "Shalle",
-      "rarity": 5,
-      "elements": [
-        "water",
-        "light"
-      ],
-      "prof": "eruption",
-      "group": "dps",
-      "gains": [
-        "water",
-        "light"
-      ],
-      "consumes": [],
-      "requires": [
-        "water",
-        "light"
-      ],
-      "tier": "A",
-      "gwTier": "T0",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "폭발 강공격 딜러. 흩어진 적을 한곳에 모은 뒤 강공격으로 쓸어 담습니다. 각인을 소모하지 않아 최대치를 유지하기 쉽습니다.",
-      "passive": "별의 공명 마지막 타격 후 자신의 공격력 증가(16초)",
-      "pros": [
-        "몹몰이 + 슈퍼아머로 안정적",
-        "빛 각인만 받쳐 주면 CBT 최상위 화력"
-      ],
-      "cons": [
-        "계속 날아다니는 적에게 약함"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 9,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "morwyn",
-      "name": "모르윈",
-      "nameEn": "Morwyn Halcon",
-      "rarity": 5,
-      "elements": [
-        "thunder",
-        "wind"
-      ],
-      "prof": "assault",
-      "group": "dps",
-      "gains": [
-        "thunder"
-      ],
-      "consumes": [
-        "thunder",
-        "wind"
-      ],
-      "requires": [
-        "thunder"
-      ],
-      "tier": "A",
-      "gwTier": "T1",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "쌍검 맹공 딜러. 번개 각인을 계속 소모하며 초과(오버리밋) 피해로 딜합니다.",
-      "passive": "초과 피해 대폭 증가",
-      "pros": [
-        "미티와 묶으면 번개 각인이 끊기지 않음"
-      ],
-      "cons": [
-        "번개 각인이 없으면 화력이 크게 떨어짐"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "ruby",
-      "name": "루비",
-      "nameEn": "Ruby",
-      "rarity": 5,
-      "elements": [
-        "fire",
-        "thunder"
-      ],
-      "prof": "assault",
-      "group": "dps",
-      "gains": [
-        "fire",
-        "thunder"
-      ],
-      "consumes": [
-        "fire",
-        "thunder"
-      ],
-      "requires": [],
-      "tier": "A",
-      "gwTier": "T1",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "총기 맹공 딜러. 불 · 번개 각인과 탄약을 모으고 쓰며 꾸준히 딜합니다.",
-      "passive": "'달아오름' 중첩마다 각인 강도 증가(최대 6중첩)",
-      "pros": [
-        "한요요 · 미티로 각인 공급이 쉬움"
-      ],
-      "cons": [
-        "CBT에서 불 저항 적이 많아 상성 확인 필요"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "chiyo",
-      "officialId": "minamoto-chiyo",
-      "name": "미나모토 치요",
-      "nameEn": "Minamoto Chiyo",
-      "rarity": 5,
-      "limited": true,
-      "elements": [
-        "dark"
-      ],
-      "prof": "eruption",
-      "group": "dps",
-      "gains": [
-        "dark"
-      ],
-      "consumes": [],
-      "requires": [
-        "dark"
-      ],
-      "tier": "NEW",
-      "gwTier": "-",
-      "obtain": [
-        "출시 픽업(발표)"
-      ],
-      "summary": "어둠 폭발 딜러. 태도와 귀수를 활용한 협공형으로 소개됐습니다. 상세 스킬은 아직 검증 전입니다.",
-      "passive": "검증 전",
-      "pros": [
-        "어둠 각인 파티(캐시벨 · 난향자)와 원소가 겹침"
-      ],
-      "cons": [
-        "출시 직후라 평가 대기"
-      ],
-      "confidence": "estimate",
-      "sources": [
-        "kr-tier",
-        "tgw",
-        "nexon"
-      ],
-      "official": {
-        "order": 2,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "peipei",
-      "name": "페페",
-      "nameEn": "Peipei",
-      "rarity": 5,
-      "elements": [
-        "earth",
-        "light"
-      ],
-      "prof": "eruption",
-      "group": "dps",
-      "gains": [
-        "earth",
-        "light"
-      ],
-      "consumes": [],
-      "requires": [
-        "earth"
-      ],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "성장 이벤트(무료)"
-      ],
-      "summary": "무료 5성 폭발 강공격 딜러. 샬레처럼 몹몰이가 가능합니다.",
-      "passive": "검증 전",
-      "pros": [
-        "무료 5성",
-        "각인 소모가 없어 파티를 덜 가림"
-      ],
-      "cons": [
-        "화력은 픽업 딜러보다 낮은 편"
-      ],
-      "confidence": "estimate",
-      "sources": [
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 11,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "symphoria",
-      "name": "심포리아",
-      "nameEn": "Symphoria",
-      "rarity": 4,
-      "elements": [
-        "wind"
-      ],
-      "prof": "eruption",
-      "group": "dps",
-      "gains": [
-        "wind"
-      ],
-      "consumes": [],
-      "requires": [
-        "wind"
-      ],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "우드엘프 궁수. 바람 각인 3개 이상일 때 공격력이 오르는 바람 폭발 딜러.",
-      "passive": "바람 각인 3개 이상이면 공격력 증가",
-      "pros": [
-        "바람 각인 파티에 그대로 들어감"
-      ],
-      "cons": [
-        "4성이라 화력 한계"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "pengpeng",
-      "name": "펭펭",
-      "nameEn": "Pengpeng",
-      "rarity": 4,
-      "elements": [
-        "fire",
-        "earth"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "fire",
-        "earth"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "쿵후 소녀. 공식 사이트 기준 불 · 땅 속성의 증폭(서포터) 직업입니다. CBT에선 불 폭발 딜러였으나 정식판에서 바뀐 것으로 보이며, 각인은 속성 기준으로 임시 표시합니다.",
-      "passive": "일반 공격 4타째부터 치명타 확률 증가(6초)",
-      "pros": [
-        "불 · 땅 각인 공급 후보"
-      ],
-      "cons": [
-        "정식판 스킬 검증 전"
-      ],
-      "confidence": "estimate",
-      "sources": [
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 10,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "terara",
-      "name": "테라라",
-      "nameEn": "Terara",
-      "rarity": 4,
-      "elements": [
-        "fire",
-        "wind"
-      ],
-      "prof": "assault",
-      "group": "dps",
-      "gains": [
-        "fire"
-      ],
-      "consumes": [
-        "fire",
-        "wind"
-      ],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "샤루루 마을의 늑대족 사냥꾼. 불 · 바람 각인을 써서 초과 피해를 넣는 맹공 딜러.",
-      "passive": "'연소' 획득 시 파티 결전 게이지 회복 + 조작 캐릭터 방어력 증가",
-      "pros": [
-        "불 · 바람 어느 쪽 각인이든 활용"
-      ],
-      "cons": [
-        "주력 딜러로는 5성보다 약함"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 6,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "abby",
-      "name": "아비",
-      "nameEn": "Abby",
-      "rarity": 5,
-      "elements": [
-        "water",
-        "nature"
-      ],
-      "prof": "rupture",
-      "group": "breaker",
-      "gains": [
-        "water"
-      ],
-      "consumes": [
-        "water",
-        "nature"
-      ],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "용족 소녀. 강공격으로 적에게 자세 파괴 효율 증가 디버프를 거는 물 브레이커.",
-      "passive": "강공격 1타 명중 시 적의 자세 파괴 효율 증가(30초)",
-      "pros": [
-        "샬레 물 파티의 브레이커"
-      ],
-      "cons": [
-        "CBT 기준. 정식판 파괴 직업 상향 예고"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 3,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "faridah",
-      "name": "파란타",
-      "nameEn": "Faridah",
-      "rarity": 5,
-      "elements": [
-        "wind",
-        "thunder"
-      ],
-      "prof": "rupture",
-      "group": "breaker",
-      "gains": [
-        "wind"
-      ],
-      "consumes": [
-        "wind",
-        "thunder"
-      ],
-      "requires": [],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "날개 종족의 최연소 족장. 바람 · 번개 각인을 쓰는 브레이커.",
-      "passive": "추격 발동 시 공격력 증가(최대 3중첩)",
-      "pros": [
-        "바람 각인을 같이 쌓아 줌"
-      ],
-      "cons": [
-        "CBT 기준. 정식판 파괴 직업 상향 예고"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "cathbelle",
-      "name": "캐시벨",
-      "nameEn": "Cathbelle",
-      "rarity": 4,
-      "elements": [
-        "thunder",
-        "dark"
-      ],
-      "prof": "rupture",
-      "group": "breaker",
-      "gains": [
-        "thunder"
-      ],
-      "consumes": [
-        "thunder",
-        "dark"
-      ],
-      "requires": [],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "플리스 영주 저택의 수인 메이드. 번개 · 어둠 각인을 쓰는 브레이커.",
-      "passive": "특수 강공격 2 · 3타가 별의 공명 쿨타임 감소",
-      "pros": [
-        "난향자 · 어둠 키보가 있으면 어둠 각인 충족"
-      ],
-      "cons": [
-        "어둠 각인을 주는 캐릭터가 적음"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "gw-team",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 4,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "nono",
-      "name": "노노",
-      "nameEn": "Nono",
-      "rarity": 4,
-      "elements": [
-        "earth"
-      ],
-      "prof": "rupture",
-      "group": "breaker",
-      "gains": [
-        "earth"
-      ],
-      "consumes": [
-        "earth"
-      ],
-      "requires": [],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "큰 망치를 든 파미족 보물 사냥꾼. 풀차지 강공격 마지막 타격에 파티 공격력 버프를 줍니다.",
-      "passive": "풀차지 강공격 마지막 타격 시 파티 공격력 증가(6초)",
-      "pros": [
-        "땅 각인 자급"
-      ],
-      "cons": [
-        "CBT 기준. 정식판 파괴 직업 상향 예고"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "anais",
-      "name": "애니스",
-      "nameEn": "Anais",
-      "rarity": 4,
-      "elements": [
-        "light",
-        "earth"
-      ],
-      "prof": "imbuement",
-      "group": "support",
-      "heal": true,
-      "gains": [
-        "light"
-      ],
-      "consumes": [
-        "light",
-        "earth"
-      ],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "T0",
-      "obtain": [
-        "사전등록 보상(무료)"
-      ],
-      "summary": "칼논 요양원의 간호사. 빛 각인 공급 + 회복. 스킬 후 교체 스킬까지 이어 빛 각인 3개를 줍니다.",
-      "passive": "HP 30% 이하 아군의 받는 회복량 대폭 증가",
-      "pros": [
-        "무료인데 샬레 · 도산소옥의 빛 각인을 책임짐",
-        "결전 스킬 연계 시동"
-      ],
-      "cons": [
-        "딜 기여는 낮음"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 8,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "metsa",
-      "name": "멧사",
-      "nameEn": "Metsa",
-      "rarity": 5,
-      "elements": [
-        "nature",
-        "wind"
-      ],
-      "prof": "imbuement",
-      "group": "support",
-      "heal": true,
-      "gains": [
-        "nature"
-      ],
-      "consumes": [
-        "nature",
-        "wind"
-      ],
-      "requires": [],
-      "tier": "A",
-      "gwTier": "T1",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "상록 정원의 우드엘프 정원사. 적을 모으고 방어력을 깎는 회복 서포터.",
-      "passive": "씨앗을 주우면 파티 각인 강도 증가(최대 4중첩)",
-      "pros": [
-        "몹몰이 + 디버프 + 회복",
-        "어느 딜러에게나 무난"
-      ],
-      "cons": [
-        "각인 공급은 나무 위주"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "luruka",
-      "name": "루루카",
-      "nameEn": "Luruka",
-      "rarity": 5,
-      "elements": [
-        "water",
-        "ice"
-      ],
-      "prof": "imbuement",
-      "group": "support",
-      "heal": true,
-      "gains": [
-        "water",
-        "ice"
-      ],
-      "consumes": [
-        "water",
-        "ice"
-      ],
-      "requires": [],
-      "tier": "A",
-      "gwTier": "T1",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "샤루루 마을의 어린 샤먼. 강공격 디버프와 회복, 치명타 피해 버프를 줍니다.",
-      "passive": "동료 스킬 회복을 받은 아군에게 결전 게이지 + 치명타 피해 증가",
-      "pros": [
-        "물 각인 공급으로 샬레와 궁합",
-        "회복 + 치피 버프"
-      ],
-      "cons": [],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "lanxiangzi",
-      "officialId": "lan-xiangzi",
-      "name": "난향자",
-      "nameEn": "Lan Xiangzi",
-      "rarity": 5,
-      "elements": [
-        "ice",
-        "dark"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "ice",
-        "dark"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "관에서 나온 수줍은 소녀. 얼음 · 어둠 공격 지원형. 어둠 각인을 주는 몇 안 되는 캐릭터로 추정됩니다.",
-      "passive": "검증 전",
-      "pros": [
-        "캐시벨 · 치요의 어둠 각인 공급원 후보"
-      ],
-      "cons": [
-        "CBT 이후 공개라 각인 정보는 추정"
-      ],
-      "confidence": "estimate",
-      "sources": [
-        "kr-tier",
-        "tgw",
-        "nexon"
-      ],
-      "official": {
-        "order": 7,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "hanyouyou",
-      "officialId": "han-youyou",
-      "name": "한요요",
-      "nameEn": "Han Youyou",
-      "rarity": 4,
-      "elements": [
-        "fire"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "fire"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "T1",
-      "obtain": [
-        "황혼의 연무 보상(무료)"
-      ],
-      "summary": "기관술에 능한 보물 사냥꾼. 강공격 · 스킬 · 교체 스킬로 불 각인을 쌓습니다.",
-      "passive": "'염화' 폭발 후 조작 캐릭터 공격력 증가(24초)",
-      "pros": [
-        "무료",
-        "루비 · 테라라의 불 각인 담당"
-      ],
-      "cons": [],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "mitty",
-      "name": "미티",
-      "nameEn": "Mitty",
-      "rarity": 4,
-      "elements": [
-        "thunder"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "thunder"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "날개 종족 궁수. 번개 각인을 쌓고 파티 결전 게이지를 채워 결전 연계를 시작합니다.",
-      "passive": "별의 공명 후 파티 결전 게이지 지속 회복 + 조작 캐릭터 공격력 증가",
-      "pros": [
-        "모르윈 · 루비의 번개 각인 담당",
-        "결전 회전 가속"
-      ],
-      "cons": [],
-      "confidence": "community",
-      "sources": [
-        "gw-team",
-        "gw-char",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 12,
-        "elements": true,
-        "prof": true
-      }
-    },
-    {
-      "id": "lily",
-      "name": "릴리",
-      "nameEn": "Lily",
-      "rarity": 4,
-      "elements": [
-        "wind"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "wind"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "T1",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "수련 여행 중인 견습 기사(창). 스킬과 완벽 가드 반격으로 바람 각인을 쌓는 탱커형 서포터.",
-      "passive": "완벽 가드 반격 명중 시 바람 각인 2개 획득",
-      "pros": [
-        "도산소옥의 바람 각인 담당",
-        "결전 회전 가속"
-      ],
-      "cons": [],
-      "confidence": "community",
-      "sources": [
-        "gw-tier",
-        "gw-team",
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "katalua",
-      "name": "카타루",
-      "nameEn": "Katalua",
-      "rarity": 4,
-      "elements": [
-        "earth"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "shield": true,
-      "gains": [
-        "earth"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "B",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "마을 자경단의 방패. 보호막과 땅 각인을 주는 탱커형 서포터.",
-      "passive": "보호막을 얻으면 조작 캐릭터 공격력이 카타루 물리 방어력에 비례해 증가",
-      "pros": [
-        "보호막으로 생존 보강"
-      ],
-      "cons": [
-        "각인은 땅 하나"
-      ],
-      "confidence": "community",
-      "sources": [
-        "gw-char",
-        "kr-tier"
-      ]
-    },
-    {
-      "id": "maple",
-      "name": "메이플",
-      "nameEn": "Maple",
-      "rarity": 4,
-      "elements": [
-        "light",
-        "nature"
-      ],
-      "prof": "amplifier",
-      "group": "support",
-      "gains": [
-        "light",
-        "nature"
-      ],
-      "consumes": [],
-      "requires": [],
-      "tier": "C",
-      "gwTier": "-",
-      "obtain": [
-        "상시 관측"
-      ],
-      "summary": "모험가 길드 접수원. 빛 · 나무 증폭 서포터(CBT 이후 공개, 각인은 속성 기준 추정).",
-      "passive": "검증 전",
-      "pros": [
-        "빛 각인 대체 공급원 후보"
-      ],
-      "cons": [
-        "각인 정보 추정"
-      ],
-      "confidence": "estimate",
-      "sources": [
-        "tgw",
-        "kr-tier",
-        "nexon"
-      ],
-      "official": {
-        "order": 5,
-        "elements": true,
-        "prof": true
-      }
-    }
-  ],
-  "starborn": {
-    "id": "starborn",
-    "name": "성림자",
-    "nameEn": "Starborn",
-    "rarity": 4,
-    "elements": [],
-    "prof": "amplifier",
-    "group": "support",
-    "wildcard": true,
-    "gains": [],
-    "consumes": [],
-    "requires": [],
-    "tier": "B",
-    "gwTier": "-",
-    "obtain": [
-      "주인공(항상 보유)"
+ "_note": "elements = 인게임 속성 표기(첫 번째가 주 공격 원소). gains/consumes/requires = 각인(조율 표식) 원소. tier = 국내 정리(S~C), gwTier = GameWith CBT 티어. CBT 기준이며 정식판에서 바뀔 수 있음.",
+ "list": [
+  {
+   "id": "anby",
+   "gid": 1011,
+   "name": "엔비",
+   "nameEn": "Anby",
+   "rank": "A",
+   "spec": "stun",
+   "attr": "electric",
+   "faction": "cunning",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "병렬 회로",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "엔비의 [회피 반격]이 적에게 명중 시 에너지를 추가로 7.2pt 회복한다. 5초 동안 최대 1회 발동한다."
+   },
+   "icon": "IconRoleCircle01",
+   "ver": "1.0",
+   "free": "초반 스토리"
+  },
+  {
+   "id": "nekomata",
+   "gid": 1021,
+   "name": "네코마타",
+   "nameEn": "Nekomata",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "physical",
+   "faction": "cunning",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "캣워크",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "파티 내 임의의 캐릭터가 적에게 [강타] 효과 부여 후, 네코마타가 다음번 [강화 특수 스킬] 시전 시 스킬로 주는 피해가 35% 증가한다. 최대 중첩: 2스택"
+   },
+   "icon": "IconRoleCircle11",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "nicole",
+   "gid": 1031,
+   "name": "니콜",
+   "nameEn": "Nicole",
+   "rank": "A",
+   "spec": "support",
+   "attr": "ether",
+   "faction": "cunning",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "교토삼굴",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "니콜이 [핵심 패시브: 트릭 상자]로 적에게 디버프 효과를 부여할 시 모든 유닛이 타깃에게 주는 에테르 피해가 추가로 25% 증가한다. 지속 시간: 3.5초"
+   },
+   "icon": "IconRoleCircle12",
+   "ver": "1.0",
+   "free": "초반 스토리"
+  },
+  {
+   "id": "soldier11",
+   "gid": 1041,
+   "name": "11호",
+   "nameEn": "Soldier 11",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "fire",
+   "faction": "obol",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "불타는 벌판",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "「11호」가 주는 불 속성 피해가 10% 증가하며, 그로기 상태의 적 공격 시 해당 버프 효과가 추가로 22.5% 증가한다."
+   },
+   "icon": "IconRoleCircle05",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "yidhari",
+   "gid": 1051,
+   "name": "이드하리",
+   "nameEn": "Yidhari",
+   "rank": "S",
+   "spec": "rupture",
+   "attr": "ice",
+   "faction": "spook",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
     ],
-    "summary": "주인공. 파티에 이미 있는 각인을 더 쌓아 주는 만능 증폭 서포터. 별의 공명 후 파티 공격력 증가 + 적 방어력 감소.",
-    "passive": "별의 공명 후 파티 공격력 증가 · 맞은 적 방어력 감소(20초)",
-    "pros": [
-      "항상 보유",
-      "딜러가 쓰는 각인을 그대로 늘려 줌"
+    "parry": false
+   },
+   "aa": {
+    "name": "완성형 서사",
+    "cond": "파티에 [격파] 혹은 [지원] 캐릭터가 존재할 때 발동:",
+    "desc": "이드하리의 HP가 50% 미만일 때, 치명타 피해가 30% 증가하고, 받는 피해가 25% 감소한다.\n이드하리가 [에테르 장막·용천] 중에 있을 때, 추가로 다음 효과를 획득한다:\n이드하리의 [일반 공격: 서릿발의 포옹] 세 번째 차지 공격, [강화 특수 스킬: 극한의 중압]의 스킬 종료 후, 얼음 촉수를 소환하여 공격하고 추가 피해를 준다. 12초 동안 최대 1회 발동된다.\n상술한 스킬 시전 시 [강화 특수 스킬]로 간주하며, 피해 배율은 강화 특수 스킬의 스킬 레벨에 따라 증가한다."
+   },
+   "icon": "IconRoleCircle52",
+   "ver": "2.3",
+   "limited": true
+  },
+  {
+   "id": "corin",
+   "gid": 1061,
+   "name": "코린",
+   "nameEn": "Corin",
+   "rank": "A",
+   "spec": "attack",
+   "attr": "physical",
+   "faction": "victoria",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "청소 도우미",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "코린의 공격이 그로기 상태의 적에게 명중 시 자신이 주는 피해가 35% 증가한다."
+   },
+   "icon": "IconRoleCircle09",
+   "ver": "1.0"
+  },
+  {
+   "id": "caesar",
+   "gid": 1071,
+   "name": "카이사르",
+   "nameEn": "Caesar",
+   "rank": "S",
+   "spec": "defense",
+   "attr": "physical",
+   "faction": "calydon",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [],
+    "parry": true
+   },
+   "aa": {
+    "name": "치솟는 전의",
+    "cond": "파티 내 [패링 지원]을 시전할 수 있는 다른 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "카이사르가 [정밀 가드], [방어 반격], [패링 지원] 발동 혹은 [일반 공격: 통행금지!] 시전 시, 자신의 근처 7m 범위 내의 적에게 디버프 효과를 부여하고, 파티 내 모든 캐릭터가 해당 적에게 주는 피해가 25% 증가한다. 지속 시간: 30초"
+   },
+   "icon": "IconRoleCircle25",
+   "ver": "1.2",
+   "limited": true
+  },
+  {
+   "id": "billy",
+   "gid": 1081,
+   "name": "빌리",
+   "nameEn": "Billy",
+   "rank": "A",
+   "spec": "attack",
+   "attr": "physical",
+   "faction": "cunning",
+   "parry": false,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "기사 클랜",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "빌리가 [콤보 스킬] 시전 후 다음번에 [궁극기] 시전 시 스킬로 주는 피해가 50% 증가한다. 최대 중첩: 2회, [궁극기] 시전 후 효과가 초기화된다."
+   },
+   "icon": "IconRoleCircle10",
+   "ver": "1.0",
+   "free": "초반 스토리"
+  },
+  {
+   "id": "miyabi",
+   "gid": 1091,
+   "name": "미야비",
+   "nameEn": "Miyabi",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "ice",
+   "sub": "frost",
+   "faction": "section6",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly",
+     "support"
     ],
-    "cons": [
-      "스스로 새 원소 각인을 만들지는 못함"
+    "parry": false
+   },
+   "aa": {
+    "name": "함께 맞는 눈서리",
+    "cond": "파티에 [지원] 캐릭터 혹은 자신과 진영이 같은 캐릭터 혹은 다른 [이상] 캐릭터 존재 시 발동:",
+    "desc": "[일반 공격: 서리와 달]로 주는 피해가 60% 증가한다. 파티 내 임의의 캐릭터가 [혼돈] 효과 발동 시, 호시미 미야비가 [내리는 서리]를 2pt 획득하고, 다음번 [서리와 달 자세] 기간 동안 [일반 공격: 서리와 달]이 타깃의 얼음 속성 피해 저항을 30% 무시한다."
+   },
+   "icon": "IconRoleCircle13",
+   "ver": "1.4",
+   "limited": true
+  },
+  {
+   "id": "koleda",
+   "gid": 1101,
+   "name": "콜레다",
+   "nameEn": "Koleda",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "fire",
+   "faction": "belobog",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [
+     "rupture"
     ],
-    "confidence": "community",
-    "sources": [
-      "gw-char",
-      "kr-tier"
-    ]
+    "parry": false
+   },
+   "aa": {
+    "name": "벨로보그 경영학",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터 혹은 [명파] 캐릭터가 존재할 시 발동:",
+    "desc": "콜레다가 시전한 [강화 특수 스킬]로 일으킨 폭발이 적에게 명중 시, 타깃에게 디버프 효과를 부여한다. 타깃이 그로기 상태에 빠지면 [콤보 스킬]로 해당 적에게 주는 피해가 35% 증가한다. 최대 중첩: 2스택, 그로기 상태 종료 시 해당 효과가 초기화된다."
+   },
+   "icon": "IconRoleCircle14",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "anton",
+   "gid": 1111,
+   "name": "앤톤",
+   "nameEn": "Anton",
+   "rank": "A",
+   "spec": "attack",
+   "attr": "electric",
+   "faction": "belobog",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "한마음 한뜻",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "앤톤이 [폭발 상태] 진입 후 치명타를 4회 발동할 때마다, 다음번 공격이 [감전] 상태인 적에게 명중 시 기존의 45%만큼 [감전] 피해를 추가로 1회 더 결산한다. 0.5초 동안 최대 1회 발동한다."
+   },
+   "icon": "IconRoleCircle15",
+   "ver": "1.0"
+  },
+  {
+   "id": "ben",
+   "gid": 1121,
+   "name": "벤",
+   "nameEn": "Ben",
+   "rank": "A",
+   "spec": "defense",
+   "attr": "fire",
+   "faction": "belobog",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "합의 계약",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "[핵심 패시브: 수비]가 부여한 실드 보유 시 캐릭터의 치명타 확률이 16% 증가한다."
+   },
+   "icon": "IconRoleCircle16",
+   "ver": "1.0"
+  },
+  {
+   "id": "soukaku",
+   "gid": 1131,
+   "name": "소우카쿠",
+   "nameEn": "Soukaku",
+   "rank": "A",
+   "spec": "support",
+   "attr": "ice",
+   "faction": "section6",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "단체급식 세트",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "소우카쿠가 [와류]를 소모해 [깃발 펼치기] 시전 시 파티 내 모든 캐릭터가 주는 얼음 속성 피해가 20% 증가한다. 지속 시간: 22초"
+   },
+   "icon": "IconRoleCircle17",
+   "ver": "1.0"
+  },
+  {
+   "id": "lycaon",
+   "gid": 1141,
+   "name": "리카온",
+   "nameEn": "Lycaon",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "ice",
+   "faction": "victoria",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "우아한 사냥꾼",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "리카온의 공격이 그로기 상태인 적에게 명중 시 타깃의 그로기 약체화 배율이 35% 증가한다."
+   },
+   "icon": "IconRoleCircle18",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "lucy",
+   "gid": 1151,
+   "name": "루시",
+   "nameEn": "Lucy",
+   "rank": "A",
+   "spec": "support",
+   "attr": "fire",
+   "faction": "calydon",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "타격 준비!",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터 혹은 [명파] 캐릭터가 존재할 시 발동:",
+    "desc": "친위대 새끼 멧돼지가 루시의 치명타 확률 및 치명타 피해를 계승할 수 있다."
+   },
+   "icon": "IconRoleCircle27",
+   "ver": "1.0"
+  },
+  {
+   "id": "lighter",
+   "gid": 1161,
+   "name": "라이터",
+   "nameEn": "Lighter",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "fire",
+   "faction": "calydon",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "드높은 투지",
+    "cond": "파티에 [강공] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "[사기 분출] 상태에서 라이터의 다섯 번째 [일반 공격]이 적에게 명중 시, 파티 내 모든 캐릭터가 [격앙]을 1스택 획득한다. 최대 중첩: 20스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다. 보유한 [격앙] 1스택마다 에이전트가 주는 얼음 속성 피해 및 불 속성 피해가 1.25% 증가한다. [격앙]을 획득했을 때, 만약 라이터의 충격력이 170pt보다 높으면 초과한 충격력 10pt당 [격앙] 스택마다 제공하는 버프 효과가 추가로 0.25% 증가한다. 파티 내 임의의 캐릭터가 [콤보 스킬] 시전 시, 파티 내 모든 캐릭터의 [격앙] 지속 시간이 갱신된다. [격앙]은 에이전트가 주는 얼음 속성 피해 및 불 속성 피해를 최대 75% 증가시킨다."
+   },
+   "icon": "IconRoleCircle26",
+   "ver": "1.3",
+   "limited": true
+  },
+  {
+   "id": "burnice",
+   "gid": 1171,
+   "name": "버니스",
+   "nameEn": "Burnice",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "fire",
+   "faction": "calydon",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "요원의 불길",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "버니스의 [일반 공격: 활활 스티어링], [강화 특수 스킬: 이글이글 쉐이킹], [강화 특수 스킬: 이글이글 쉐이킹·더블]이 적에게 명중하거나 [잿불] 효과 발동 시, 스킬로 누적하는 불 속성 이상 축적치가 65% 증가한다. 파티 내 임의의 캐릭터가 적에게 [연소] 효과 부여 시 해당 효과의 지속 시간이 3초 증가한다."
+   },
+   "icon": "IconRoleCircle32",
+   "ver": "1.2",
+   "limited": true
+  },
+  {
+   "id": "grace",
+   "gid": 1181,
+   "name": "그레이스",
+   "nameEn": "Grace",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "electric",
+   "faction": "belobog",
+   "parry": false,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "기술 지원 부서",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "그레이스의 [강화 특수 스킬]이 적에게 명중하고, 타깃에게 다음번에 [감전] 효과가 부여될 시, 받는 [감전] 피해가 18% 증가한다. 최대 중첩: 2스택, 동일한 공격 한 번에 적 1기당 최대 1회 발동한다. [감전] 상태가 종료되면 효과가 초기화된다."
+   },
+   "icon": "IconRoleCircle20",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "ellen",
+   "gid": 1191,
+   "name": "엘렌",
+   "nameEn": "Ellen",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "ice",
+   "faction": "victoria",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "폭풍 해일",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "엘렌이 얼음 속성 피해를 줄 시 후속 얼음 속성 피해가 3% 증가한다. 지속 시간: 10초, 최대 중첩: 10스택, 중복 발동 시 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle21",
+   "ver": "1.0",
+   "limited": true
+  },
+  {
+   "id": "harumasa",
+   "gid": 1201,
+   "name": "하루마사",
+   "nameEn": "Harumasa",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "electric",
+   "faction": "section6",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "오버클럭",
+    "cond": "파티에 [격파] 캐릭터 혹은 [이상] 캐릭터 존재 시 발동:",
+    "desc": "하루마사의 공격이 그로기 상태 혹은 속성 이상 상태인 적에게 명중 시, 자신이 주는 피해가 40% 증가한다. 하루마사가 발사한 [떨어지는 날개]가 그로기 상태 혹은 속성 이상 상태인 적에게 명중 시, 해당 적에게 [전기 감옥] 효과를 2스택 부여한다."
+   },
+   "icon": "IconRoleCircle35",
+   "ver": "1.4",
+   "limited": true
+  },
+  {
+   "id": "rina",
+   "gid": 1211,
+   "name": "리나",
+   "nameEn": "Rina",
+   "rank": "S",
+   "spec": "support",
+   "attr": "electric",
+   "faction": "victoria",
+   "parry": false,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "완벽한 무도회",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "파티 내 임의의 캐릭터가 적에게 [감전] 효과 부여 시 해당 효과의 지속 시간이 3초 증가한다. 전장에 [감전] 상태인 적이 있을 경우, 파티 내 모든 캐릭터가 주는 전기 속성 피해가 10% 증가한다."
+   },
+   "icon": "IconRoleCircle22",
+   "ver": "1.0",
+   "limited": false
+  },
+  {
+   "id": "yanagi",
+   "gid": 1221,
+   "name": "야나기",
+   "nameEn": "Yanagi",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "electric",
+   "faction": "section6",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "달의 위상",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "자세 교체 후, 츠키시로 야나기가 시전한 [일반 공격: 달의 신에게 바치는 가무]가 적에게 명중 시 누적하는 전기 속성 이상 축적치가 45% 증가한다. 지속 시간: 8초"
+   },
+   "icon": "IconRoleCircle31",
+   "ver": "1.3",
+   "limited": true
+  },
+  {
+   "id": "zhuyuan",
+   "gid": 1241,
+   "name": "주연",
+   "nameEn": "Zhu Yuan",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "ether",
+   "faction": "publicsec",
+   "parry": false,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "무장 협력",
+    "cond": "파티 내 [지원] 캐릭터 혹은 자신과 진영이 같은 캐릭터 존재 시 발동:",
+    "desc": "주연이 [강화 특수 스킬], [콤보 스킬] 혹은 [궁극기] 시전 시, 자신의 치명타 확률이 30% 증가한다. 지속 시간: 10초"
+   },
+   "icon": "IconRoleCircle23",
+   "ver": "1.0",
+   "limited": true
+  },
+  {
+   "id": "qingyi",
+   "gid": 1251,
+   "name": "청의",
+   "nameEn": "Qingyi",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "electric",
+   "faction": "publicsec",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "양관삼첩",
+    "cond": "파티에 [강공] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "[일반 공격]으로 주는 그로기 수치가 20% 증가한다. 또한, 청의의 충격력이 120pt보다 높으면 초과한 충격력 1pt당 자신의 공격력이 6pt 증가한다. 해당 방식으로 자신의 공격력이 최대 600pt 증가한다."
+   },
+   "icon": "IconRoleCircle29",
+   "ver": "1.1",
+   "limited": true
+  },
+  {
+   "id": "jane",
+   "gid": 1261,
+   "name": "제인",
+   "nameEn": "Jane",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "physical",
+   "faction": "publicsec",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "통점",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "제인의 물리 이상 축적 효율이 20% 증가한다. 적이 이미 속성 이상 상태인 경우, 제인이 해당 적에게 누적하는 물리 이상 축적치가 추가로 15% 증가한다."
+   },
+   "icon": "IconRoleCircle24",
+   "ver": "1.1",
+   "limited": true
+  },
+  {
+   "id": "seth",
+   "gid": 1271,
+   "name": "세스",
+   "nameEn": "Seth",
+   "rank": "A",
+   "spec": "defense",
+   "attr": "electric",
+   "faction": "publicsec",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [],
+    "parry": false
+   },
+   "aa": {
+    "name": "왕성한 기합",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "세스의 [콤보 스킬: 최종 제재]가 적에게 명중하거나 [일반 공격: 뇌정 참격-감전] 중 시전한 종결의 일격이 적에게 명중 시, 타깃의 모든 속성 이상 축적 저항이 20% 감소한다. 지속 시간: 20초"
+   },
+   "icon": "IconRoleCircle30",
+   "ver": "1.1"
+  },
+  {
+   "id": "piper",
+   "gid": 1281,
+   "name": "파이퍼",
+   "nameEn": "Piper",
+   "rank": "A",
+   "spec": "anomaly",
+   "attr": "physical",
+   "faction": "calydon",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "함께 질주하자",
+    "cond": "파티에 자신과 속성 혹은 진영이 같은 캐릭터 혹은 다른 [이상] 캐릭터가 존재할 시 발동:",
+    "desc": "파이퍼가 [동력]을 20스택 이상 보유하면, 파티 내 모든 캐릭터가 주는 피해가 18% 증가한다."
+   },
+   "icon": "IconRoleCircle28",
+   "ver": "1.0"
+  },
+  {
+   "id": "hugo",
+   "gid": 1291,
+   "name": "휴고",
+   "nameEn": "Hugo",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "ice",
+   "faction": "mockingbird",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "stun"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "종언의 서곡",
+    "cond": "파티에 다른 [격파] 캐릭터 혹은 자신과 속성이 같은 캐릭터 존재 시 발동:",
+    "desc": "[콤보 스킬: 운명의 트릭]으로 주는 피해가 15% 증가하고, 일반 적에게 주는 피해가 추가로 35% 증가한다. [결산] 효과 발동 시, 스킬로 주는 피해가 40% 증가하고, [강화 특수 스킬: 혼령 사냥·징벌]이 일반 적에게 [결산] 효과 발동 시, 추가로 에너지를 20pt 회복한다. 에너지 회복 효과는 30초 동안 최대 1회 발동한다."
+   },
+   "icon": "IconRoleCircle42",
+   "ver": "1.7",
+   "limited": true
+  },
+  {
+   "id": "orphie",
+   "gid": 1301,
+   "name": "오피&도깨비불",
+   "nameEn": "Orphie & Magus",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "fire",
+   "faction": "obol",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "용광로가 빚어낸 것",
+    "cond": "파티 내 [격파] 캐릭터 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "[정조준]을 보유한 에이전트 공격으로 주는 [여진 공격] 피해가 방어력을 25% 무시한다."
+   },
+   "icon": "IconRoleCircle49",
+   "ver": "2.2",
+   "limited": true
+  },
+  {
+   "id": "astra",
+   "gid": 1311,
+   "name": "아스트라",
+   "nameEn": "Astra Yao",
+   "rank": "S",
+   "spec": "support",
+   "attr": "ether",
+   "faction": "lyra",
+   "parry": false,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack",
+     "anomaly",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "〈달빛 아래 난무〉",
+    "cond": "파티에 [강공], [이상] 혹은 [명파] 캐릭터가 존재할 시 발동:",
+    "desc": "에너지를 소모해 [정밀 지원] 혹은 [일반 공격: 피날레] 시전 시, 아스트라 야오가 [트레몰로] 1개 및 [톤 클러스터] 3개를 추가로 방출해 공격한다."
+   },
+   "icon": "IconRoleCircle36",
+   "ver": "1.5",
+   "limited": true
+  },
+  {
+   "id": "evelyn",
+   "gid": 1321,
+   "name": "이블린",
+   "nameEn": "Evelyn",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "fire",
+   "faction": "lyra",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "잠습 포인트",
+    "cond": "파티에 [격파] 캐릭터 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "이블린의 [콤보 스킬] 및 [궁극기]로 주는 피해가 30% 증가한다. 이블린의 치명타 확률이 80% 이상일 시 [콤보 스킬: 달빛타래·올가미], [궁극기: 달빛타래·현의 울림] 및 [궁극기: 달빛타래·현의 그림자]의 피해 배율이 기존의 125%까지 증가한다."
+   },
+   "icon": "IconRoleCircle37",
+   "ver": "1.5",
+   "limited": true
+  },
+  {
+   "id": "vivian",
+   "gid": 1331,
+   "name": "비비안",
+   "nameEn": "Vivian",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "ether",
+   "faction": "mockingbird",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "예언의 눈물",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 [수호의 깃]을 1pt 소모하고, 타깃에게 [일반 공격: 흩날리는 깃과 꽃]을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 [침식] 피해 및 [침식] 상태가 결산된 [혼돈] 피해가 12% 증가한다."
+   },
+   "icon": "IconRoleCircle41",
+   "ver": "1.7",
+   "limited": true
+  },
+  {
+   "id": "zhao",
+   "gid": 1341,
+   "name": "자오",
+   "nameEn": "Zhao",
+   "rank": "S",
+   "spec": "defense",
+   "attr": "ice",
+   "faction": "krampus",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack",
+     "anomaly",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "응집력",
+    "cond": "파티에 [강공] 혹은 [이상] 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "자오가 임의의 [에테르 장막] 중에 있을 시 모든 파티원이 주는 피해가 10% 증가하며, 자오의 초기 HP 최대치가 15000pt 초과 시 초과한 초기 HP 최대치 400pt당 피해 증가 효과가 추가로 1% 증가한다. 초기 효과 및 추가 증가는 최대 총 40%까지 증가하며, 초기 HP 최대치가 27000pt 도달 시 상술한 버프 효과가 최대치에 도달한다."
+   },
+   "icon": "IconRoleCircle56",
+   "ver": "2.5",
+   "limited": true
+  },
+  {
+   "id": "pulchra",
+   "gid": 1351,
+   "name": "펄크라",
+   "nameEn": "Pulchra",
+   "rank": "A",
+   "spec": "stun",
+   "attr": "physical",
+   "faction": "calydon",
+   "parry": false,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "비즈니스 파트너",
+    "cond": "파티에 [강공] 혹은 [명파] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "펄크라가 시전한 [특수 스킬: 포식의 발톱·악몽의 엄습], [강화 특수 스킬: 포식의 발톱·발놀림], [지원 돌격: 별도 요금], [콤보 스킬: 안녕, 이건 몰랐지?], [궁극기: 자, 놀아 볼까]가 적에게 명중 시 적에게 [트랩] 효과를 부여한다. 지속 시간: 15초. [트랩] 효과가 부여된 후, 모든 유닛이 시전한 [여진 공격]으로 타깃에게 주는 피해가 30% 증가한다."
+   },
+   "icon": "IconRoleCircle38",
+   "ver": "1.6"
+  },
+  {
+   "id": "trigger",
+   "gid": 1361,
+   "name": "트리거",
+   "nameEn": "Trigger",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "electric",
+   "faction": "obol",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "attack"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "은빛 등과 영안",
+    "cond": "파티에 [강공] 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "「트리거」의 치명타 확률이 40%보다 높을 시, 초과한 치명타 확률 1%당 자신이 시전한 [여진 공격]으로 주는 그로기 수치가 1.5% 증가한다. 최대 증가: 75%"
+   },
+   "icon": "IconRoleCircle39",
+   "ver": "1.6",
+   "limited": true
+  },
+  {
+   "id": "yixuan",
+   "gid": 1371,
+   "name": "의현",
+   "nameEn": "Yixuan",
+   "rank": "S",
+   "spec": "rupture",
+   "attr": "ether",
+   "sub": "auric",
+   "faction": "yunkui",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support",
+     "defense"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "일렁이는 현묵",
+    "cond": "파티에 [격파] 캐릭터 혹은 [지원] 캐릭터 혹은 [방어] 캐릭터가 존재할 시 발동:",
+    "desc": "파티원이 궁극기 시전 시, 의현이 지속적으로 기운을 2pt 회복한다. 지속 시간: 10초. 의현이 극한 지원으로 교체되어 필드에서 퇴장하면 자동으로 낙뢰를 1개 사용해 의현 관입력 225%에 해당하는 피해를 주고, 추가로 기운을 5pt 회복한다.\n[강화 특수 스킬: 짙은 구름의 술] 및 [강화 특수 스킬: 먹과 함께 사라져라]가 그로기 상태인 적에게 명중 시 피해가 30% 증가한다.\n[궁극기] 시전 후 의현은 [정신 집중] 상태에 진입하며 [정신 집중] 상태에서 의현의 치명타 피해가 40% 증가한다. 지속 시간: 15초"
+   },
+   "icon": "IconRoleCircle44",
+   "ver": "2.0",
+   "limited": true
+  },
+  {
+   "id": "anby0",
+   "gid": 1381,
+   "name": "0호·엔비",
+   "nameEn": "Soldier 0 - Anby",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "electric",
+   "faction": "obol",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "유전분극",
+    "cond": "파티에 [격파] 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "0호·엔비의 치명타 확률이 10% 증가한다. 현재 조작 중인 캐릭터가 0호·엔비일 시, 파티 내 모든 캐릭터의 [여진 공격]이 [은빛 별] 표식을 보유한 적에게 주는 피해가 25% 증가한다."
+   },
+   "icon": "IconRoleCircle40",
+   "ver": "1.6",
+   "limited": true
+  },
+  {
+   "id": "jufufu",
+   "gid": 1391,
+   "name": "귤복복",
+   "nameEn": "Ju Fufu",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "fire",
+   "faction": "yunkui",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "위풍당당",
+    "cond": "파티 내 [강공] 혹은 [명파] 캐릭터 존재 시 발동:",
+    "desc": "파티 내 모든 캐릭터의 데시벨 최대치가 1000pt 증가하고, [강공] 혹은 [명파] 캐릭터가 [궁극기] 시전 시 해당 캐릭터가 데시벨을 300pt 획득한다."
+   },
+   "icon": "IconRoleCircle43",
+   "ver": "2.0",
+   "limited": true
+  },
+  {
+   "id": "alice",
+   "gid": 1401,
+   "name": "앨리스",
+   "nameEn": "Alice",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "physical",
+   "faction": "spook",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "anomaly",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "기묘한 곳을 찾아서",
+    "cond": "파티에 다른 [이상] 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "파티 내 임의의 캐릭터가 [혼돈] 효과 발동 시, 앨리스가 [검의]를 30pt 회복한다.\n앨리스의 이상 장악력이 140pt를 초과할 경우, 초과한 이상 장악력 1pt마다 이상 마스터리가 1.6pt 증가한다.\n전장 진입 시, 앨리스가 [검의]를 300pt 획득하며, 답사 모드에서 해당 효과는 180초 동안 최대 1회 발동한다."
+   },
+   "icon": "IconRoleCircle46",
+   "ver": "2.1",
+   "limited": true
+  },
+  {
+   "id": "yuzuha",
+   "gid": 1411,
+   "name": "유즈하",
+   "nameEn": "Yuzuha",
+   "rank": "S",
+   "spec": "support",
+   "attr": "physical",
+   "faction": "spook",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "사람이 많을수록 재밌지",
+    "cond": "파티에 [이상] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "유즈하의 이상 장악력이 100pt를 초과할 경우, 초과한 이상 장악력 1pt당 [너구리의 소원] 효과를 보유한 캐릭터의 속성 이상 축적 효율이 0.2% 증가한다. 최대 증가: 20%, 또한 해당 캐릭터의 모든 속성 이상 피해 및 [혼돈] 피해가 0.2% 증가한다. 최대 증가: 20%, 유즈하의 이상 장악력이 200pt에 도달하면 상술한 버프 효과가 최대치에 도달한다."
+   },
+   "icon": "IconRoleCircle47",
+   "ver": "2.1",
+   "limited": true
+  },
+  {
+   "id": "panyinhu",
+   "gid": 1421,
+   "name": "반인호",
+   "nameEn": "Pan Yinhu",
+   "rank": "A",
+   "spec": "defense",
+   "attr": "physical",
+   "faction": "yunkui",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "판다의 위장",
+    "cond": "파티에 [명파] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "반인호가 시전한 [특수 스킬: 단맥파혈수]가 적에게 명중 시 적에게 [절명] 효과를 부여해 모든 유닛이 해당 적에게 주는 피해가 20% 증가한다. [특수 스킬: 단맥파혈수]가 적에게 명중 시 적에게 각각 10초의 [절명] 효과를 준다. 해당 효과는 중첩되지 않으며, 스킬이 동일한 적에게 중복으로 명중 시 해당 효과 시간이 늘어난다."
+   },
+   "icon": "IconRoleCircle45",
+   "ver": "2.0"
+  },
+  {
+   "id": "yeshunguang",
+   "gid": 1431,
+   "name": "엽빛나",
+   "nameEn": "Ye Shunguang",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "physical",
+   "sub": "honed",
+   "faction": "yunkui",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "support",
+     "defense"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "거스르는 빛",
+    "cond": "파티에 [지원] 혹은 [방어] 캐릭터 존재 시 발동:",
+    "desc": "파티원이 임의의 [에테르 장막] 발동 시 [청명검세]를 3pt 획득한다. 만약 자신이 이미 [명심경] 상태인 경우, [그릇] 효과를 3스택 획득하는 것으로 변경된다."
+   },
+   "icon": "IconRoleCircle55",
+   "ver": "2.5",
+   "limited": true
+  },
+  {
+   "id": "manato",
+   "gid": 1441,
+   "name": "마나토",
+   "nameEn": "Manato",
+   "rank": "A",
+   "spec": "rupture",
+   "attr": "fire",
+   "faction": "spook",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "다시 타오르는 마음",
+    "cond": "파티에 [지원] 혹은 [격파] 캐릭터가 존재할 시 발동:",
+    "desc": "마나토가 궁극기를 시전할 때 [잔화] 8스택을 획득하고, 콤보 스킬 시전 시 [잔화] 4스택을 획득한다. 지속 시간: 60초, 최대 중첩: 20스택, 중복 발동 시 지속 시간이 갱신된다.\n마나토가 [일반 공격: 열풍·어둠 베기] 혹은 [지원 돌격]의 연속 베기를 시전할 때, HP가 HP 최대치의 100% 미만이면 [잔화] 1스택을 소모하여 HP 최대치의 2%를 회복한다."
+   },
+   "icon": "IconRoleCircle51",
+   "ver": "2.3"
+  },
+  {
+   "id": "lucia",
+   "gid": 1451,
+   "name": "루시아",
+   "nameEn": "Lucia",
+   "rank": "S",
+   "spec": "support",
+   "attr": "ether",
+   "faction": "spook",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "긴 밤의 시집",
+    "cond": "파티에 [명파] 혹은 [격파] 캐릭터가 존재할 시 발동:",
+    "desc": "[어둠 돌파] 상태 부여 시, 추가로 치명타 피해 30% 증가 효과를 제공한다."
+   },
+   "icon": "IconRoleCircle50",
+   "ver": "2.3",
+   "limited": true
+  },
+  {
+   "id": "seed",
+   "gid": 1461,
+   "name": "시드",
+   "nameEn": "Seed",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "electric",
+   "faction": "obol",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "급습 작전",
+    "cond": "파티 내 다른 [강공] 캐릭터 존재 시 발동:",
+    "desc": "「시드」가 조작 중인 캐릭터로서 피해를 줄 시 [병기]가 에너지를 2pt 회복한다. 1초 동안 최대 1회 발동한다.\n「시드」의 [일반 공격: 낙화·도륙], [일반 공격: 낙화·붕괴] 및 [궁극기: 기계식 꽃밭·만개]로 주는 피해가 30% 증가하고, 적의 전기 속성 피해 저항을 25% 무시한다."
+   },
+   "icon": "IconRoleCircle48",
+   "ver": "2.2",
+   "limited": true
+  },
+  {
+   "id": "banyue",
+   "gid": 1471,
+   "name": "반악",
+   "nameEn": "Banyue",
+   "rank": "S",
+   "spec": "rupture",
+   "attr": "fire",
+   "faction": "krampus",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "드높은 산꼭대기",
+    "cond": "파티에 [지원] 혹은 [격파] 캐릭터 존재 시 발동:",
+    "desc": "[노상] 상태일 때, 일반 공격 파생 혹은 빠른 커맨드 입력으로 [산의 위력]을 소모해 [강화 특수 스킬] 시전 시 반악이 [명왕] 1스택을 획득하며, [명왕] 1스택당 자신이 주는 불 속성 피해가 5% 증가한다. 최대 중첩: 3스택, 지속 시간: 8초, 중복 발동 시 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle53",
+   "ver": "2.4",
+   "limited": true
+  },
+  {
+   "id": "dialyn",
+   "gid": 1481,
+   "name": "다이아린",
+   "nameEn": "Dialyn",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "physical",
+   "faction": "krampus",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "전화 찬스",
+    "cond": "파티에 [강공] 캐릭터 혹은 [명파] 캐릭터 존재 시 발동:",
+    "desc": "다이아린이 주는 [강화 특수 스킬] 피해의 치명타 피해가 50% 증가한다.\n[강화 특수 스킬] 혹은 [궁극기] 시전 시 파티 내 모든 캐릭터가 [호평 폭주] 효과를 획득하며, [호평 폭주] 상태의 캐릭터가 주는 피해가 40% 증가한다. 지속 시간: 15초. 다이아린이 [호평 폭주] 상태에서 [강화 특수 스킬] 혹은 [궁극기] 시전 시, 현재 [호평 폭주]의 남은 지속 시간이 35초 미만이면 해당 상태의 지속 시간이 10초 연장된다.\n[강화 특수 스킬: 바위], [강화 특수 스킬: 가위], [강화 특수 스킬: 보!] 강공격이 명중 시 파티 내 다이아린 이전 파티원의 특성에 따라 추가 피해를 준다:\n파티원이 [강공] 에이전트일 때, [강화 특수 스킬: 바위], [강화 특수 스킬: 가위], [강화 특수 스킬: 보!]가 해당 [강공] 에이전트의 공격력 320%에 해당하는 추가 피해를 준다.\n파티원이 [명파] 에이전트일 때, [강화 특수 스킬: 바위], [강화 특수 스킬: 가위], [강화 특수 스킬: 보!]가 해당 [명파] 에이전트의 관입력 400%에 해당하는 추가 피해를 준다."
+   },
+   "icon": "IconRoleCircle54",
+   "ver": "2.4",
+   "limited": true
+  },
+  {
+   "id": "sunna",
+   "gid": 1491,
+   "name": "수나",
+   "nameEn": "Sunna",
+   "rank": "S",
+   "spec": "support",
+   "attr": "physical",
+   "faction": "angels",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "백일몽 대립법",
+    "cond": "파티에 [강공] 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "[에테르 장막·망상 앙상블] 중에 있는 캐릭터의 공격이 적 명중 시, 타깃의 그로기 약체화 배율이 30% 증가한다. 지속 시간: 40초\n수나가 전장 진입 시 에너지를 15pt 회복한다. 답사 모드에서 해당 효과는 180초 동안 최대 1회 발동된다."
+   },
+   "icon": "IconRoleCircle58",
+   "ver": "2.6",
+   "limited": true
+  },
+  {
+   "id": "aria",
+   "gid": 1501,
+   "name": "아리아",
+   "nameEn": "Aria",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "ether",
+   "faction": "angels",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "stun",
+     "anomaly",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "우리의 무대",
+    "cond": "파티에 [격파], [지원] 혹은 자신과 진영이 같은 캐릭터 혹은 다른 [이상] 캐릭터 존재 시 발동:",
+    "desc": "[에테르 장막]이 발동될 때 전장에 [응원 에너지]를 4개 생성한다. 1초 동안 최대 1회 발동한다.\n파티 내 임의의 캐릭터가 적에게 [침식] 효과 부여 시, 해당 효과의 지속 시간이 3초 증가한다."
+   },
+   "icon": "IconRoleCircle57",
+   "ver": "2.6",
+   "limited": true
+  },
+  {
+   "id": "nangongyu",
+   "gid": 1511,
+   "name": "남궁우",
+   "nameEn": "Nangong Yu",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "ether",
+   "faction": "angels",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "천사 리더",
+    "cond": "파티에 [이상] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "파티 내 임의의 캐릭터 공격이 그로기 상태의 적 명중 시 주는 속성 이상 축적치가 30% 증가하고, [콤보 스킬] 공격으로 그로기 상태의 적 명중 시 주는 속성 이상 축적치가 추가로 30% 증가한다.\n파티 내 임의의 캐릭터가 적을 그로기 상태로 만들 시 남궁우는 [전력 댄스] 효과를 2스택 획득한다. 최대 보유: 2스택, 지속 시간: 15초, 중복 발동 시 지속 시간이 갱신된다. [전력 댄스]를 보유한 상태에서 남궁우가 [강화 특수 스킬: 상당히 무거운 애정], [일반 공격: 날아라, 귀여운 지뢰] 혹은 [빠른 지원: 구원의 기술]을 시전하고, 강공격이 속성 이상과 그로기 상태에 동시에 처해있는 적에게 명중 시, [전력 댄스] 1스택을 소모해 조건을 충족하는 모든 적에게 특수 [혼돈] 효과인 [극성 혼돈]을 발동해 타깃에게 기존 [혼돈] 효과의 25%만큼 피해를 준다. 또한 파티 내 이전 캐릭터의 [빠른 지원]이 발동된다. [극성 혼돈]은 타깃의 속성 이상 상태를 제거하지 않는다. 만약 해당 스킬로 [극성 혼돈]이 발동하지 않으면, [전력 댄스]를 소모하지 않고, 남궁우가 [전력 댄스] 보유 시 다음번에 교체 진입할 때 [일반 공격: 날아라, 귀여운 지뢰] 첫 번째 차지 공격을 시전하며 반드시 정밀 차지를 발동한다.\n파티 내 임의의 캐릭터가 적을 그로기 상태로 만든 후, 남궁우가 다음번에 시전하는 [강화 특수 스킬]은 에너지를 소모하지 않는다. 해당 효과는 15초 동안 지속되며, 15초 동안 최대 1회 발동한다.\n남궁우와 아리아가 함께 파티에 있는 상태에서 아리아의 [일반 공격: 절대 음감] 강공격이 속성 이상과 그로기 상태에 처해있는 적 명중 시에도, 남궁우가 이번 공격을 끊지 않고 온전히 참여했다면 [전력 댄스]를 1스택 소모하여 조건을 충족하는 모든 적에게 [극성 혼돈]을 발동한다.\n남궁우의 [일반 공격: 날아라, 귀여운 지뢰] 세 번째 공격 혹은 [궁극기: 쏟아지는 별무리]로 적 명중 시, 적이 [휘청] 효과를 획득하고, 그로기 약체화 배율이 30% 증가한다. 해당 효과를 보유한 적은 그로기 상태 진입 후 그로기 지속 시간이 3초 증가한다. 그로기 상태에서 회복하기 전에 [휘청] 효과는 동일한 타깃에게 최대 1회만 발동하며, 그로기 지속 시간 증가 효과는 동일한 효과와 중첩되지 않는다. [휘청] 효과를 보유한 적의 그로기 종료 시 [휘청] 효과가 종료된다."
+   },
+   "icon": "IconRoleCircle59",
+   "ver": "2.7",
+   "limited": true
+  },
+  {
+   "id": "cissia",
+   "gid": 1521,
+   "name": "시시아",
+   "nameEn": "Cissia",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "electric",
+   "faction": "publicsec",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "stun"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "곪아가는 독",
+    "cond": "파티에 [격파] 혹은 자신과 속성이 같은 캐릭터 존재 시 발동:",
+    "desc": "[독소] 보유 시, 파티 내 모든 캐릭터의 치명타 피해가 40% 증가하고, 자신은 추가로 10% 증가한다. [독소] 소진 후 30초까지 지속된다."
+   },
+   "icon": "IconRoleCircle60",
+   "ver": "2.7",
+   "limited": true
+  },
+  {
+   "id": "billy-starlight",
+   "gid": 1531,
+   "name": "스타라이트·빌리",
+   "nameEn": "Starlight - Billy",
+   "rank": "S",
+   "spec": "rupture",
+   "attr": "physical",
+   "faction": "cunning",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support",
+     "defense"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "타오르는 별빛",
+    "cond": "파티에 [격파], [방어] 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "[강화 특수 스킬: 윌리 스턴트], [일반 공격: 기사의 기예] 네 번째, [콤보 스킬], [궁극기]로 적 명중 시 [스타라이트]를 1스택 획득한다. 동일한 공격 한 번에 최대 1스택 획득한다. 지속 시간: 45초, 최대 중첩: 2스택, [스타라이트] 스택당 [콤보 스킬], [궁극기], [강화 특수 스킬], [일반 공격: 최고 마력 별빛]으로 주는 피해가 20% 증가한다."
+   },
+   "icon": "IconRoleCircle62",
+   "ver": "2.8",
+   "limited": true
+  },
+  {
+   "id": "promeia",
+   "gid": 1541,
+   "name": "프로미아",
+   "nameEn": "Promeia",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "ice",
+   "faction": "krampus",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "anomaly",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "얼음을 삼키는 마음",
+    "cond": "파티 내 다른 [이상] 캐릭터 혹은 [지원] 캐릭터 존재 시 발동:",
+    "desc": "[강화 특수 스킬] 시전 시, 프로미아의 얼음 이상 축적 효율이 30% 증가한다. 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n파티 내 임의의 캐릭터가 적에게 [서릿발] 효과를 부여할 시, 해당 효과의 지속 시간이 3초 증가한다. \n프로미아가 시전한 [강화 특수 스킬]이 적 명중 시, 적이 [유죄 추정] 상태를 획득하며, 파티 내 모든 캐릭터가 [유죄 추정] 상태의 적에게 [난개] 효과를 줄 시, 방어력을 40% 무시한다. [유죄 추정] 상태는 30초간 지속되며, 중복 발동 시 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle61",
+   "ver": "2.8",
+   "limited": true
+  },
+  {
+   "id": "pyrois",
+   "gid": 1551,
+   "name": "피로이스",
+   "nameEn": "Pyrois",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "ether",
+   "faction": "phaethon",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "찬란한 군세",
+    "cond": "파티에 [격파] 혹은 [지원] 캐릭터가 존재할 시 발동:",
+    "desc": "피로이스의 치명타 피해가 40% 증가한다.\n[콤보 스킬] 시전 시 자신의 [데시벨]을 300pt 회복한다."
+   },
+   "icon": "IconRoleCircle63",
+   "ver": "2.8",
+   "limited": true
+  },
+  {
+   "id": "velina",
+   "gid": 1561,
+   "name": "벨리나",
+   "nameEn": "Velina",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "wind",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "다과회 예절",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 자신과 동일한 속성의 캐릭터가 존재할 시 발동:",
+    "desc": "벨리나가 주는 [풍화]와 [난류] 피해가 10% 증가하며, [궁극기] 강공격이 바람 속성 이상 상태의 적 명중 시, 타깃에게 [난개] 피해를 1회 주어 속성 이상 피해를 추가로 1회 더 결산하며, 680% 배율의 바람 속성 이상 피해를 고정 결산한다.\n[핵심 패시브: 우아한 소맷자락]에서 으로 주는 속성 이상 축적 저항 감소 효과가 추가로 7% 증가하고, 주는 그로기 수치가 30% 증가하며, 누적하는 속성 이상 축적치가 15% 증가한다."
+   },
+   "icon": "IconRoleCircle64",
+   "ver": "3.0",
+   "limited": true
+  },
+  {
+   "id": "norma",
+   "gid": 1571,
+   "name": "노르마",
+   "nameEn": "Norma",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "fire",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "attack",
+     "rupture"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "다수의 이점",
+    "cond": "파티에 [강공], [명파] 캐릭터 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동: ",
+    "desc": "노르마 및 노르마 창조물, 전투 「Bangboo」의 공격이 적에게 명중 시, 적에게 [기술 격차] 1스택을 부여하며, [기술 격차] 스택당 타깃의 그로기 약체화 배율이 3% 증가한다. 최대 중첩: 10스택, 0.5초 동안 최대 1스택 중첩된다.\n임의 스택의 [기술 격차]를 보유한 적이 그로기 상태에 진입한 후 그로기 지속 시간이 2초 증가하며, 그로기 지속 시간 증가 효과는 동일한 효과와 중첩되지 않는다. [기술 격차] 효과를 보유한 적의 그로기가 종료될 시 [기술 격차] 효과가 종료된다.\n 기간 동안, 노르마의 공격력이 44pt 증가하며, 해당 효과는 캐릭터 레벨에 따라 증가하고, 레벨당 14pt 증가한다. 최대 870pt 증가한다.\n[웅나 탄막] 기간 동안, 파티 내 모든 에이전트가 주는 피해가 20% 증가한다."
+   },
+   "icon": "IconRoleCircle65",
+   "ver": "3.0",
+   "limited": true
+  },
+  {
+   "id": "remielle",
+   "gid": 1581,
+   "name": "레미엘",
+   "nameEn": "Remielle",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "lumen",
+   "faction": "dayat",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "향기로운 초대",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 같은 진영의 캐릭터 존재 시 발동:",
+    "desc": "파티 내 [이상] 캐릭터 수가 1/2/3명일 때, 전장 진입 시 파티 내 모든 캐릭터의 공격력이 레미엘 초기 공격력의 6%/12%/40%만큼 증가한다. 증가 최대치는 1600pt를 초과하지 않으며, 레미엘이  상태에서 주는 그로기 수치가 6%/12%/35% 증가한다.\n레미엘이 적에게 [루멘 축적 포인트]를 부여할 때, 동시에 적에게 [프리즘] 효과를 부여한다. 파티 내 모든 캐릭터가 [프리즘] 효과를 지닌 적을 공격할 시, 이상 축적 효율이 15% 증가하며, 적에게 [루멘 축적 포인트]가 없으면 [프리즘] 효과가 사라진다. [프리즘] 효과가 사라진 후에도 해당 이상 축적 효율 증가 효과는 추가로 8초 지속된다."
+   },
+   "icon": "IconRoleCircle67",
+   "ver": "3.1",
+   "limited": true
+  },
+  {
+   "id": "sigrid",
+   "gid": 1591,
+   "name": "시그리드",
+   "nameEn": "Sigrid",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "ice",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "천공 연합",
+    "cond": "파티에 [지원] 혹은 [격파] 캐릭터 존재 시 발동:",
+    "desc": "시그리드의 공격력이 120pt 증가하며, 해당 효과는 캐릭터 레벨에 따라 레벨당 12pt씩, 최대 840pt 증가한다.\n공격이 [오염] 상태의 적 명중 시, 자신이 주는 피해가 15% 증가한다."
+   },
+   "icon": "IconRoleCircle66",
+   "ver": "3.1",
+   "limited": true
+  },
+  {
+   "id": "claret",
+   "gid": 1611,
+   "name": "클라렛",
+   "nameEn": "Claret",
+   "rank": "S",
+   "spec": "armorer",
+   "attr": "electric",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": true,
+    "faction": false,
+    "specs": [
+     "stun",
+     "armorer"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "혈맥 계승",
+    "cond": "파티에 [격파] 캐릭터, 다른 [단조] 혹은 자신과 같은 속성의 캐릭터 존재 시 발동:",
+    "desc": "파티 내 모든 에이전트가 [오염] 발동 시, 클라렛이 데시벨을 300pt 회복하며, 18초 동안 최대 1회 발동한다.\n클라렛 혹은 파티원이 [파상] 발동 시, 파티 내 모든 [단조] 에이전트가 [잔혹한 날] 상태에 진입하며, [잔혹한 날] 상태에서 절상 피해가 25% 증가한다. 지속 시간: 40초. [잔혹한 날] 상태에 중복 진입 시 [잔혹한 날]의 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle1611",
+   "ver": "3.2",
+   "limited": true
+  },
+  {
+   "id": "roxy",
+   "gid": 1621,
+   "name": "록시",
+   "nameEn": "Roxy",
+   "rank": "S",
+   "spec": "stun",
+   "attr": "wind",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "attack",
+     "rupture",
+     "armorer"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "포르셀로이 심장",
+    "cond": "파티에 [강공] 캐릭터 혹은 [명파] 캐릭터 혹은 [단조] 캐릭터 존재 시 발동:",
+    "desc": "록시가 주는 피해가 8% 증가하며, 해당 효과는 캐릭터 레벨에 따라 증가하여 레벨당 1.2%씩, 최대 80% 증가한다.\n파티 내 모든 캐릭터의 공격이 적에게 명중 시, 해당 적의 그로기 약체화 배율이 30% 증가하며, 적이 그로기 상태에 진입 시 그로기 시간이 2초 연장되며, 그로기 지속 시간 증가 효과는 동일한 효과와 중첩되지 않는다. 그로기 종료 시 해당 효과가 사라진다.\n적이 파티 내 캐릭터가 부여한 [풍화] 상태일 때, 적이 받는 바람 속성 직접 공격 피해와 [오염]을 발동한 속성의 직접 공격 피해가 추가로 8% 증가한다.\n전장 진입 시, 자신이 에너지를 40pt 회복하며, 해당 효과는 답사 모드에서 180초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 부여하는 [풍화] 효과가 20초 연장된다.\n[강화 특수 스킬] 사용 시, 자신의 이상 축적 효율이 30% 증가한다. 지속 시간: 50초, 중복 발동 시 지속 시간이 갱신된다."
+   },
+   "icon": "IconRoleCircle68",
+   "ver": "3.2",
+   "limited": true
+  },
+  {
+   "id": "severian",
+   "gid": 1631,
+   "name": "세베리안",
+   "nameEn": "Severian",
+   "rank": "S",
+   "spec": "attack",
+   "attr": "wind",
+   "faction": "publicsec",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "stun",
+     "support"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "최적 편성",
+    "cond": "파티에 [지원], [격파] 혹은 자신과 진영이 같은 캐릭터가 존재할 시 발동:",
+    "desc": "세베리안이 보유한 치명타 확률 1%당 자신의 공격력이 8.5pt 증가하며, 최대 치명타 확률 100%까지 계산된다."
+   },
+   "icon": "IconRoleCircle1631",
+   "ver": "3.3",
+   "limited": true
+  },
+  {
+   "id": "phoenix",
+   "gid": 1641,
+   "name": "피닉스",
+   "nameEn": "Phoenix",
+   "rank": "S",
+   "spec": "anomaly",
+   "attr": "fire",
+   "faction": "krampus",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": true,
+    "specs": [
+     "anomaly"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "검은 가지의 에이스",
+    "cond": "파티에 다른 [이상] 캐릭터 혹은 같은 진영 캐릭터 존재 시 발동:",
+    "desc": "상태인 적이 받는 속성 이상 피해의 치명타 피해가 15% 증가한다."
+   },
+   "icon": "IconRoleCircle1641",
+   "ver": "3.3",
+   "limited": true
   }
+ ],
+ "starborn": {
+  "id": "starborn",
+  "name": "성림자",
+  "nameEn": "Starborn",
+  "rarity": 4,
+  "elements": [],
+  "prof": "amplifier",
+  "group": "support",
+  "wildcard": true,
+  "gains": [],
+  "consumes": [],
+  "requires": [],
+  "tier": "B",
+  "gwTier": "-",
+  "obtain": [
+   "주인공(항상 보유)"
+  ],
+  "summary": "주인공. 파티에 이미 있는 각인을 더 쌓아 주는 만능 증폭 서포터. 별의 공명 후 파티 공격력 증가 + 적 방어력 감소.",
+  "passive": "별의 공명 후 파티 공격력 증가 · 맞은 적 방어력 감소(20초)",
+  "pros": [
+   "항상 보유",
+   "딜러가 쓰는 각인을 그대로 늘려 줌"
+  ],
+  "cons": [
+   "스스로 새 원소 각인을 만들지는 못함"
+  ],
+  "confidence": "community",
+  "sources": [
+   "gw-char",
+   "kr-tier"
+  ]
+ },
+ "updated": "2026-12-01"
 }

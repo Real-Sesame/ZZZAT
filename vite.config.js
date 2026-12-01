@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 
-// GitHub Pages 주소: https://real-sesame.github.io/Azuru_P/
-const BASE = '/Azuru_P/';
+// GitHub Pages 주소: https://real-sesame.github.io/ZZZAT/
+const BASE = '/ZZZAT/';
 const SITE = 'https://real-sesame.github.io' + BASE;
-const NAME = '아주르 프로밀리아 AUTO TEAM MAKER';
+const NAME = '젠존제 AUTO TEAM MAKER';
 
 const J = f => JSON.parse(readFileSync(resolve('src/data', f), 'utf8'));
 
@@ -60,17 +60,18 @@ export default defineConfig({
       const dist = resolve('dist');
       const html = readFileSync(resolve(dist, 'index.html'), 'utf8');
       const write = (file, meta) => { const f = resolve(dist, file); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, withMeta(html, meta)); };
-      const HOME = { path: '', title: '', desc: '아주르 프로밀리아 보유 캐릭터로 각인 수급 · 원소 상성을 맞춘 3파티 자동 편성' };
+      const HOME = { path: '', title: '', desc: '젠레스 존 제로 보유 에이전트로 위험한 강습전 · 시유 방어전 3파티를 추가 능력 · 약점 속성까지 맞춰 자동 편성' };
       write('index.html', HOME); write('404.html', HOME);
       const pages = [
-        ['builder', '파티 편성', '보유 캐릭터로 겹치지 않는 1~3파티를 각인 수급 · 직업 구성 · 원소 상성으로 자동 편성합니다.'],
-        ['characters', '캐릭터', '아주르 프로밀리아 캐릭터 직업 · 속성 · 각인 · 티어'],
-        ['elements', '원소 · 각인', '원소 상성표(±25%)와 각인 원소별 효과 · 공급 캐릭터'],
-        ['guide', '입문 가이드', '파티 구성 기본 규칙 · 무료 캐릭터 · 관측 · 육성 순서']
+        ['builder', '파티 편성', '보유 에이전트로 겹치지 않는 1~3파티를 추가 능력 · 구성 · 약점 속성 · 콘텐츠 버프로 자동 편성합니다.'],
+        ['content', '이번 콘텐츠', '위험한 강습전 · 시유 방어전 방별 보스 · 약점 · 저항 · 버프 한눈에 보기'],
+        ['agents', '에이전트', '젠레스 존 제로 에이전트 특성 · 속성 · 진영 · 추가 능력 조건'],
+        ['synergy', '추가 능력 · 진영', '추가 능력 발동 조건 · 진영별 · 속성별 에이전트 정리'],
+        ['guide', '가이드', '엔드 콘텐츠 3파티 짜는 기본 규칙']
       ];
       for (const [p, t, d] of pages) write(`${p}.html`, { path: p, title: t, desc: d });
       const ch = J('characters.json');
-      for (const c of [...ch.list, ch.starborn]) write(`character/${c.id}.html`, { path: `character/${c.id}`, title: c.name, desc: `${c.name} 직업 · 각인 · 추천 파티` });
+      for (const c of ch.list) write(`agent/${c.id}.html`, { path: `agent/${c.id}`, title: c.name, desc: `${c.name} 추가 능력 발동 조건 · 켜 주는 동료 · 추천 편성`, image: existsSync(resolve('public/img/agents', c.id + '.webp')) ? `img/agents/${c.id}.webp` : '' });
     }
   }]
 });

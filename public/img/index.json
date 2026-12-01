@@ -1,138 +1,67 @@
 {
- "chars": {
-  "abby": {
-   "art": "img/chars/art/abby.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/abby.webp",
-   "thumbSrc": "kr"
-  },
-  "anais": {
-   "art": "img/chars/art/anais.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/anais.webp",
-   "thumbSrc": "kr"
-  },
-  "cathbelle": {
-   "art": "img/chars/art/cathbelle.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/cathbelle.webp",
-   "thumbSrc": "kr"
-  },
-  "chiyo": {
-   "art": "img/chars/art/chiyo.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/chiyo.webp",
-   "thumbSrc": "kr"
-  },
-  "faridah": {
-   "art": "img/chars/art/faridah.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/faridah.webp",
-   "thumbSrc": "gw"
-  },
-  "hanyouyou": {
-   "art": "img/chars/art/hanyouyou.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/hanyouyou.webp",
-   "thumbSrc": "gw"
-  },
-  "katalua": {
-   "art": "img/chars/art/katalua.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/katalua.webp",
-   "thumbSrc": "gw"
-  },
-  "lanxiangzi": {
-   "art": "img/chars/art/lanxiangzi.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/lanxiangzi.webp",
-   "thumbSrc": "kr"
-  },
-  "lily": {
-   "art": "img/chars/art/lily.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/lily.webp",
-   "thumbSrc": "gw"
-  },
-  "luruka": {
-   "art": "img/chars/art/luruka.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/luruka.webp",
-   "thumbSrc": "gw"
-  },
-  "maple": {
-   "art": "img/chars/art/maple.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/maple.webp",
-   "thumbSrc": "kr"
-  },
-  "metsa": {
-   "art": "img/chars/art/metsa.webp",
-   "artSrc": "jp",
-   "thumb": "img/chars/thumb/metsa.webp",
-   "thumbSrc": "sea"
-  },
-  "mitty": {
-   "art": "img/chars/art/mitty.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/mitty.webp",
-   "thumbSrc": "kr"
-  },
-  "morwyn": {
-   "art": "img/chars/art/morwyn.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/morwyn.webp",
-   "thumbSrc": "gw"
-  },
-  "nono": {
-   "art": "img/chars/art/nono.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/nono.webp",
-   "thumbSrc": "gw"
-  },
-  "peipei": {
-   "art": "img/chars/art/peipei.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/peipei.webp",
-   "thumbSrc": "kr"
-  },
-  "pengpeng": {
-   "art": "img/chars/art/pengpeng.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/pengpeng.webp",
-   "thumbSrc": "kr"
-  },
-  "shalle": {
-   "art": "img/chars/art/shalle.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/shalle.webp",
-   "thumbSrc": "kr"
-  },
-  "starborn": {
-   "art": "img/chars/art/starborn.webp",
-   "artSrc": "gw",
-   "thumb": "img/chars/thumb/starborn.webp",
-   "thumbSrc": "gw"
-  },
-  "symphoria": {
-   "art": "img/chars/art/symphoria.webp",
-   "artSrc": "jp",
-   "thumb": "img/chars/thumb/symphoria.webp",
-   "thumbSrc": "sea"
-  },
-  "terara": {
-   "art": "img/chars/art/terara.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/terara.webp",
-   "thumbSrc": "kr"
-  },
-  "xiaoyu": {
-   "art": "img/chars/art/xiaoyu.webp",
-   "artSrc": "kr",
-   "thumb": "img/chars/thumb/xiaoyu.webp",
-   "thumbSrc": "kr"
-  }
- },
- "credit": "이미지 © Manjuu · NEXON (공식 사이트에서 자동 수집 · 크기/여백 편집)",
- "updated": "2026-11-27"
+ "updated": "2026-12-01",
+ "agents": {
+  "alice": "img/agents/alice.webp",
+  "anby": "img/agents/anby.webp",
+  "anby0": "img/agents/anby0.webp",
+  "anton": "img/agents/anton.webp",
+  "aria": "img/agents/aria.webp",
+  "astra": "img/agents/astra.webp",
+  "banyue": "img/agents/banyue.webp",
+  "ben": "img/agents/ben.webp",
+  "billy-starlight": "img/agents/billy-starlight.webp",
+  "billy": "img/agents/billy.webp",
+  "burnice": "img/agents/burnice.webp",
+  "caesar": "img/agents/caesar.webp",
+  "cissia": "img/agents/cissia.webp",
+  "claret": "img/agents/claret.webp",
+  "corin": "img/agents/corin.webp",
+  "dialyn": "img/agents/dialyn.webp",
+  "ellen": "img/agents/ellen.webp",
+  "evelyn": "img/agents/evelyn.webp",
+  "grace": "img/agents/grace.webp",
+  "harumasa": "img/agents/harumasa.webp",
+  "hugo": "img/agents/hugo.webp",
+  "jane": "img/agents/jane.webp",
+  "jufufu": "img/agents/jufufu.webp",
+  "koleda": "img/agents/koleda.webp",
+  "lighter": "img/agents/lighter.webp",
+  "lucia": "img/agents/lucia.webp",
+  "lucy": "img/agents/lucy.webp",
+  "lycaon": "img/agents/lycaon.webp",
+  "manato": "img/agents/manato.webp",
+  "miyabi": "img/agents/miyabi.webp",
+  "nangongyu": "img/agents/nangongyu.webp",
+  "nekomata": "img/agents/nekomata.webp",
+  "nicole": "img/agents/nicole.webp",
+  "norma": "img/agents/norma.webp",
+  "orphie": "img/agents/orphie.webp",
+  "panyinhu": "img/agents/panyinhu.webp",
+  "phoenix": "img/agents/phoenix.webp",
+  "piper": "img/agents/piper.webp",
+  "promeia": "img/agents/promeia.webp",
+  "pulchra": "img/agents/pulchra.webp",
+  "pyrois": "img/agents/pyrois.webp",
+  "qingyi": "img/agents/qingyi.webp",
+  "remielle": "img/agents/remielle.webp",
+  "rina": "img/agents/rina.webp",
+  "roxy": "img/agents/roxy.webp",
+  "seed": "img/agents/seed.webp",
+  "seth": "img/agents/seth.webp",
+  "severian": "img/agents/severian.webp",
+  "sigrid": "img/agents/sigrid.webp",
+  "soldier11": "img/agents/soldier11.webp",
+  "soukaku": "img/agents/soukaku.webp",
+  "sunna": "img/agents/sunna.webp",
+  "trigger": "img/agents/trigger.webp",
+  "velina": "img/agents/velina.webp",
+  "vivian": "img/agents/vivian.webp",
+  "yanagi": "img/agents/yanagi.webp",
+  "yeshunguang": "img/agents/yeshunguang.webp",
+  "yidhari": "img/agents/yidhari.webp",
+  "yixuan": "img/agents/yixuan.webp",
+  "yuzuha": "img/agents/yuzuha.webp",
+  "zhao": "img/agents/zhao.webp",
+  "zhuyuan": "img/agents/zhuyuan.webp"
+ }
 }

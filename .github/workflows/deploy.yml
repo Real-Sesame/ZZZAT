@@ -1,4 +1,4 @@
-# 아주르 프로밀리아 ATM — 사이트 배포 (GitHub Pages · GitHub Actions 방식, 띵조 ATM과 같은 구성)
+# 젠존제 ATM — 사이트 배포 (GitHub Pages · GitHub Actions 방식, 띵조 ATM과 같은 구성)
 # main에 올리면 Vite로 빌드한 dist/를 GitHub Pages에 배포합니다.
 name: 사이트 배포
 

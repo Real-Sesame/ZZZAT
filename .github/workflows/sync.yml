@@ -1,16 +1,16 @@
-# 공식 데이터 자동 갱신: 매일(또는 Actions → 공식 데이터 자동 갱신 → Run workflow)
-# 한국 · 일본 · 동남아 공식 사이트(+ assets-src/manual에 직접 넣은 이미지)에서 캐릭터 목록(이름 · 속성 · 직업)과 공식 이미지를 받아
-# src/data/characters.json · public/img/를 갱신하고, 바뀌면 커밋 → 재배포 → 검토 이슈를 갱신합니다.
-name: 공식 데이터 자동 갱신
+# 공개 게임 데이터 자동 갱신: 3시간마다(또는 Actions → 게임 데이터 자동 갱신 → Run workflow)
+# 1) 에이전트: EnkaNetwork(이름 · 등급 · 특성 · 속성 · 추가 능력 · 아이콘) + 진영 → src/data/characters.json · public/img/
+# 2) 콘텐츠: nanoka(또는 npm 데이터 묶음 + ShiyuStats 기간표) → 지금 기간의 강습전 · 시유 보스 · 약점 · 저항 · 버프 → src/data/contents.json
+# 바뀌면 커밋 → (main이면) 재배포 → 검토 이슈 갱신. main이 아닌 브랜치에서 수동 실행하면 그 브랜치에만 커밋합니다(시험용).
+name: 게임 데이터 자동 갱신
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '41 21 * * *'   # 매일 06:41 (한국 시간)
-    - cron: '41 9 * * *'    # 매일 18:41 (한국 시간) — 업데이트 · 픽업 당일 반영용
+    - cron: '17 */3 * * *'  # 3시간마다(한국 시간 00:17 · 03:17 · 06:17 …) — 04:00 기간 교체 · 업데이트 당일을 빨리 반영. 바뀐 게 없으면 커밋하지 않음
   push:
     branches: [main]
-    paths: ['tools/sync_official.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
+    paths: ['tools/sync_enka.py', 'tools/sync_contents.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
 
 permissions:
   contents: write
@@ -30,9 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow opencv-python-headless
-      - name: 공식 사이트에서 받기
-        run: python3 tools/sync_official.py
+      - run: pip install pillow
+      - name: 에이전트 데이터 받기
+        run: python3 tools/sync_enka.py
+      - name: 콘텐츠(강습전 · 시유) 데이터 받기
+        run: python3 tools/sync_contents.py
       - name: 데이터 점검
         run: python3 tools/validate.py src/data
       - name: 바뀐 내용 커밋
@@ -42,23 +44,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data public/img
           if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; echo "변경 없음"; exit 0; fi
-          { echo "공식 데이터 자동 갱신"; echo; cat tools/.sync-report.md; } > /tmp/msg.txt
+          { echo "게임 데이터 자동 갱신"; echo; cat tools/.sync-report.md; } > /tmp/msg.txt
           git commit -F /tmp/msg.txt
           git push
           echo "changed=1" >> "$GITHUB_OUTPUT"
       - name: 사이트 다시 배포
-        if: steps.commit.outputs.changed == '1'
+        if: steps.commit.outputs.changed == '1' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: 실행 결과 요약
+        if: always()
+        run: cat tools/.sync-report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: 검토 이슈 갱신
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TITLE="[자동] 데이터 검토 필요"
           NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
-          if grep -qE "^### (새 캐릭터|공식 정보로 고친|경고|자동 추가 후)" tools/.sync-report.md; then
-            { echo "공식 데이터 자동 갱신 결과입니다 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')). 확인 후 데이터를 채우면 됩니다."; echo; cat tools/.sync-report.md; } > /tmp/body.md
+          if grep -qE "^### (새 에이전트|공식 정보로 고친|경고)|^- 경고" tools/.sync-report.md; then
+            { echo "게임 데이터 자동 갱신 결과입니다 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')). 새 에이전트는 이미 사이트에 반영돼 있습니다. 필요하면 tier · 추천 편성(teams.json)만 손보고 \"auto\": true를 지우면 됩니다."; echo; cat tools/.sync-report.md; } > /tmp/body.md
             if [ -n "$NUM" ]; then gh issue edit "$NUM" --body-file /tmp/body.md; else gh issue create --title "$TITLE" --body-file /tmp/body.md; fi
           elif [ -n "$NUM" ]; then
             gh issue close "$NUM" --comment "검토할 항목이 없어 닫습니다."

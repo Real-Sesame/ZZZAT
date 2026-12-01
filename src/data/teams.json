@@ -1,61 +1,75 @@
 {
-  "_note": "공략 사이트 · 커뮤니티 추천 3인 편성. members 첫 번째가 메인 딜러. swaps는 대체 후보.",
+  "_note": "공략 · 커뮤니티에서 자주 쓰는 3인 편성. members 첫 번째가 메인 딜러. swaps는 대체 후보. 자동 편성에서 일치하면 가점.",
   "list": [
     {
-      "id": "xiaoyu-hc", "name": "도산소옥 하이퍼캐리", "element": "wind", "top": true,
-      "members": ["xiaoyu", "lily", "anais"],
-      "swaps": [{ "out": "lily", "in": "starborn" }, { "out": "anais", "in": "metsa" }],
-      "note": "릴리가 바람 각인을 대고, 애니스 스킬로 결전 연계를 엽니다. 애니스 스킬 → 릴리 결전 → 도산소옥 결전 순서.",
-      "confidence": "community", "sources": ["gw-team", "kr-tier"]
+      "id": "severian-norma", "name": "세베리안 바람 강공", "top": true,
+      "members": ["severian", "norma", "astra"],
+      "swaps": [{ "out": "astra", "in": "sunna" }],
+      "note": "3.3 신규 바람 강공. 노르마가 격파, 아스트라가 버프. 세베리안 추가 능력은 지원 · 격파 동료로 켜집니다.",
+      "confidence": "community", "sources": ["yt-33"]
     },
     {
-      "id": "shalle-hc", "name": "샬레 하이퍼캐리", "element": "water", "top": true,
-      "members": ["shalle", "anais", "luruka"],
-      "swaps": [{ "out": "luruka", "in": "metsa" }],
-      "note": "애니스 스킬 → 루루카(또는 멧사)로 교체하면 빛 각인 3개. 루루카 · 멧사 강공격 디버프 후 샬레 강공격.",
-      "confidence": "community", "sources": ["gw-team"]
+      "id": "claret-koleda", "name": "클라렛 단조", "top": true,
+      "members": ["claret", "koleda", "rina"],
+      "swaps": [{ "out": "koleda", "in": "roxy" }],
+      "note": "전기 단조 딜러. 격파(콜레다)가 추가 능력을 켜고, 리나가 전기 동료라 서로 추가 능력이 켜집니다.",
+      "confidence": "community", "sources": ["yt-33"]
     },
     {
-      "id": "shalle-water", "name": "샬레 물 브레이크", "element": "water",
-      "members": ["shalle", "abby", "luruka"],
-      "swaps": [],
-      "note": "아비가 자세 파괴 효율 디버프를 걸고 루루카가 물 각인 · 회복 담당. 빛 각인은 샬레 자급 또는 키보로 보충.",
-      "confidence": "community", "sources": ["kr-tier"]
+      "id": "miyabi-disorder", "name": "미야비 무질서", "top": true,
+      "members": ["miyabi", "yanagi", "astra"],
+      "swaps": [{ "out": "astra", "in": "soukaku" }, { "out": "yanagi", "in": "vivian" }],
+      "note": "서리(얼음) 이상 + 전기 이상으로 무질서를 반복. 같은 대공동 6과라 미야비 · 야나기 · 소우카쿠 추가 능력이 잘 켜집니다.",
+      "confidence": "community", "sources": ["community"]
     },
     {
-      "id": "morwyn-hc", "name": "모르윈 번개", "element": "thunder", "top": true,
-      "members": ["morwyn", "mitty", "metsa"],
-      "swaps": [{ "out": "metsa", "in": "lily" }, { "out": "metsa", "in": "cathbelle" }],
-      "note": "미티가 모르윈이 쓰는 번개 각인을 계속 채우고, 멧사가 적을 모아 디버프 · 회복.",
-      "confidence": "community", "sources": ["gw-team", "kr-tier"]
+      "id": "ellen-ice", "name": "엘렌 얼음 정석",
+      "members": ["ellen", "lycaon", "soukaku"],
+      "swaps": [{ "out": "soukaku", "in": "astra" }],
+      "note": "빅토리아 하우스키핑 · 얼음 속성이 겹쳐 셋 모두 추가 능력 발동. 무과금에 가까운 구성으로도 굴러갑니다.",
+      "confidence": "community", "sources": ["community"]
     },
     {
-      "id": "ruby-hc", "name": "루비 불 · 번개", "element": "fire", "top": true,
-      "members": ["ruby", "hanyouyou", "mitty"],
-      "swaps": [{ "out": "mitty", "in": "luruka" }],
-      "note": "미티 스킬 · 강공격 · 결전 → 한요요 스킬 · 강공격 · 결전 → 루비 결전. 불 저항 적이 많다는 CBT 평가에 주의.",
-      "confidence": "community", "sources": ["gw-team", "kr-tier"]
+      "id": "zhuyuan-ps", "name": "주연 치안국",
+      "members": ["zhuyuan", "qingyi", "nicole"],
+      "swaps": [{ "out": "nicole", "in": "astra" }],
+      "note": "치안국 진영 · 에테르 속성 조합. 니콜이 에테르 피해 디버프, 청의가 격파.",
+      "confidence": "community", "sources": ["community"]
     },
     {
-      "id": "xiaoyu-starborn", "name": "도산소옥 바람 범용", "element": "wind",
-      "members": ["xiaoyu", "starborn", "metsa"],
-      "swaps": [{ "out": "metsa", "in": "maple" }],
-      "note": "성림자가 바람 각인을 늘려 주고 멧사가 회복 · 몹몰이.",
-      "confidence": "community", "sources": ["kr-tier"]
+      "id": "evelyn-lighter", "name": "이블린 불 강공",
+      "members": ["evelyn", "lighter", "astra"],
+      "swaps": [{ "out": "astra", "in": "lucy" }],
+      "note": "라이터가 불 · 얼음 피해 버프와 격파, 아스트라 · 이블린은 같은 스타즈 오브 리라.",
+      "confidence": "community", "sources": ["community"]
     },
     {
-      "id": "f2p", "name": "무과금 땅 · 불", "element": "earth", "budget": true,
-      "members": ["peipei", "pengpeng", "nono"],
-      "swaps": [{ "out": "pengpeng", "in": "anais" }],
-      "note": "무료 5성 페페를 메인으로. 회복이 없으니 키보로 보충.",
-      "confidence": "community", "sources": ["kr-tier"]
+      "id": "yixuan-yunkui", "name": "의현 운규산 명파",
+      "members": ["yixuan", "jufufu", "panyinhu"],
+      "swaps": [{ "out": "panyinhu", "in": "lucia" }],
+      "note": "운규산 3인. 귤복복이 명파 동료로 추가 능력, 반인호가 방어 · 명파 조건을 채웁니다.",
+      "confidence": "community", "sources": ["community"]
     },
     {
-      "id": "dark-mix", "name": "어둠 혼합", "element": "dark",
-      "members": ["cathbelle", "lanxiangzi", "anais"],
-      "swaps": [],
-      "note": "난향자가 캐시벨의 어둠 각인 공급원. 어둠 키보로도 대체 가능.",
-      "confidence": "estimate", "sources": ["kr-tier", "gw-team"]
+      "id": "anby0-followup", "name": "0호·엔비 추가 공격",
+      "members": ["anby0", "trigger", "pulchra"],
+      "swaps": [{ "out": "pulchra", "in": "astra" }],
+      "note": "추가 공격 중심 조합. 트리거 · 펄크라 모두 강공 동료가 있으면 추가 능력 발동.",
+      "confidence": "community", "sources": ["community"]
+    },
+    {
+      "id": "alice-disorder", "name": "앨리스 물리 무질서",
+      "members": ["alice", "vivian", "yuzuha"],
+      "swaps": [{ "out": "vivian", "in": "yanagi" }],
+      "note": "물리 이상 + 에테르 이상 무질서. 유즈하가 이상 동료로 추가 능력, 앨리스 · 유즈하는 같은 진영.",
+      "confidence": "community", "sources": ["community"]
+    },
+    {
+      "id": "angels", "name": "망상 엔젤 3인",
+      "members": ["aria", "nangongyu", "sunna"],
+      "swaps": [{ "out": "sunna", "in": "yuzuha" }],
+      "note": "같은 진영 3명이라 모두 추가 능력 발동. 남궁우가 그로기 중 이상 축적을 올리고 아리아와 연계합니다.",
+      "confidence": "estimate", "sources": ["community"]
     }
   ]
 }

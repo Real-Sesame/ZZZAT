@@ -1,50 +1,51 @@
 {
-  "_note": "자동 편성 점수표. 공식 수치가 아니라 공략 조언(각인 수급, 하이퍼캐리/밸런스 구성, 원소 상성 ±25%)을 점수로 옮긴 추정치. 숫자만 고치면 로직 수정 없이 결과가 바뀜.",
+  "_note": "자동 편성 점수표. 공식 수치가 아니라 공략 기본기(딜러 + 격파 + 지원, 이상 2명 무질서, 추가 능력 발동, 약점 속성)를 점수로 옮긴 추정치. 숫자만 고치면 로직 수정 없이 결과가 바뀜.",
   "partySize": 3,
   "maxParties": 3,
   "scoring": {
-    "mark": {
-      "desc": "메인 딜러의 핵심 각인(필요 각인 + 주 소모 각인)을 동료가 공급하면 가점. 보조로 소모하는 각인은 절반 가중치",
-      "mainNeedByAlly": 26,
-      "mainNeedBySelfOnly": 8,
-      "mainNeedMissing": -22,
-      "mainNeedByKibo": -6,
-      "requiresMultiplier": 1.3,
-      "starbornBoost": 4,
-      "subNeedByTeam": 5,
-      "subNeedMissing": -4,
-      "optionalMultiplier": 0.5,
-      "optionalMissing": -6,
-      "starbornSupplyRatio": 0.55
-    },
     "composition": {
-      "desc": "딜러 1 + 서포터 2(하이퍼캐리) 또는 딜러 1 + 브레이커 1 + 서포터 1(밸런스)",
-      "hypercarry": 18,
-      "balanced": 14,
-      "twoMainDps": -26,
-      "noSupport": -18,
-      "breakerAsMain": -12,
-      "healOrShield": 6,
-      "noSustain": -3
+      "desc": "딜러 1 + 격파 1 + 보조 1(정석), 이상 2명(다른 속성) + 보조/격파 1(무질서), 딜러 1 + 보조 2",
+      "stunTeam": 20,
+      "disorder": 18,
+      "sameAttrAnomaly": 6,
+      "hyper": 12,
+      "doubleStun": 6,
+      "doubleAttackWanted": 10,
+      "twoDps": -22,
+      "threeDps": -40,
+      "noDps": -40,
+      "noSupportRole": -6
     },
-    "element": {
-      "desc": "적 원소 지정 시: 공격 원소가 우위면 가점, 열세면 감점. 메인은 크게, 서브는 작게",
-      "mainAdv": 24,
-      "mainDis": -24,
-      "subAdv": 5,
-      "subDis": -5
+    "ability": {
+      "desc": "추가 능력(파티 조건)이 발동하면 가점. 메인 딜러는 크게, 나머지는 작게",
+      "mainOn": 18,
+      "mainOff": -14,
+      "subOn": 8,
+      "subOff": -5
     },
-    "tierBonus": {
-      "S": 14,
-      "A": 10,
-      "B": 6,
-      "C": 3,
-      "NEW": 8
+    "stage": {
+      "desc": "적 약점 · 저항과 메인(이상 2명이면 두 번째 이상도 절반) 속성 비교",
+      "mainWeak": 22,
+      "mainResist": -26,
+      "subWeak": 4,
+      "subResist": -4
     },
-    "presetMatch": 12
-  },
-  "output": {
-    "topN": 3
+    "buff": {
+      "desc": "콘텐츠 버프가 유리하게 보는 특성 · 속성",
+      "mainSpec": 14,
+      "subSpec": 4,
+      "mainAttr": 8,
+      "avoidMain": -16
+    },
+    "power": {
+      "desc": "공식 수치가 아닌 추정: S급 · 최근 출시일수록 가점. tier를 직접 넣으면 tier 점수를 씀",
+      "rankS": 8,
+      "rankA": 2,
+      "gen": [["3.0", 8], ["2.5", 6], ["2.0", 4], ["1.5", 2], ["1.0", 0]],
+      "mainWeight": 1.5,
+      "tier": { "S": 16, "A": 11, "B": 6, "C": 2 }
+    },
+    "presetMatch": 14
   },
   "confidence": "estimate"
 }
