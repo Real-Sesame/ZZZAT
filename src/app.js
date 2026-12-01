@@ -99,7 +99,7 @@ const pf = (c, size = '') => {
   const color = AT[c.attr] ? AT[c.attr].color : 'var(--acc)';
   const src = imgOf(c);
   const inner = src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="ini">${esc(c.name.replace(/[·&]/g, '').slice(0, 2))}</span>`;
-  return `<div class="pf ${size}${src ? ' has-img' : ''}" style="--c:${color}">${inner}<i class="pf-at">${icon(AT[c.attr]?.icon)}</i>${c.rank === 'S' ? '<i class="pf-s">S</i>' : ''}</div>`;
+  return `<div class="pf ${size}${src ? ' has-img' : ''}${c.upcoming ? ' up' : ''}" style="--c:${color}">${inner}<i class="pf-at">${icon(AT[c.attr]?.icon)}</i>${c.rank === 'S' ? '<i class="pf-s">S</i>' : ''}${c.upcoming ? '<i class="pf-up">예정</i>' : ''}</div>`;
 };
 const condText = c => {
   const s = c.syn || {}; const parts = [];
@@ -109,11 +109,13 @@ const condText = c => {
   if (s.parry) parts.push('패링 지원 가능 동료');
   return parts.join(' 또는 ') || '조건 없음';
 };
+const verKey = v => { const m = String(v || '').match(/(\d+)\.(\d+)/); return m ? +m[1] * 100 + +m[2] : 9999; };
+const byRelease = (a, b) => verKey(a.ver) - verKey(b.ver) || a.gid - b.gid; // 오래된 출시 → 최신 → 출시 예정
 const enablers = c => ALL.filter(t => t.id !== c.id && abilityState(c, [c, t]).on);
 
 // ---------- 상태 ----------
 const blankFree = () => [0, 1, 2].map(() => ({ weak: '', resist: '', spec: '' }));
-const defaults = { owned: ALL.map(c => c.id), dupes: {}, engines: {}, parties: 3, mode: 'deadly', buffs: {}, free: blankFree(), mains: ['', '', ''], pinned: [null, null, null] };
+const defaults = { owned: ALL.filter(c => !c.upcoming).map(c => c.id), dupes: {}, engines: {}, parties: 3, mode: 'deadly', buffs: {}, free: blankFree(), mains: ['', '', ''], pinned: [null, null, null] };
 let state = structuredClone(defaults);
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { /* 저장소 못 씀 */ }
 state.owned = (state.owned || []).filter(id => CH[id]);
@@ -214,10 +216,16 @@ views.builder = (q) => {
     <button class="btn sm" id="b-copy">편성 텍스트 복사</button>
   </div>
   <details class="card roster-box" ${state.owned.length ? '' : 'open'}>
-    <summary class="row" style="justify-content:space-between"><b>보유 에이전트 <span class="note" id="b-count">${state.owned.length}/${ALL.length}</span></b><span class="note">눌러서 편집</span></summary>
-    <div class="row" style="justify-content:flex-end;margin:10px 0"><button class="btn sm" data-act="all">전체</button><button class="btn sm" data-act="S">S급만</button><button class="btn sm" data-act="A">A급만</button><button class="btn sm" data-act="none">해제</button></div>
-    <h4 class="rost-h">S급</h4><div class="roster">${byRank('S').map(rosterItem).join('')}</div>
-    <h4 class="rost-h">A급</h4><div class="roster">${byRank('A').map(rosterItem).join('')}</div>
+    <summary class="row" style="justify-content:space-between"><b>보유 에이전트 <span class="note" id="b-count">${state.owned.length}/${ALL.length}</span></b><span class="note">눌러서 편집 · 출시순</span></summary>
+    <div class="rost-f" id="b-rf">
+      <div class="chips"><span class="note">등급</span>${[['S', 'S급'], ['A', 'A급']].map(([v, t]) => `<button class="fchip" data-rf="rank" data-v="${v}" aria-pressed="${rf.rank.includes(v)}">${t}</button>`).join('')}
+        <span class="note">출시</span>${[['released', '출시됨'], ['upcoming', '출시 예정']].map(([v, t]) => `<button class="fchip" data-rf="rel" data-v="${v}" aria-pressed="${rf.rel.includes(v)}">${t}</button>`).join('')}</div>
+      <div class="chips"><span class="note">역할</span>${Object.entries(L.spec).map(([v, t]) => `<button class="fchip" data-rf="spec" data-v="${v}" aria-pressed="${rf.spec.includes(v)}">${icon(SPEC_ICON[v])}${t}</button>`).join('')}</div>
+      <div class="chips"><span class="note">속성</span>${ATTRS.map(a => `<button class="fchip" data-rf="attr" data-v="${a.id}" aria-pressed="${rf.attr.includes(a.id)}" style="--c:${a.color}">${icon(a.icon)}${a.name}</button>`).join('')}</div>
+      <div class="row" style="justify-content:flex-end"><button class="btn sm" data-rf-reset>필터 초기화</button><button class="btn sm" data-act="all">출시된 전원 선택</button><button class="btn sm" data-act="shown">보이는 것 선택</button><button class="btn sm" data-act="unshown">보이는 것 해제</button><button class="btn sm" data-act="none">전부 해제</button></div>
+    </div>
+    <div class="roster" id="b-roster">${ALL.slice().sort(byRelease).map(rosterItem).join('')}</div>
+    <p class="note" id="b-rcount" style="margin:6px 0 0"></p>
   </details>
   <details class="card train-box" id="b-train"><summary class="row" style="justify-content:space-between"><b>육성 설정 · 돌파 · 엔진</b><span class="note">돌파 기본 0돌 · 엔진 미설정은 평균 유저 기준 · 실제 평균 점수 차이로 보정</span></summary><div id="b-train-list"></div></details>
   <div id="b-out"></div>`;
@@ -235,7 +243,15 @@ function trainHtml() {
       ${(() => { const f = multFor(state.mode)[c.gid]; return f ? `<span class="note ${f >= 1 ? 'up' : 'down'}">×${f.toFixed(2)}</span>` : '<span class="note">×1.00</span>'; })()}</div>`;
   }).join('')}</div><p class="note" style="margin:8px 0 0">배율 = 그 돌파 · 엔진일 때 평균 점수 ÷ 전체 유저 평균(Prydwen 통계)이라, 0돌은 1보다 조금 낮게 나오는 게 정상입니다. 괄호 %는 그 돌파 유저 비율, 엔진 옆 %는 사용률. 파티 점수엔 메인 60% · 나머지 30%만 반영되고, A급 돌파는 통계가 들쭉날쭉해 반영하지 않습니다.</p>`;
 }
-const rosterItem = c => `<label title="${esc(c.name)} · ${L.spec[c.spec]} · ${AT[c.attr]?.name}"><input type="checkbox" value="${c.id}" ${state.owned.includes(c.id) ? 'checked' : ''}>${pf(c, 'sm')}<span>${esc(c.name)}${dupe(c.id) ? ` <small>${dupe(c.id)}돌</small>` : ''}</span></label>`;
+let rf = { rank: [], rel: [], spec: [], attr: [] };
+const rfMatch = c => (!rf.rank.length || rf.rank.includes(c.rank)) && (!rf.rel.length || rf.rel.includes(c.upcoming ? 'upcoming' : 'released')) && (!rf.spec.length || rf.spec.includes(c.spec)) && (!rf.attr.length || rf.attr.includes(c.attr));
+function applyRf(root) {
+  let n = 0;
+  root.querySelectorAll('#b-roster label').forEach(l => { const c = CH[l.querySelector('input').value]; const ok = rfMatch(c); l.hidden = !ok; if (ok) n++; });
+  root.querySelectorAll('[data-rf]').forEach(b => b.setAttribute('aria-pressed', rf[b.dataset.rf].includes(b.dataset.v)));
+  const rc = $('#b-rcount', root); if (rc) rc.textContent = `${n}명 표시 · 오래된 출시 → 최신 → 출시 예정 순`;
+}
+const rosterItem = c => `<label title="${esc(c.name)} · ${L.spec[c.spec]} · ${AT[c.attr]?.name} · ${c.upcoming ? esc(c.ver) + ' 출시 예정' : esc(c.ver) + ' 출시'}"><input type="checkbox" value="${c.id}" ${state.owned.includes(c.id) ? 'checked' : ''}>${pf(c, 'sm')}<span>${esc(c.name)}${dupe(c.id) ? ` <small>${dupe(c.id)}돌</small>` : ''}</span></label>`;
 
 let lastResult = null;
 function renderBuild() {
@@ -298,7 +314,7 @@ function teamRow(i, cs, usedAll, p, extra) {
   const can = !miss.length && !busy.length && !cur && cs.length === 3;
   return `<li class="${cur ? 'cur' : miss.length ? 'miss' : ''}"><span class="pop-m">${cs.map(c => `<span class="${state.owned.includes(c.id) ? '' : 'no'}" title="${esc(c.name)}">${pf(c, 'xs')}</span>`).join('')}</span>
     <span class="pop-t"><b>${cs.map(c => esc(c.name)).join(' · ')}</b>${extra || ''}
-    ${miss.length ? `<span class="note bad">미보유: ${miss.map(c => esc(c.name)).join(', ')}</span>` : busy.length ? `<span class="note warn">다른 파티 사용 중: ${busy.map(c => esc(c.name)).join(', ')}</span>` : ''}</span>
+    ${miss.length ? `<span class="note bad">미보유: ${miss.map(c => esc(c.name) + (c.upcoming ? `(${esc(c.ver)} 출시 예정)` : '')).join(', ')}</span>` : busy.length ? `<span class="note warn">다른 파티 사용 중: ${busy.map(c => esc(c.name)).join(', ')}</span>` : ''}</span>
     ${cur ? '<span class="chip ok">현재 편성</span>' : can ? `<button class="btn sm" data-use="${i}:${cs.map(c => c.gid).join(',')}">이 조합 쓰기</button>` : ''}</li>`;
 }
 function picksHtml(i, usedAll, p) {
@@ -370,9 +386,16 @@ function bindBuilder(root) {
     if (e.target.closest('#b-reset')) { state.pinned = [null, null, null]; state.mains = ['', '', '']; route(true); return; }
     if (e.target.closest('#b-share')) { copy(location.origin + href('builder') + `?mode=${state.mode}&o=${state.owned.map(id => dupe(id) ? `${id}~${dupe(id)}` : id).join('.')}`, e.target.closest('button')); return; }
     if (e.target.closest('#b-copy')) { copy(teamText(), e.target.closest('button')); return; }
+    const fb = e.target.closest('[data-rf]');
+    if (fb) { const k = fb.dataset.rf, v = fb.dataset.v; rf[k] = rf[k].includes(v) ? rf[k].filter(x => x !== v) : [...rf[k], v]; applyRf(root); return; }
+    if (e.target.closest('[data-rf-reset]')) { rf = { rank: [], rel: [], spec: [], attr: [] }; applyRf(root); return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
-    state.owned = ALL.filter(c => act === 'all' || c.rank === act).map(c => c.id);
+    const shown = new Set(ALL.filter(rfMatch).map(c => c.id));
+    if (act === 'all') state.owned = ALL.filter(c => !c.upcoming).map(c => c.id);
+    else if (act === 'none') state.owned = [];
+    else if (act === 'shown') state.owned = [...new Set([...state.owned, ...shown])];
+    else if (act === 'unshown') state.owned = state.owned.filter(id => !shown.has(id));
     state.pinned = [null, null, null];
     root.querySelectorAll('.roster input').forEach(i => { i.checked = state.owned.includes(i.value); });
     updateCount(root); rerender();
@@ -407,20 +430,20 @@ views.content = () => `
   <div class="card notice">ⓘ 새 기간이 시작되면(04:00 교체) 3시간마다 도는 자동 갱신 때 반영됩니다. 그 사이에 '기간 지남' 표시가 보이면 파티 편성의 <b>자유 편성</b>에서 약점 · 저항을 직접 고르세요. 보스 이름 · 버프 문구는 데이터 원문(한국어가 없으면 영어)입니다.</div>`;
 
 // ---------- 에이전트 ----------
-let chFilter = { spec: '', attr: '', rank: '', faction: '', q: '' };
+let chFilter = { spec: '', attr: '', rank: '', faction: '', rel: '', q: '' };
 views.agents = () => {
   const sel = (k, label, opts) => `<select data-f="${k}" aria-label="${label}"><option value="">${label} 전체</option>${opts.map(([v, t]) => `<option value="${v}" ${chFilter[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
   const usedFac = meta.factions.filter(f => ALL.some(c => c.faction === f.id));
   return `<div class="page-h"><h1>에이전트</h1><p>${ALL.length}명. 이름 · 등급 · 특성 · 속성 · 진영 · 추가 능력은 공개 게임 데이터에서 자동으로 갱신됩니다.</p></div>
-  <div class="filters"><input type="search" data-f="q" placeholder="이름 검색" value="${esc(chFilter.q)}" aria-label="이름 검색">${sel('rank', '등급', [['S', 'S급'], ['A', 'A급']])}${sel('spec', '특성', Object.entries(L.spec))}${sel('attr', '속성', ATTRS.map(a => [a.id, a.name]))}${sel('faction', '진영', usedFac.map(f => [f.id, f.name]))}</div>
+  <div class="filters"><input type="search" data-f="q" placeholder="이름 검색" value="${esc(chFilter.q)}" aria-label="이름 검색">${sel('rel', '출시', [['released', '출시됨'], ['upcoming', '출시 예정']])}${sel('rank', '등급', [['S', 'S급'], ['A', 'A급']])}${sel('spec', '특성', Object.entries(L.spec))}${sel('attr', '속성', ATTRS.map(a => [a.id, a.name]))}${sel('faction', '진영', usedFac.map(f => [f.id, f.name]))}</div>
   <div class="grid" id="ch-list"></div>`;
 };
 function chListHtml() {
   const q = chFilter.q.trim().toLowerCase();
-  const list = ALL.filter(c => (!chFilter.spec || c.spec === chFilter.spec) && (!chFilter.attr || c.attr === chFilter.attr) && (!chFilter.rank || c.rank === chFilter.rank) && (!chFilter.faction || c.faction === chFilter.faction) && (!q || c.name.toLowerCase().includes(q) || c.nameEn.toLowerCase().includes(q)))
-    .slice().sort((a, b) => (b.rank === 'S') - (a.rank === 'S') || b.gid - a.gid);
+  const list = ALL.filter(c => (!chFilter.spec || c.spec === chFilter.spec) && (!chFilter.attr || c.attr === chFilter.attr) && (!chFilter.rank || c.rank === chFilter.rank) && (!chFilter.faction || c.faction === chFilter.faction) && (!chFilter.rel || (chFilter.rel === 'upcoming') === !!c.upcoming) && (!q || c.name.toLowerCase().includes(q) || c.nameEn.toLowerCase().includes(q)))
+    .slice().sort((a, b) => byRelease(b, a));
   if (!list.length) return `<div class="card empty">조건에 맞는 에이전트가 없습니다.</div>`;
-  return list.map(c => `<a class="card adv" href="${href('agent/' + c.id)}" data-link>${pf(c)}<div><div class="nm"><span class="n">${esc(c.name)}</span> ${rank(c.rank)} ${c.limited ? '<span class="chip acc">한정</span>' : ''} ${c.auto ? '<span class="chip warn">자동 추가</span>' : ''}</div>
+  return list.map(c => `<a class="card adv" href="${href('agent/' + c.id)}" data-link>${pf(c)}<div><div class="nm"><span class="n">${esc(c.name)}</span> ${rank(c.rank)} ${c.upcoming ? `<span class="chip warn">${esc(c.ver)} 출시 예정</span>` : `<span class="note">${esc(c.ver)}</span>`} ${c.limited && !c.upcoming ? '<span class="chip acc">한정</span>' : ''}</div>
     <div class="row">${spec(c.spec)} ${attr(c.attr)} ${fac(c.faction)}</div>
     <div class="note aa-line">추가 능력: ${esc(condText(c))}</div></div></a>`).join('');
 }
@@ -442,9 +465,9 @@ views.agent = (q, id) => {
   return `
   <a class="note" href="${href('agents')}" data-link>← 에이전트 목록</a>
   <div class="card adv head" style="--c:${AT[c.attr]?.color}">${pf(c, 'big')}<div>
-    <div class="nm" style="font-size:24px"><span class="n">${esc(c.name)}</span> ${rank(c.rank)} ${c.limited ? '<span class="chip acc">한정</span>' : ''} ${c.tier ? `<span class="chip">tier ${esc(c.tier)}</span>` : ''} ${c.auto ? '<span class="chip warn">자동 추가 · 검토 전</span>' : ''}</div>
-    <div class="note">${esc(c.nameEn)} · 출시 ${esc(c.ver || '?')} 버전${c.free ? ` · 무료(${esc(c.free)})` : ''}</div>
-    <div class="row">${spec(c.spec)} <span class="note">${L.role[roleOf(c)]}</span> ${attr(c.attr)}${c.sub ? ` <span class="chip">${esc(meta.subAttrs[c.sub] || c.sub)}</span>` : ''} ${fac(c.faction)} ${c.parry ? '<span class="chip">패링 지원</span>' : '<span class="chip">회피 지원</span>'}</div>
+    <div class="nm" style="font-size:24px"><span class="n">${esc(c.name)}</span> ${rank(c.rank)} ${c.limited ? '<span class="chip acc">한정</span>' : ''} ${c.tier ? `<span class="chip">tier ${esc(c.tier)}</span>` : ''} ${c.auto ? '<span class="chip warn">자동 추가 · 검토 전</span>' : ''}${c.upcoming ? `<span class="chip warn">${esc(c.ver)} 출시 예정 · 테스트 서버 데이터</span>` : ''}</div>
+    <div class="note">${esc(c.nameEn)} · ${c.upcoming ? `${esc(c.ver || '?')} 버전 출시 예정` : `출시 ${esc(c.ver || '?')} 버전`}${c.free ? ` · 무료(${esc(c.free)})` : ''}</div>
+    <div class="row">${spec(c.spec)} <span class="note">${L.role[roleOf(c)]}</span> ${attr(c.attr)}${c.sub ? ` <span class="chip">${esc(meta.subAttrs[c.sub] || c.sub)}</span>` : ''}${c.subName ? ` <span class="chip">${esc(c.subName)} 속성</span>` : ''} ${fac(c.faction)} ${c.parry ? '<span class="chip">패링 지원</span>' : '<span class="chip">회피 지원</span>'}</div>
     <div class="row" style="margin-top:8px">${roleOf(c) === 'dps' ? `<a class="btn primary sm" href="${href('builder?main=' + c.id)}" data-link>이 에이전트를 메인으로 편성</a>` : `<a class="btn sm" href="${href('builder')}" data-link>파티 편성으로</a>`}</div></div></div>
   <div class="card aa-card"><h3>추가 능력${c.aa && c.aa.name ? ` · ${esc(c.aa.name)}` : ''} ${conf('official')}</h3>
     <p class="aa-cond"><b>발동 조건</b> ${esc(c.aa && c.aa.cond ? c.aa.cond : condText(c))}</p>
@@ -505,7 +528,7 @@ views.guide = () => `
 views.notfound = () => `<div class="card empty"><h3>페이지를 찾을 수 없습니다</h3><a class="btn" href="${href('')}" data-link>홈으로</a></div>`;
 
 // ---------- 라우터 ----------
-const BINDERS = { builder: (r) => { bindBuilder(r); renderBuild(); }, agents: bindAgents };
+const BINDERS = { builder: (r) => { bindBuilder(r); applyRf(r); renderBuild(); }, agents: bindAgents };
 function parse() {
   let p = decodeURIComponent(location.pathname);
   if (p.toLowerCase().startsWith(BASE.toLowerCase())) p = p.slice(BASE.length); else p = p.replace(/^\//, '');

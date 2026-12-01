@@ -309,3 +309,14 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); colo
 .party { min-width: 0; overflow-wrap: anywhere; }
 .pop.picks { border-top-style: solid; border-top-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
 .pop.picks .chip { font-size: 11px; padding: 0 6px; }
+
+/* 보유 목록 필터 · 출시 예정 */
+.rost-f { display: grid; gap: 6px; margin: 10px 0; }
+.rost-f .chips { align-items: center; }
+.rost-f .note { min-width: 30px; }
+.fchip { display: inline-flex; align-items: center; gap: 3px; font: 700 12.5px var(--f-body); padding: 4px 10px; min-height: 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; }
+.fchip[aria-pressed="true"] { border-color: var(--c, var(--gold)); color: var(--ink); background: color-mix(in srgb, var(--c, var(--gold)) 18%, var(--surface)); }
+.roster label[hidden] { display: none; }
+.pf .pf-up { position: absolute; right: 3px; top: 3px; font: 900 9.5px var(--f-body); font-style: normal; color: #11140a; background: var(--warn); border-radius: 4px; padding: 0 3px; }
+.pf.xs .pf-up { font-size: 8px; }
+.pf.up img { filter: saturate(.75); }
