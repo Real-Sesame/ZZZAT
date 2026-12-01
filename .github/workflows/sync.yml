@@ -1,16 +1,16 @@
-# 공식 데이터 자동 갱신: 매일(또는 Actions → 공식 데이터 자동 갱신 → Run workflow)
-# 한국 · 일본 · 동남아 공식 사이트(+ assets-src/manual에 직접 넣은 이미지)에서 캐릭터 목록(이름 · 속성 · 직업)과 공식 이미지를 받아
+# 공개 게임 데이터 자동 갱신: 매일 두 번(또는 Actions → 게임 데이터 자동 갱신 → Run workflow)
+# EnkaNetwork 공개 데이터에서 에이전트 목록(이름 · 등급 · 특성 · 속성 · 추가 능력)과 진영, 아이콘을 받아
 # src/data/characters.json · public/img/를 갱신하고, 바뀌면 커밋 → 재배포 → 검토 이슈를 갱신합니다.
-name: 공식 데이터 자동 갱신
+name: 게임 데이터 자동 갱신
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '41 21 * * *'   # 매일 06:41 (한국 시간)
-    - cron: '41 9 * * *'    # 매일 18:41 (한국 시간) — 업데이트 · 픽업 당일 반영용
+    - cron: '17 21 * * *'   # 매일 06:17 (한국 시간)
+    - cron: '17 9 * * *'    # 매일 18:17 (한국 시간) — 업데이트 당일 반영용
   push:
     branches: [main]
-    paths: ['tools/sync_official.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
+    paths: ['tools/sync_enka.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
 
 permissions:
   contents: write
@@ -30,9 +30,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow opencv-python-headless
-      - name: 공식 사이트에서 받기
-        run: python3 tools/sync_official.py
+      - run: pip install pillow
+      - name: 공개 데이터 받기
+        run: python3 tools/sync_enka.py
       - name: 데이터 점검
         run: python3 tools/validate.py src/data
       - name: 바뀐 내용 커밋
@@ -42,7 +42,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data public/img
           if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; echo "변경 없음"; exit 0; fi
-          { echo "공식 데이터 자동 갱신"; echo; cat tools/.sync-report.md; } > /tmp/msg.txt
+          { echo "게임 데이터 자동 갱신"; echo; cat tools/.sync-report.md; } > /tmp/msg.txt
           git commit -F /tmp/msg.txt
           git push
           echo "changed=1" >> "$GITHUB_OUTPUT"
@@ -57,8 +57,8 @@ jobs:
         run: |
           TITLE="[자동] 데이터 검토 필요"
           NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
-          if grep -qE "^### (새 캐릭터|공식 정보로 고친|경고|자동 추가 후)" tools/.sync-report.md; then
-            { echo "공식 데이터 자동 갱신 결과입니다 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')). 확인 후 데이터를 채우면 됩니다."; echo; cat tools/.sync-report.md; } > /tmp/body.md
+          if grep -qE "^### (새 에이전트|공식 정보로 고친|경고)" tools/.sync-report.md; then
+            { echo "게임 데이터 자동 갱신 결과입니다 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')). 확인 후 ver · tier · limited 값을 채우고 \"auto\": true를 지우면 됩니다."; echo; cat tools/.sync-report.md; } > /tmp/body.md
             if [ -n "$NUM" ]; then gh issue edit "$NUM" --body-file /tmp/body.md; else gh issue create --title "$TITLE" --body-file /tmp/body.md; fi
           elif [ -n "$NUM" ]; then
             gh issue close "$NUM" --comment "검토할 항목이 없어 닫습니다."

@@ -1,14 +1,14 @@
 {
- "name": "아주르 프로밀리아 AUTO TEAM MAKER",
- "short_name": "아주프로 ATM",
- "start_url": "/Azuru_P/",
- "scope": "/Azuru_P/",
+ "name": "젠존제 AUTO TEAM MAKER",
+ "short_name": "젠존제 ATM",
+ "start_url": "/ZZZAT/",
+ "scope": "/ZZZAT/",
  "display": "standalone",
- "background_color": "#0b1020",
- "theme_color": "#0b1020",
+ "background_color": "#0c0d0b",
+ "theme_color": "#0c0d0b",
  "lang": "ko",
  "icons": [
-  { "src": "/Azuru_P/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-  { "src": "/Azuru_P/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  { "src": "/ZZZAT/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "/ZZZAT/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
  ]
 }

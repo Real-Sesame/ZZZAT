@@ -1,0 +1,89 @@
+{
+  "_note": "엔드 콘텐츠 3파티 정보. 기간이 바뀌면 stages(보스 · 약점 weak · 저항 resist · 유리한 특성 favor)만 고치면 편성 화면에 바로 반영됩니다. 보스 이름은 공략 사이트의 영문 표기를 그대로 둔 것도 있습니다.",
+  "modes": [
+    {
+      "id": "deadly",
+      "name": "위험한 강습전",
+      "short": "강습전",
+      "period": "2026-11-20 ~ 12-04",
+      "version": "3.3 · 3기",
+      "rule": "보스 3마리를 서로 다른 3파티로 각각 3분 동안 공격해 점수를 냅니다. 같은 에이전트는 한 번만 쓸 수 있습니다.",
+      "buffs": [
+        { "id": "wind-attack", "name": "바람 · 강공 강화", "desc": "바람 피해 · 바람 저항 관통, 강공 에이전트 치명타 피해 · 일반 공격 피해 증가", "favor": { "specs": ["attack"], "attrs": ["wind"] } },
+        { "id": "armorer", "name": "단조 · 전기/바람 강화", "desc": "방어력 · 예리 피해 증가, 강화 특수 스킬 · 필살기 후 전기/바람 피해 증가", "favor": { "specs": ["armorer"], "attrs": ["electric", "wind"] } },
+        { "id": "anomaly", "name": "이상 · 불/바람 강화", "desc": "이상 에이전트 공격력 · 불/바람 축적 증가, 속성 이상 치명타 시 에너지 · 이상 피해 증가", "favor": { "specs": ["anomaly"], "attrs": ["fire", "wind"] } }
+      ],
+      "stages": [
+        {
+          "name": "Infernal Revenant",
+          "weak": ["ice", "wind"], "resist": ["physical"],
+          "favor": { "specs": ["attack", "rupture"], "attrs": ["ice", "wind"] },
+          "avoid": { "specs": ["anomaly"] },
+          "tip": "보스가 받는 속성 이상 피해 30% 감소. 연속 패링 · 패링 지원 · 극한 회피로 파티 치명타 피해가 쌓입니다."
+        },
+        {
+          "name": "Kusarikku",
+          "weak": ["fire", "electric"], "resist": ["ice"],
+          "favor": { "specs": ["armorer"], "attrs": ["fire", "electric"] },
+          "avoid": { "specs": ["anomaly"] },
+          "tip": "보스가 받는 속성 이상 피해 40% 감소. 패링 지원 · 그로기 때 '노출'이 쌓여 열상 피해가 커집니다."
+        },
+        {
+          "name": "Phaethon of the Scorched Horizon",
+          "weak": ["ice", "wind"], "resist": ["physical"],
+          "favor": { "specs": ["anomaly"], "attrs": ["ice", "wind", "lumen"] },
+          "tip": "강화 패턴 중 속성 이상을 걸 때마다 보호 스택이 벗겨지고 개화 피해가 커집니다."
+        }
+      ],
+      "extra": { "name": "역경 모드: Integrated - Girtablullu", "weak": ["fire", "wind"], "resist": [], "tip": "속성 이상을 걸면 파티 이상 마스터리가 오릅니다." },
+      "confidence": "community",
+      "sources": ["labz", "game8"]
+    },
+    {
+      "id": "shiyu",
+      "name": "시유 방어전",
+      "short": "시유",
+      "period": "2026-11-27 ~ 12-11",
+      "version": "3.3 · 격변 구간 5방어선",
+      "rule": "5방어선은 보스전 3번을 서로 다른 3파티로 치릅니다. 5분 안에 처치해야 하며 방마다 버프가 다릅니다.",
+      "stages": [
+        {
+          "name": "1번방 · Conqueror",
+          "weak": ["electric", "wind"], "resist": ["physical"],
+          "favor": { "specs": ["attack"], "attrs": ["wind", "electric"] },
+          "buff": "강공 에이전트 바람 피해 +30% · 치명타 피해 +40%. 강화 특수 스킬 후 15초 동안 적 바람 저항 20% 무시",
+          "tip": "바람 · 전기 강공 딜러가 유리합니다. 물리는 보스가 저항합니다."
+        },
+        {
+          "name": "2번방 · Miasmic Terror Raptor",
+          "weak": ["fire", "electric"], "resist": ["ether"],
+          "favor": { "specs": ["armorer"], "attrs": ["fire", "electric"] },
+          "buff": "단조 에이전트 방어력 +15% · 예리 피해 +15%. 공격이 적 불 · 전기 저항 10% 무시",
+          "tip": "얼음 보스는 약점이 아니고, 물리 잡몹이 물리를 저항합니다."
+        },
+        {
+          "name": "3번방 · Miasmic Thracian",
+          "weak": ["ether", "wind"], "resist": ["electric"],
+          "favor": { "specs": ["anomaly"], "attrs": ["ether", "wind", "lumen"] },
+          "buff": "이상 마스터리 +30. 그로기 회복 10% 지연. 에테르 장막 안에서 공격력 +15% · 에테르 저항 20% 무시",
+          "tip": "에테르 장막을 쓰는 파티 · 에테르 이상 파티가 유리합니다. 얼음 잡몹은 얼음을 저항합니다."
+        }
+      ],
+      "confidence": "community",
+      "sources": ["labz"]
+    },
+    {
+      "id": "free",
+      "name": "자유 편성",
+      "short": "자유",
+      "period": "",
+      "version": "",
+      "rule": "파티마다 적의 약점 · 저항 속성을 직접 고릅니다. 콘텐츠 기간이 바뀌었는데 데이터가 아직 안 바뀌었을 때도 쓰세요.",
+      "stages": [
+        { "name": "1파티", "weak": [], "resist": [], "favor": { "specs": [], "attrs": [] } },
+        { "name": "2파티", "weak": [], "resist": [], "favor": { "specs": [], "attrs": [] } },
+        { "name": "3파티", "weak": [], "resist": [], "favor": { "specs": [], "attrs": [] } }
+      ]
+    }
+  ]
+}

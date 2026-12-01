@@ -1,31 +1,43 @@
 {
-  "site": "Azuru_P",
-  "name": "아주르 프로밀리아 AUTO TEAM MAKER",
-  "short": "아주프로 ATM",
-  "dataVersion": "0.1.4",
-  "gameVersion": "1.0 (한국 정식 출시 2026-11-26)",
-  "updated": "2026-11-27",
-  "dataBasis": "정식 출시 당일이라 스킬 · 각인 데이터는 CBT(클로즈 베타) 기준입니다. 정식판에서 수치 · 직업 성능(특히 파괴 직업 상향 예고)이 달라질 수 있습니다.",
+  "site": "ZZZAT",
+  "name": "젠존제 AUTO TEAM MAKER",
+  "short": "젠존제 ATM",
+  "dataVersion": "0.1.0",
+  "gameVersion": "3.3",
+  "updated": "2026-12-01",
+  "dataBasis": "에이전트 이름 · 등급 · 특성 · 속성 · 추가 능력은 공개 게임 데이터(EnkaNetwork) 기준으로 자동 갱신됩니다. 콘텐츠 보스 · 약점 · 버프는 3.3 버전 기준이며, 새 기간이 시작되면 src/data/contents.json만 고치면 됩니다.",
   "labels": {
-    "prof": {
-      "eruption": "폭발",
-      "assault": "맹공",
-      "rupture": "파괴",
-      "amplifier": "증폭",
-      "imbuement": "부여",
-      "none": "-"
+    "spec": {
+      "attack": "강공",
+      "stun": "격파",
+      "anomaly": "이상",
+      "support": "지원",
+      "defense": "방어",
+      "rupture": "명파",
+      "armorer": "단조"
     },
-    "profDesc": {
-      "eruption": "각인을 소모하지 않고 큰 폭발 피해. 각인을 최대치로 유지하기 쉬움",
-      "assault": "각인을 빠르게 소모해 높은 피해",
-      "rupture": "각인을 계속 소모해 적의 자세(강인도) 게이지를 깎음",
-      "amplifier": "각인을 효율적으로 쌓는 서포터",
-      "imbuement": "각인을 소모해 회복 · 디버프 등 다양한 지원"
+    "specDesc": {
+      "attack": "직접 큰 피해를 주는 딜러. 격파 · 지원과 함께 쓰는 게 기본",
+      "stun": "그로기 게이지를 빠르게 쌓아 적을 그로기로 만들고, 그 동안 받는 피해를 키움",
+      "anomaly": "속성 이상(강타 · 연소 · 동결 · 감전 · 침식 등)을 쌓아 피해를 줌. 다른 속성 이상 에이전트와 함께 쓰면 무질서 발동",
+      "support": "공격력 · 피해 증가 버프나 디버프로 파티를 강화",
+      "defense": "보호막 · 패링 · 디버프로 생존과 보조를 맡음",
+      "rupture": "체력(관입력) 기반 관입 피해로 싸우는 딜러. 방어력을 무시하는 피해",
+      "armorer": "방어력 기반 '예리' 피해로 싸우는 딜러"
     },
-    "group": {
+    "role": {
       "dps": "딜러",
-      "breaker": "브레이커",
-      "support": "서포터"
+      "stun": "격파",
+      "support": "보조"
+    },
+    "roleOf": {
+      "attack": "dps",
+      "anomaly": "dps",
+      "rupture": "dps",
+      "armorer": "dps",
+      "stun": "stun",
+      "support": "support",
+      "defense": "support"
     },
     "confidence": {
       "official": "공식",
@@ -33,171 +45,47 @@
       "estimate": "추정"
     }
   },
-  "elements": [
-    {
-      "id": "fire",
-      "name": "불",
-      "color": "#e5533b",
-      "mark": "파티 공격력 증가"
-    },
-    {
-      "id": "water",
-      "name": "물",
-      "color": "#2f84e0",
-      "mark": "대상 방어력 잠시 감소"
-    },
-    {
-      "id": "ice",
-      "name": "얼음",
-      "color": "#38b6d6",
-      "mark": "파티 물리 · 마법 관통 증가"
-    },
-    {
-      "id": "nature",
-      "name": "나무",
-      "color": "#3fa34d",
-      "mark": "조작 캐릭터 HP 일부 회복"
-    },
-    {
-      "id": "wind",
-      "name": "바람",
-      "color": "#25b394",
-      "mark": "파티 결전(필살) 게이지 충전 효율 증가"
-    },
-    {
-      "id": "earth",
-      "name": "땅",
-      "color": "#b07a35",
-      "mark": "자세(강인도) 게이지 피해 증가"
-    },
-    {
-      "id": "thunder",
-      "name": "번개",
-      "color": "#8f6ae8",
-      "mark": "파티 치명타 확률 · 치명타 피해 증가"
-    },
-    {
-      "id": "light",
-      "name": "빛",
-      "color": "#d9a90e",
-      "mark": "고정 피해 1회 추가"
-    },
-    {
-      "id": "dark",
-      "name": "어둠",
-      "color": "#9a4a8f",
-      "mark": "파티 모든 원소 피해 증가"
-    }
+  "attrs": [
+    { "id": "physical", "name": "물리", "color": "#e8b931", "icon": "IconPhysical", "anomaly": "강타" },
+    { "id": "fire", "name": "불", "color": "#ff5a2e", "icon": "IconFire", "anomaly": "연소" },
+    { "id": "ice", "name": "얼음", "color": "#4cc6f2", "icon": "IconIce", "anomaly": "동결 · 쇄빙" },
+    { "id": "electric", "name": "전기", "color": "#4d8dff", "icon": "IconElectric", "anomaly": "감전" },
+    { "id": "ether", "name": "에테르", "color": "#f05ac8", "icon": "IconEther", "anomaly": "침식" },
+    { "id": "wind", "name": "바람", "color": "#3fd6a0", "icon": "IconWind", "anomaly": "바람 속성 이상" },
+    { "id": "lumen", "name": "루멘", "color": "#ffe27a", "icon": "IconLumiflux", "anomaly": "루멘 속성 이상" }
   ],
-  "markRule": "같은 원소 각인이 쌓이면 그 원소의 파티 효과가 붙고, 5초마다 다음 공격에 그 원소의 추가 타격이 1회 들어갑니다.",
-  "chart": {
-    "_note": "공격 원소 → 상성 우위(+25%) / 열세(-25%). 불·물·얼음·나무·바람·땅·번개는 고리 상성, 빛·어둠은 서로만 상성.",
-    "bonus": 25,
-    "strong": {
-      "fire": [
-        "ice",
-        "nature"
-      ],
-      "water": [
-        "fire",
-        "earth"
-      ],
-      "ice": [
-        "nature",
-        "thunder"
-      ],
-      "nature": [
-        "wind",
-        "water"
-      ],
-      "wind": [
-        "earth",
-        "ice"
-      ],
-      "earth": [
-        "thunder",
-        "fire"
-      ],
-      "thunder": [
-        "water",
-        "wind"
-      ],
-      "light": [
-        "dark"
-      ],
-      "dark": [
-        "light"
-      ]
-    },
-    "weak": {
-      "fire": [
-        "water",
-        "earth"
-      ],
-      "water": [
-        "nature",
-        "thunder"
-      ],
-      "ice": [
-        "fire",
-        "wind"
-      ],
-      "nature": [
-        "fire",
-        "ice"
-      ],
-      "wind": [
-        "nature",
-        "thunder"
-      ],
-      "earth": [
-        "water",
-        "wind"
-      ],
-      "thunder": [
-        "ice",
-        "earth"
-      ],
-      "light": [],
-      "dark": []
-    },
-    "confidence": "community"
+  "subAttrs": {
+    "frost": "서리(얼음 취급)",
+    "auric": "현묵(에테르 취급)",
+    "honed": "특수 물리"
   },
+  "factions": [
+    { "id": "cunning", "name": "교활한 토끼굴", "en": "Cunning Hares" },
+    { "id": "victoria", "name": "빅토리아 하우스키핑", "en": "Victoria Housekeeping Co." },
+    { "id": "belobog", "name": "벨로보그 중공업", "en": "Belobog Heavy Industries" },
+    { "id": "calydon", "name": "칼리돈의 아들", "en": "Sons of Calydon" },
+    { "id": "section6", "name": "대공동 6과", "en": "Hollow Special Operations Section 6" },
+    { "id": "publicsec", "name": "치안국", "en": "New Eridu Public Security" },
+    { "id": "obol", "name": "오볼루스 소대", "en": "Obol Squad" },
+    { "id": "lyra", "name": "스타즈 오브 리라", "en": "Stars of Lyra" },
+    { "id": "mockingbird", "name": "모킹버드", "en": "Mockingbird" },
+    { "id": "yunkui", "name": "운규산", "en": "Yunkui Summit" },
+    { "id": "spook", "name": "스푸크 섁", "en": "Spook Shack" },
+    { "id": "krampus", "name": "크람푸스의 검은 가지", "en": "Krampus Compliance Authority" },
+    { "id": "angels", "name": "망상 엔젤", "en": "Angels of Delusion" },
+    { "id": "phaethon", "name": "파에톤", "en": "Phaethon" },
+    { "id": "roscaelifer", "name": "로스캘리퍼", "en": "Roscaelifer" },
+    { "id": "dayat", "name": "다야트 맹약", "en": "Covenant of Dayat" },
+    { "id": "unknown", "name": "미확인", "en": "Unknown" }
+  ],
+  "factionNote": "진영 한국어 표기 중 일부(스타즈 오브 리라 · 스푸크 섁 · 망상 엔젤 · 다야트 맹약)는 인게임 표기와 다를 수 있습니다. meta.json에서 이름만 고치면 됩니다.",
   "sources": [
-    {
-      "id": "gw-tier",
-      "name": "GameWith 티어표(CBT)",
-      "url": "https://gamewith.ai/azurpromilia/en/tier-list"
-    },
-    {
-      "id": "gw-team",
-      "name": "GameWith 추천 파티(CBT)",
-      "url": "https://gamewith.ai/azurpromilia/en/best-team"
-    },
-    {
-      "id": "gw-char",
-      "name": "GameWith 캐릭터(CBT)",
-      "url": "https://gamewith.ai/azurpromilia/en/characters"
-    },
-    {
-      "id": "gw-elem",
-      "name": "GameWith 원소 상성",
-      "url": "https://gamewith.ai/azurpromilia/en/element-matchups"
-    },
-    {
-      "id": "kr-tier",
-      "name": "국내 티어 · 조합 정리(2026-11-24)",
-      "url": "https://windsubok8.kr/2026/11/24/%EC%95%84%EC%A3%BC%EB%A5%B4-%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84-%EC%BA%90%EB%A6%AD%ED%84%B0-%ED%8B%B0%EC%96%B4%ED%91%9C/"
-    },
-    {
-      "id": "tgw",
-      "name": "TheGamesWiki 캐릭터 이름",
-      "url": "https://thegameswiki.com/azur-promilia/wiki/characters"
-    },
-    {
-      "id": "nexon",
-      "name": "넥슨 공식 사이트",
-      "url": "https://azurpromilia.nexon.com/"
-    }
+    { "id": "enka", "name": "EnkaNetwork 공개 게임 데이터", "url": "https://github.com/EnkaNetwork/API-docs" },
+    { "id": "scrape", "name": "ZenlessAssetScrape (진영)", "url": "https://github.com/seriaati/ZenlessAssetScrape" },
+    { "id": "labz", "name": "ZZZ Team Forge (콘텐츠 보스 · 버프 정리)", "url": "https://labz55.com/zzzteamforge/en/deadly-assault" },
+    { "id": "game8", "name": "Game8 Deadly Assault", "url": "https://game8.co/games/Zenless-Zone-Zero/archives/489103" },
+    { "id": "hoyo", "name": "호요버스 3.3 버전 안내", "url": "https://www.hoyoverse.com/ko-kr/news/166759" },
+    { "id": "yt-33", "name": "3.3 위험한 강습전 공략 영상", "url": "https://www.youtube.com/watch?v=SBfOBtcl_KE" },
+    { "id": "community", "name": "국내 커뮤니티 정리", "url": "https://arca.live/b/zenlesszonezero" }
   ]
 }
