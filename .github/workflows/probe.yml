@@ -1,0 +1,16 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://static.nanoka.cc
+          curl -s $B/manifest.json | head -c 3000; echo
+          for v in $(curl -s $B/manifest.json | python3 -c "import json,sys; d=json.load(sys.stdin)['zzz']; print(' '.join(sorted({str(x) for x in d.values() if isinstance(x,(str,int,float))})))"); do
+            for f in character.json avatar.json agent.json ko/character.json en/character.json; do
+              echo "== $v/$f"; curl -s -o /tmp/o -w "%{http_code} %{size_download}\n" $B/zzz/$v/$f; head -c 700 /tmp/o; echo
+            done
+          done
