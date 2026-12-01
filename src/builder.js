@@ -61,11 +61,17 @@ export function combine(h, team, d, o, ctx, D) {
     // 이 방 과거 기록이 이 에이전트 출시 전 기간뿐이면(그때는 쓸 수 없던 조합) 최신 전체 통계를 거의 그대로 믿음
     const isNew = ctx.newest > 0 && team.some(u => verNum(u.ver) > ctx.newest);
     const rel = o.rel || o.rel1;
-    const [v, trust] = blend(100 * rel * (isNew ? D.overallNew : D.overallFactor) + (isNew ? pop(o.app) : pop(o.app) / 2), o);
+    // 전체 통계는 이 방 버프를 모르므로, 메인 특성이 이 방 버프 대상이 아니면 조금 깎음
+    const fs = ((ctx.stage || {}).favor || {}).specs || [];
+    const fit = fs.length && !fs.includes(team[0].spec) ? D.offBuff : 1;
+    const [v, trust] = blend((100 * rel * (isNew ? D.overallNew : D.overallFactor) + (isNew ? pop(o.app) : pop(o.app) / 2)) * fit, o);
     return { score: Math.round(v * m + D.tiebreak * h), src: 'overall', mult: m, trust, isNew };
   }
   return { score: Math.round(est * m), src: 'heur', mult: m };
 }
+
+// 이번 기간 커뮤니티 추천: 실전 통계가 아직 없는 신규 조합도 위로 오도록 하한(floor)을 두고 소폭 가점
+export const pickScore = (sc, tier, P) => Math.round(Math.max(sc, tier === 'best' ? P.bestFloor : P.altFloor) + (tier === 'best' ? P.best : P.alt));
 
 // 화면용 배치: 1번 메인, 2번 격파, 그다음 딜러, 방어, 지원 순
 const SLOT = { stun: 0, attack: 1, anomaly: 1, rupture: 1, armorer: 1, defense: 2, support: 3 };
@@ -158,6 +164,8 @@ export function scoreTeam(team, ctx) {
   const d = ctx.data ? ctx.data.get(k) : null;
   const o = ctx.overall ? ctx.overall.get(k) : null;
   const c = combine(score, ord, d || null, o || null, ctx, S.data);
+  const pk = ctx.picks ? ctx.picks.get(k) : null;
+  if (pk) { c.score = pickScore(c.score, pk, S.picks); reasons.unshift({ t: 'good', k: pk === 'best' ? 'pickBest' : 'pickAlt' }); }
   if (c.src === 'stage') reasons.unshift({ t: c.trust >= 0.5 ? 'good' : 'warn', k: c.trust >= 0.5 ? 'data' : 'dataLow', v: d });
   else if (c.src === 'overall') reasons.unshift({ t: c.isNew ? 'good' : 'warn', k: c.isNew ? 'dataNew' : 'dataAll', v: o });
   else reasons.unshift({ t: 'warn', k: 'noData' });
@@ -252,7 +260,9 @@ export function fastScore(X, t, ctx) {
   const k = teamKey(ord.map(u => u.gid));
   const d = ctx.data ? ctx.data.get(k) : null;
   const o = ctx.overall ? ctx.overall.get(k) : null;
-  return combine(score, ord, d || null, o || null, ctx, S.data).score;
+  const pk = ctx.picks ? ctx.picks.get(k) : null;
+  const sc = combine(score, ord, d || null, o || null, ctx, S.data).score;
+  return pk ? pickScore(sc, pk, S.picks) : sc;
 }
 
 // opts: { parties, stages[], fixedMains[], pinned[] (id 배열 또는 null) }
@@ -266,7 +276,9 @@ export function buildParties(data, ownedIds, opts = {}) {
   const toMap = list => { const m = new Map(); for (const t of list || []) if (t.ids && t.ids.length === 3) m.set(teamKey(t.ids), t); return m; };
   const dataMaps = (opts.usageStages || []).map(toMap);
   const overallMap = toMap(opts.usageOverall);
-  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '', data: dataMaps[i] || null, overall: overallMap, mult: opts.mult || {}, newest: verNum((opts.stageNewest || [])[i] || ''), stale: phaseNum((opts.stageNewest || [])[i]) > 0 && phaseNum(opts.overallNewest) > phaseNum((opts.stageNewest || [])[i]) });
+  const byIdG = Object.fromEntries(all.map(c => [c.id, c.gid]));
+  const pickMaps = (opts.picks || []).map(st => { const m = new Map(); if (!st) return m; for (const tier of ['alt', 'best']) for (const ids of st[tier] || []) { const g = ids.map(x => byIdG[x]); if (g.every(Boolean)) m.set(teamKey(g), tier); } return m; });
+  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '', data: dataMaps[i] || null, overall: overallMap, picks: pickMaps[i] || null, mult: opts.mult || {}, newest: verNum((opts.stageNewest || [])[i] || ''), stale: phaseNum((opts.stageNewest || [])[i]) > 0 && phaseNum(opts.overallNewest) > phaseNum((opts.stageNewest || [])[i]) });
 
   const parties = Array(N).fill(null);
   const used = new Set();

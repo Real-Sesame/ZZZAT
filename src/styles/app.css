@@ -307,3 +307,5 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); colo
 @media (max-width: 760px) { .train { grid-template-columns: 1fr; } }
 .reasons .chip, .alts .alt { white-space: normal; text-align: left; }
 .party { min-width: 0; overflow-wrap: anywhere; }
+.pop.picks { border-top-style: solid; border-top-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+.pop.picks .chip { font-size: 11px; padding: 0 6px; }

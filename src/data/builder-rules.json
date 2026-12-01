@@ -91,7 +91,15 @@
       "multMin": 0.7,
       "multMax": 1.5,
       "staleBlend": 0.45,
-      "staleMissing": 0.9
+      "staleMissing": 0.9,
+      "offBuff": 0.92
+    },
+    "picks": {
+      "desc": "이번 기간 커뮤니티 추천(picks.json). 기대 점수를 하한(floor)까지 올린 뒤 가점. 실전 통계가 아직 없는 신규 에이전트 조합도 추천대로 올라옴",
+      "bestFloor": 110,
+      "altFloor": 100,
+      "best": 6,
+      "alt": 3
     }
   },
   "confidence": "estimate"
