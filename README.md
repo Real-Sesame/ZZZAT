@@ -30,7 +30,7 @@ src/data/builder-rules.json 자동 편성 점수표
 - 필드 설명은 `docs/SCHEMA.md`. 고친 뒤 `npm run check`로 참조 오류를 확인합니다(배포 때도 자동 점검, 오류가 있으면 배포가 멈춤).
 
 ## 자동 갱신 (공개 게임 데이터)
-`게임 데이터 자동 갱신` 워크플로(`.github/workflows/sync.yml`)가 **하루 두 번(06:17 · 18:17, 한국 시간)** 돌고, **Actions → 게임 데이터 자동 갱신 → Run workflow**로 바로 돌릴 수도 있습니다.
+`게임 데이터 자동 갱신` 워크플로(`.github/workflows/sync.yml`)가 **3시간마다(한국 시간 00:17 · 03:17 · 06:17 …)** 돌고, **Actions → 게임 데이터 자동 갱신 → Run workflow**로 바로 돌릴 수도 있습니다.
 
 | 항목 | 자동 | 출처 |
 |---|---|---|

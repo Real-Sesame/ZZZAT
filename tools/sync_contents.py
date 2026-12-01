@@ -1,4 +1,4 @@
-# 엔드 콘텐츠(위험한 강습전 · 시유 방어전) 자동 갱신 — GitHub Actions에서 하루 두 번
+# 엔드 콘텐츠(위험한 강습전 · 시유 방어전) 자동 갱신 — GitHub Actions에서 3시간마다
 #
 # 지금 진행 중인 기간의 보스 · 약점 · 저항 · 버프를 공개 게임 데이터에서 읽어 src/data/contents.json을 다시 씀.
 #   1순위 nanoka (static.nanoka.cc) : 라이브 버전의 강습전/시유 기간(begin~end)과 상세(약점 · 저항 · 버프). 한국어 → 영어 순서
@@ -28,10 +28,10 @@ SPEC_WORDS = {
     "armorer": ["Armorer specialty", "[단조]", "단조 특성"],
 }
 ATTR_WORDS = {
-    "physical": ["Physical DMG", "물리 피해", "Physical Anomaly"], "fire": ["Fire DMG", "불 속성 피해", "Fire Anomaly", "Fire and"],
-    "ice": ["Ice DMG", "얼음 속성 피해", "Ice Anomaly"], "electric": ["Electric DMG", "전기 속성 피해", "Electric Anomaly"],
-    "ether": ["Ether DMG", "에테르 피해", "에테르 속성 피해", "Ether Anomaly", "Ether Veil", "에테르 장막"],
-    "wind": ["Wind DMG", "바람 속성 피해", "Wind Anomaly", "and Wind"], "lumen": ["Lumen", "Lumiflux", "루멘"],
+    "physical": ["Physical DMG", "물리 피해", "물리 속성", "Physical Anomaly"], "fire": ["Fire DMG", "불 속성", "Fire Anomaly", "Fire and"],
+    "ice": ["Ice DMG", "얼음 속성", "Ice Anomaly"], "electric": ["Electric DMG", "전기 속성", "Electric Anomaly"],
+    "ether": ["Ether DMG", "에테르 피해", "에테르 속성", "Ether Anomaly", "Ether Veil", "에테르 장막"],
+    "wind": ["Wind DMG", "바람 속성", "Wind Anomaly", "and Wind"], "lumen": ["Lumen", "Lumiflux", "루멘"],
 }
 AVOID_ANOMALY = [r"Attribute Anomaly DMG[^.]*(taken|takes|received)[^.]*reduced", r"(받는|받은) 속성 이상 피해[^.]*(감소|줄어)", r"속성 이상 피해[^.]*받[^.]*(감소|줄어)"]
 lines = []
@@ -262,7 +262,7 @@ def main():
     live = data["live"]
     deadly = dict(oldm.get("deadly", {}))
     deadly.update({"id": "deadly", "name": "위험한 강습전", "short": "강습전", "period": f"{fmt(bb)} ~ {fmt(be)[5:]}",
-                   "start": fmt(bb), "end": fmt(be), "version": f"{live} · {data.get('label_boss', bid)}",
+                   "start": fmt(bb), "end": fmt(be), "version": f"{live} 버전" + (f" · {data['label_boss']}" if data.get("label_boss") else ""),
                    "buffs": buffs, "stages": stages, "confidence": "official", "sources": ["nanoka" if src == "nanoka" else "npm-data"], "auto": True})
     if extra:
         deadly["extra"] = extra
@@ -270,7 +270,7 @@ def main():
         deadly.pop("extra", None)
     shiyu = dict(oldm.get("shiyu", {}))
     shiyu.update({"id": "shiyu", "name": "시유 방어전", "short": "시유", "period": f"{fmt(sb)} ~ {fmt(se)[5:]}",
-                  "start": fmt(sb), "end": fmt(se), "version": f"{live} · 격변 구간 5방어선 ({data.get('label_shiyu', sid)})",
+                  "start": fmt(sb), "end": fmt(se), "version": f"{live} 버전 · 격변 구간 5방어선" + (f" · {data['label_shiyu']}" if data.get("label_shiyu") else ""),
                   "stages": sst, "confidence": "official", "sources": ["nanoka" if src == "nanoka" else "npm-data"], "auto": True})
     for m in (deadly, shiyu):
         if not m.get("rule"):
@@ -280,8 +280,8 @@ def main():
     new["updated"] = now.astimezone(KST).strftime("%Y-%m-%d")
     new["live"] = live
     new["source"] = src
-    changed = json.dumps([m.get("stages") for m in new["modes"]] + [deadly.get("period"), shiyu.get("period")], ensure_ascii=False) != \
-        json.dumps([m.get("stages") for m in old["modes"]] + [oldm.get("deadly", {}).get("period"), oldm.get("shiyu", {}).get("period")], ensure_ascii=False)
+    key = lambda ms: json.dumps([{k: m.get(k) for k in ("stages", "buffs", "extra", "period", "version")} for m in ms], ensure_ascii=False)
+    changed = key(new["modes"]) != key(old["modes"])
     if changed:
         lines.append("### 콘텐츠 갱신")
         lines.append(f"- 위험한 강습전 {deadly['period']}: " + " / ".join(s["name"] for s in stages))

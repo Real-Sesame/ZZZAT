@@ -1,4 +1,4 @@
-# 공개 게임 데이터 자동 갱신 (GitHub Actions에서 하루 두 번 · 내 컴퓨터에서도 실행 가능)
+# 공개 게임 데이터 자동 갱신 (GitHub Actions에서 3시간마다 · 내 컴퓨터에서도 실행 가능)
 #
 # 1) EnkaNetwork/API-docs (게임 데이터 공개 저장소)
 #    - store/zzz/avatars.json      : 에이전트 id · 등급 · 특성 · 속성 · 아이콘 번호
