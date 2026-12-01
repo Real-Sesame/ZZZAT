@@ -34,14 +34,16 @@ const usageFor = modeId => {
 };
 // 돌파 · 엔진 배율: 캐릭터별 '그 돌파(엔진)일 때 평균 점수 ÷ 전체 유저 평균'. 데이터가 없으면 1
 const AG = usage.agents || {};
-function factorMs(a, key, m) {
+function factorMs(a, key, m, rank) {
+  if (rank !== 'S') return 1; // A급은 대부분 6돌까지 쉽게 모여 돌파별 통계가 들쭉날쭉 → 반영 안 함
   const r = (a.ms || {})[key] || [], mp = a.mp || [];
+  const ok = k => r[k] > 0 && (mp[k] || 0) >= 1; // 그 돌파 유저가 1% 이상일 때만 믿음
   let num = 0, den = 0;
   r.forEach((v, k) => { if (v > 0 && (mp[k] || 0) > 0) { num += v * mp[k]; den += mp[k]; } });
   if (!den) return 1;
-  let rm = r[m] > 0 ? r[m] : 0;
-  for (let k = m; !rm && k >= 0; k--) if (r[k] > 0) rm = r[k];
-  for (let k = m; !rm && k < 7; k++) if (r[k] > 0) rm = r[k];
+  let rm = ok(m) ? r[m] : 0;
+  for (let k = m; !rm && k >= 0; k--) if (ok(k)) rm = r[k];
+  for (let k = m; !rm && k < 7; k++) if (ok(k)) rm = r[k];
   return rm ? rm / (num / den) : 1;
 }
 function factorEng(a, key, choice) {
@@ -62,7 +64,7 @@ function multFor(modeId) {
   for (const id of state.owned) {
     const c = CH[id], a = AG[c.gid];
     if (!a) continue;
-    const f = keys.reduce((x, k) => x + factorMs(a, k, dupe(id)) * factorEng(a, k, state.engines[id]), 0) / keys.length;
+    const f = keys.reduce((x, k) => x + factorMs(a, k, dupe(id), c.rank) * factorEng(a, k, state.engines[id]), 0) / keys.length;
     if (Math.abs(f - 1) > 0.001) out[c.gid] = Math.max(D.multMin, Math.min(D.multMax, f));
   }
   return out;
@@ -174,7 +176,7 @@ function presetCard(t) {
 // ---------- 파티 편성 ----------
 const REASON = {
   noDps: () => '딜러 없음', threeDps: () => '딜러 3명', twoDps: () => '딜러 2명(손해)', noSup: () => '격파 · 보조 없음',
-  disorder: () => '무질서(다른 속성 이상 2명)', sameAnom: () => '같은 속성 이상 2명', dblAtk: () => '더블 강공(추가 능력 조건)',
+  disorder: () => '무질서(다른 속성 이상 2명)', anomTrio: () => '이상 3명 무질서', sameAnom: () => '같은 속성 이상 2명', dblAtk: () => '더블 강공(추가 능력 조건)',
   stunTeam: () => '딜러 + 격파 + 보조 정석', hyper: () => '딜러 + 보조 2', dblStun: () => '격파 2명', stunMain: () => '딜러가 없어 격파가 메인',
   aaMainOn: v => `${nm(v)} 추가 능력 발동`, aaMainOff: v => `${nm(v)} 추가 능력 꺼짐`, aaSubOff: v => `추가 능력 꺼짐: ${v.map(nm).join('·')}`,
   weak: v => `약점 ${AT[v].name}`, resist: v => `저항 ${AT[v].name}`,
@@ -183,7 +185,7 @@ const REASON = {
   data: v => `실전 ${v.phase} · 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점${v.score1 ? ` (1돌 ${Number(v.score1).toLocaleString()})` : ''}`,
   dataAll: v => `이 보스 기록 없음 · 전체 인기 조합(사용률 ${v.app}%)`,
   dataLow: v => `실전 기록 있으나 표본 적음(사용률 ${v.app}%) · 추정 반영`,
-  noData: () => '실전 기록 없음 · 추정 점수', dataNew: v => `이 보스 과거 기록이 출시 전뿐 → 최신 전체 통계(${v.phase} 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점)`, mult: v => `돌파 · 엔진 보정 ×${v.toFixed(2)}`
+  noData: () => '실전 기록 없음 · 추정 점수', dataNew: v => `이 보스 과거 기록이 출시 전뿐 → 최신 전체 통계(${v.phase} 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점)`, mult: v => `돌파 · 엔진 보정 ×${v.toFixed(2)}`, staleMix: v => `최신 ${v.phase} 통계와 합산(사용률 ${v.app}%)`, staleGone: () => '최신 기간엔 거의 안 쓰는 조합'
 };
 const WHY = { attr: '같은 속성', faction: '같은 진영', spec: '특성 조건', parry: '패링 지원' };
 
@@ -214,7 +216,7 @@ views.builder = (q) => {
     <h4 class="rost-h">S급</h4><div class="roster">${byRank('S').map(rosterItem).join('')}</div>
     <h4 class="rost-h">A급</h4><div class="roster">${byRank('A').map(rosterItem).join('')}</div>
   </details>
-  <details class="card train-box" id="b-train"><summary class="row" style="justify-content:space-between"><b>육성 설정 · 돌파 · 엔진</b><span class="note">설정한 만큼 실제 평균 점수 차이로 보정 · 비워 두면 평균 유저 기준</span></summary><div id="b-train-list"></div></details>
+  <details class="card train-box" id="b-train"><summary class="row" style="justify-content:space-between"><b>육성 설정 · 돌파 · 엔진</b><span class="note">돌파 기본 0돌 · 엔진 미설정은 평균 유저 기준 · 실제 평균 점수 차이로 보정</span></summary><div id="b-train-list"></div></details>
   <div id="b-out"></div>`;
 };
 function trainHtml() {
@@ -228,7 +230,7 @@ function trainHtml() {
       <select data-ms="${c.id}" aria-label="${esc(c.name)} 돌파">${[0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${dupe(c.id) === n ? 'selected' : ''}>${n}돌${(a.mp || [])[n] ? ` (${a.mp[n]}%)` : ''}</option>`).join('')}</select>
       <select data-eng="${c.id}" aria-label="${esc(c.name)} 엔진"><option value="">엔진: 평균(미설정)</option>${es.map(e => `<option value="${esc(e[0])}" ${state.engines[c.id] === e[0] ? 'selected' : ''}>${e[4] ? 'S ' : ''}${esc(e[0])} · ${e[1]}%</option>`).join('')}<option value="__none" ${state.engines[c.id] === '__none' ? 'selected' : ''}>그 외 엔진</option></select>
       ${(() => { const f = multFor(state.mode)[c.gid]; return f ? `<span class="note ${f >= 1 ? 'up' : 'down'}">×${f.toFixed(2)}</span>` : '<span class="note">×1.00</span>'; })()}</div>`;
-  }).join('')}</div><p class="note" style="margin:8px 0 0">괄호 안 %는 그 돌파를 쓰는 유저 비율, 엔진 옆 %는 사용률입니다(Prydwen 통계). 배율은 메인 60% · 나머지 30%만 파티 점수에 반영됩니다.</p>`;
+  }).join('')}</div><p class="note" style="margin:8px 0 0">배율 = 그 돌파 · 엔진일 때 평균 점수 ÷ 전체 유저 평균(Prydwen 통계)이라, 0돌은 1보다 조금 낮게 나오는 게 정상입니다. 괄호 %는 그 돌파 유저 비율, 엔진 옆 %는 사용률. 파티 점수엔 메인 60% · 나머지 30%만 반영되고, A급 돌파는 통계가 들쭉날쭉해 반영하지 않습니다.</p>`;
 }
 const rosterItem = c => `<label title="${esc(c.name)} · ${L.spec[c.spec]} · ${AT[c.attr]?.name}"><input type="checkbox" value="${c.id}" ${state.owned.includes(c.id) ? 'checked' : ''}>${pf(c, 'sm')}<span>${esc(c.name)}${dupe(c.id) ? ` <small>${dupe(c.id)}돌</small>` : ''}</span></label>`;
 
@@ -239,7 +241,7 @@ function renderBuild() {
   const mode = MODE[state.mode];
   const stages = stagesOf(state.mode);
   const U = usageFor(state.mode);
-  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned, usageStages: U.stages, usageOverall: U.overall, mult: multFor(state.mode), stageNewest: U.meta.map(m => m.newest || '') });
+  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned, usageStages: U.stages, usageOverall: U.overall, mult: multFor(state.mode), stageNewest: U.meta.map(m => m.newest || ''), overallNewest: ((usage.phases || {})[state.mode] || [])[0] || '' });
   const tl = $('#b-train-list'); if (tl && $('#b-train').open) tl.innerHTML = trainHtml();
   lastResult = r;
   const usedAll = new Set(r.parties.filter(Boolean).flatMap(p => p.team.map(u => u.id)));
@@ -281,7 +283,7 @@ function renderBuild() {
   }
   h += `</div>
   ${mode.extra ? `<div class="card"><b>${esc(mode.extra.name)}</b> <span class="chips" style="display:inline-flex">${wr(mode.extra)}</span><p class="note" style="margin:4px 0 0">${esc(mode.extra.tip || '')} 역경 모드는 1파티 도전이라 위 3파티와 따로 짜면 됩니다.</p></div>` : ''}
-  <p class="note">점수는 공략 기본기(추가 능력 발동, 딜러 + 격파 + 보조 또는 이상 2명 무질서, 약점 · 저항, 콘텐츠 버프)를 수치로 옮긴 비교용 추정치이며 실제 피해 계산이 아닙니다. ▲▼는 그 방 적의 약점 · 저항입니다. '추가 능력' 배지에 마우스를 올리면 누가 켜 줬는지 보입니다. 가중치는 <code>src/data/builder-rules.json</code>에서 바꿀 수 있습니다.</p>`;
+  <p class="note">기대 점수는 그 방 상위 조합을 100으로 둔 비교값입니다. 실전 통계(Prydwen, ${esc(usage.updated || '-')})가 있는 조합은 그 평균 점수로, 없는 조합만 추가 능력 · 구성 · 약점 · 버프로 추정합니다. ▲▼는 그 방 적의 약점 · 저항, '추가 능력' 배지에 마우스를 올리면 누가 켜 줬는지 보입니다. 가중치는 <code>src/data/builder-rules.json</code>에서 바꿀 수 있습니다.</p>`;
   out.innerHTML = h;
 }
 

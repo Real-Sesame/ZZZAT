@@ -73,7 +73,7 @@
     },
     "presetMatch": 14,
     "data": {
-      "desc": "실전 통계(그 보스에서 쓰인 조합의 평균 점수를 상위 조합 대비 %로)를 기대 점수로. 통계가 없는 조합은 추정 점수를 heurCap 이하로. 사용률이 trustApp(%)보다 낮으면 추정 쪽으로 당김. 그 보스 기록이 신규 에이전트 출시 전뿐이면 최신 전체 통계에 overallNew를 곱해 씀. 돌파 · 엔진: 캐릭터별 '돌파 · 엔진별 평균 점수 ÷ 전체 평균'을 배율로, 메인 wMain · 나머지 wSub 만큼만 반영",
+      "desc": "실전 통계(그 보스에서 쓰인 조합의 평균 점수를 상위 조합 대비 %로)를 기대 점수로. 통계가 없는 조합은 추정 점수를 heurCap 이하로. 사용률이 trustApp(%)보다 낮으면 추정 쪽으로 당김. 그 보스 기록이 신규 에이전트 출시 전뿐이면 최신 전체 통계에 overallNew를 곱해 씀. 돌파 · 엔진: 캐릭터별 '돌파 · 엔진별 평균 점수 ÷ 전체 평균'을 배율로, 메인 wMain · 나머지 wSub 만큼만 반영. 이 방 기록이 최신 기간보다 오래됐으면 최신 전체 통계와 staleBlend 비율로 섞고, 최신 통계에 없는 조합은 staleMissing을 곱함",
       "heurScale": 200,
       "heurCap": 62,
       "popMax": 8,
@@ -89,7 +89,9 @@
       "engNoData": 0.94,
       "engNone": 0.9,
       "multMin": 0.7,
-      "multMax": 1.5
+      "multMax": 1.5,
+      "staleBlend": 0.45,
+      "staleMissing": 0.9
     }
   },
   "confidence": "estimate"

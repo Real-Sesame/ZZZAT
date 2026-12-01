@@ -305,3 +305,5 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); colo
 .roster small { color: var(--gold); font-weight: 800; }
 .slot.gear { color: var(--gold); }
 @media (max-width: 760px) { .train { grid-template-columns: 1fr; } }
+.reasons .chip, .alts .alt { white-space: normal; text-align: left; }
+.party { min-width: 0; overflow-wrap: anywhere; }
