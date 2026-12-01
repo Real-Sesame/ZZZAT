@@ -96,7 +96,7 @@ def short(t, n=150):
     return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def parse_deadly(detail, names):
+def parse_deadly(detail, names, names_en=None):
     modes = sorted(detail.get("modes", []), key=lambda m: m.get("zoneType", 0))
     main = next((m for m in modes if len(m.get("zone", {})) >= 3), None)
     extra_m = next((m for m in modes if m is not main and m.get("zone")), None)
@@ -110,7 +110,7 @@ def parse_deadly(detail, names):
         mech = [clean(b.get("desc")) for b in (z.get("layerBuff") or {}).values() if clean(b.get("desc"))]
         suit = " ".join(x for x in mech if re.search(r"Suitable for|적합", x))
         other = [x for x in mech if not re.search(r"Suitable for|적합|Performance Points|퍼포먼스", x)]
-        st = {"name": boss_name(room, names) or z.get("name", ""), "weak": w, "resist": r,
+        st = {"name": boss_name(room, names) or z.get("name", ""), "nameEn": boss_name(room, names_en or {}), "weak": w, "resist": r,
               "favor": {"specs": favor_of(suit)["specs"], "attrs": list(w)}}
         if any(re.search(p, " ".join(other)) for p in AVOID_ANOMALY):
             st["avoid"] = {"specs": ["anomaly"]}
@@ -133,7 +133,7 @@ def parse_deadly(detail, names):
     return stages, buffs, extra
 
 
-def parse_shiyu(detail, names):
+def parse_shiyu(detail, names, names_en=None):
     zones = detail.get("zone", {})
     parents = [(k, z) for k, z in zones.items() if z.get("child")]
     if parents:
@@ -149,7 +149,7 @@ def parse_shiyu(detail, names):
         bs = [b for b in (z.get("layerBuff") or {}).values() if b.get("title") and clean(b.get("desc"))]
         buff = clean(bs[-1]["desc"]) if bs else ""
         f = favor_of(buff)
-        stages.append({"name": f"{i + 1}번방 · {boss_name(room, names)}", "weak": w, "resist": r,
+        stages.append({"name": f"{i + 1}번방 · {boss_name(room, names)}", "nameEn": boss_name(room, names_en or {}), "weak": w, "resist": r,
                        "favor": {"specs": f["specs"], "attrs": sorted(set(f["attrs"] + w), key=(f["attrs"] + w).index)},
                        "buff": short(buff, 170)})
     if len(stages) < 3:
@@ -171,7 +171,7 @@ def from_nanoka(now):
     except Exception:
         mons = {}
     names = {k: (v.get("ko") or v.get("kr") or v.get("en") or "") for k, v in mons.items()} if isinstance(mons, dict) else {}
-    out = {"live": live}
+    out = {"live": live, "names_en": {k: v.get("en", "") for k, v in mons.items()} if isinstance(mons, dict) else {}}
     for kind, meta_file in (("boss", "boss.json"), ("shiyu", "shiyu.json")):
         meta = get(f"{base}/{meta_file}")
         cur = None
@@ -257,8 +257,8 @@ def main():
     names = data["names"]
     (bid, bb, be), bdet = data["boss"]
     (sid, sb, se), sdet = data["shiyu"]
-    stages, buffs, extra = parse_deadly(bdet, names)
-    sst = parse_shiyu(sdet, names)
+    stages, buffs, extra = parse_deadly(bdet, names, data.get("names_en"))
+    sst = parse_shiyu(sdet, names, data.get("names_en"))
     live = data["live"]
     deadly = dict(oldm.get("deadly", {}))
     deadly.update({"id": "deadly", "name": "위험한 강습전", "short": "강습전", "period": f"{fmt(bb)} ~ {fmt(be)[5:]}",

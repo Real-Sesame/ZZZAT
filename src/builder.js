@@ -37,7 +37,33 @@ function pickMain(team, fixedMain, P) {
   return pool.slice().sort((a, b) => power(b, P) - power(a, P) || (b.rank === 'S') - (a.rank === 'S'))[0];
 }
 
-// team: 에이전트 3명. ctx: { rules, stage: {weak, resist, favor, avoid}, presets, fixedMain }
+
+// ---- 실전 데이터 · 돌파 반영: 추정 점수(h)와 실전 통계를 '기대 점수(0~100+)' 하나로 합침 ----
+// team: 에이전트 객체 3개(첫 번째가 메인), d: 이 방 실전 통계(없으면 null), o: 전체 인기 통계, dupes: {id: 돌파 0~6}
+export const teamKey = gids => { const [a, b, c] = gids.slice().sort((x, y) => x - y); return a * 1e8 + b * 1e4 + c; };
+export function combine(h, team, d, o, dupes, D) {
+  const ms = u => Math.max(0, Math.min(6, +(dupes && dupes[u.id]) || 0));
+  const lim = team.filter(u => u.rank === 'S' && u.limited);
+  const m1ok = lim.length > 0 && lim.every(u => ms(u) >= 1);
+  let mind = 0;
+  team.forEach((u, i) => { const extra = u.rank === 'S' ? Math.max(0, ms(u) - 1) : (ms(u) >= 6 ? 1 : 0); mind += extra * (i === 0 ? D.mindMain : D.mindSub); });
+  mind = Math.min(D.mindCap, mind);
+  const main = team[0];
+  const m0pen = main.rank === 'S' && main.limited && ms(main) === 0 ? D.m0Main : 1;
+  const pop = x => Math.min(D.popMax, D.popK * Math.log(1 + (x || 0)));
+  if (d) {
+    const rel = m1ok && d.rel1 > 0 ? d.rel1 : d.rel || d.rel1;
+    const base = 100 * rel * (D.confBase + (1 - D.confBase) * (d.conf ?? 1)) * (m1ok ? 1 : m0pen);
+    return { score: Math.round(base + pop(m1ok ? Math.max(d.app1, d.app) : d.app) + mind + D.tiebreak * h), src: 'stage', m1: m1ok && d.rel1 > 0, mind };
+  }
+  if (o) {
+    const rel = m1ok && o.rel1 > 0 ? o.rel1 : o.rel || o.rel1;
+    return { score: Math.round(100 * rel * D.overallFactor * (m1ok ? 1 : m0pen) + pop(o.app) / 2 + mind + D.tiebreak * h), src: 'overall', m1: m1ok && o.rel1 > 0, mind };
+  }
+  return { score: Math.round(Math.max(0, h) / D.heurScale * D.heurCap + mind / 2), src: 'heur', m1: false, mind };
+}
+
+// team: 에이전트 3명. ctx: { rules, stage: {weak, resist, favor, avoid}, presets, fixedMain, data, overall, dupes }
 export function scoreTeam(team, ctx) {
   const { rules, stage = {}, presets = [], fixedMain } = ctx;
   const S = rules.scoring;
@@ -115,7 +141,17 @@ export function scoreTeam(team, ctx) {
     if (variants.some(v => v.slice().sort().join() === ids)) { add(S.presetMatch, 'good', 'preset', p.name); break; }
   }
 
-  return { team: [main, ...allies], main, score, reasons, abil, archetype };
+  const ord = [main, ...allies];
+  const k = teamKey(ord.map(u => u.gid));
+  const d = ctx.data ? ctx.data.get(k) : null;
+  const o = !d && ctx.overall ? ctx.overall.get(k) : null;
+  const c = combine(score, ord, d || null, o || null, ctx.dupes, S.data);
+  if (c.src === 'stage') reasons.unshift({ t: 'good', k: 'data', v: d });
+  else if (c.src === 'overall') reasons.unshift({ t: 'warn', k: 'dataAll', v: o });
+  else reasons.unshift({ t: 'warn', k: 'noData' });
+  if (c.m1) reasons.push({ t: 'good', k: 'm1' });
+  if (c.mind > 0) reasons.push({ t: 'good', k: 'mind', v: Math.round(c.mind) });
+  return { team: ord, main, score: c.score, heur: score, src: c.src, stat: d || o || null, reasons, abil, archetype };
 }
 
 // ---- 빠른 채점: 전체 조합(수만 개)을 숫자로만 채점하고, 상위 후보만 scoreTeam으로 자세히 다시 계산 ----
@@ -137,7 +173,8 @@ export function prepare(list, rules, presets) {
     const variants = [p.members, ...(p.swaps || []).map(s => p.members.map(x => (x === s.out ? s.in : x)))];
     for (const v of variants) if (v.every(x => x in pos)) preset.add(v.map(x => pos[x]).sort((a, b) => a - b).join());
   }
-  return { list, n, role, pow, isS, anom, atk, wantAtk, act, preset, pos };
+  const gid = list.map(u => u.gid);
+  return { list, n, role, pow, isS, anom, atk, wantAtk, act, preset, pos, gid };
 }
 
 // 반환: 점수(숫자) 또는 null. scoreTeam과 같은 규칙.
@@ -195,7 +232,12 @@ export function fastScore(X, t, ctx) {
   for (let k = 0; k < 3; k++) { const i = t[k]; score += Math.round(pow[i] * (i === main ? P.mainWeight : 1)); }
   const key = t.slice().sort((a, b) => a - b).join();
   if (X.preset.has(key)) score += S.presetMatch;
-  return score;
+  // 메인을 맨 앞으로 놓고 실전 데이터 · 돌파 반영
+  const ord = [main, ...t.filter(i => i !== main)].map(i => list[i]);
+  const k = teamKey(ord.map(u => u.gid));
+  const d = ctx.data ? ctx.data.get(k) : null;
+  const o = !d && ctx.overall ? ctx.overall.get(k) : null;
+  return combine(score, ord, d || null, o || null, ctx.dupes, S.data).score;
 }
 
 // opts: { parties, stages[], fixedMains[], pinned[] (id 배열 또는 null) }
@@ -206,7 +248,10 @@ export function buildParties(data, ownedIds, opts = {}) {
   const owned = new Set(ownedIds);
   const N = Math.max(1, Math.min(rules.maxParties, opts.parties || 1));
   const size = rules.partySize;
-  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '' });
+  const toMap = list => { const m = new Map(); for (const t of list || []) if (t.ids && t.ids.length === 3) m.set(teamKey(t.ids), t); return m; };
+  const dataMaps = (opts.usageStages || []).map(toMap);
+  const overallMap = toMap(opts.usageOverall);
+  const ctxOf = i => ({ rules, stage: (opts.stages || [])[i] || {}, presets: teams.list, fixedMain: (opts.fixedMains || [])[i] || '', data: dataMaps[i] || null, overall: overallMap, dupes: opts.dupes || {} });
 
   const parties = Array(N).fill(null);
   const used = new Set();
