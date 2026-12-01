@@ -143,6 +143,7 @@ const REASON = {
   preset: v => `추천 편성: ${v}`,
   data: v => `실전 ${v.phase} · 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점${v.score1 ? ` (1돌 ${Number(v.score1).toLocaleString()})` : ''}`,
   dataAll: v => `이 보스 기록 없음 · 전체 인기 조합(사용률 ${v.app}%)`,
+  dataLow: v => `실전 기록 있으나 표본 적음(사용률 ${v.app}%) · 추정 반영`,
   noData: () => '실전 기록 없음 · 추정 점수', m1: () => '1돌 유저 통계 적용', mind: v => `돌파 가점 +${v}`
 };
 const WHY = { attr: '같은 속성', faction: '같은 진영', spec: '특성 조건', parry: '패링 지원' };

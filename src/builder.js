@@ -54,11 +54,18 @@ export function combine(h, team, d, o, dupes, D) {
   if (d) {
     const rel = m1ok && d.rel1 > 0 ? d.rel1 : d.rel || d.rel1;
     const base = 100 * rel * (D.confBase + (1 - D.confBase) * (d.conf ?? 1)) * (m1ok ? 1 : m0pen);
-    return { score: Math.round(base + pop(m1ok ? Math.max(d.app1, d.app) : d.app) + mind + D.tiebreak * h), src: 'stage', m1: m1ok && d.rel1 > 0, mind };
+    // 사용률이 낮은 조합(표본이 적음)은 실전 점수를 덜 믿고 추정 점수 쪽으로 당김
+    const trust = Math.min(1, Math.max(d.app || 0, d.app1 || 0) / D.trustApp);
+    const est = Math.max(0, h) / D.heurScale * D.heurCap;
+    const s = trust * (base + pop(m1ok ? Math.max(d.app1, d.app) : d.app)) + (1 - trust) * Math.max(est, base * D.lowSampleFloor);
+    return { score: Math.round(s + mind + D.tiebreak * h), src: 'stage', m1: m1ok && d.rel1 > 0, mind, trust };
   }
   if (o) {
     const rel = m1ok && o.rel1 > 0 ? o.rel1 : o.rel || o.rel1;
-    return { score: Math.round(100 * rel * D.overallFactor * (m1ok ? 1 : m0pen) + pop(o.app) / 2 + mind + D.tiebreak * h), src: 'overall', m1: m1ok && o.rel1 > 0, mind };
+    const trust = Math.min(1, Math.max(o.app || 0, o.app1 || 0) / D.trustApp);
+    const base = 100 * rel * D.overallFactor * (m1ok ? 1 : m0pen) + pop(o.app) / 2;
+    const est = Math.max(0, h) / D.heurScale * D.heurCap;
+    return { score: Math.round(trust * base + (1 - trust) * Math.max(est, base * D.lowSampleFloor) + mind + D.tiebreak * h), src: 'overall', m1: m1ok && o.rel1 > 0, mind, trust };
   }
   return { score: Math.round(Math.max(0, h) / D.heurScale * D.heurCap + mind / 2), src: 'heur', m1: false, mind };
 }
@@ -146,7 +153,7 @@ export function scoreTeam(team, ctx) {
   const d = ctx.data ? ctx.data.get(k) : null;
   const o = !d && ctx.overall ? ctx.overall.get(k) : null;
   const c = combine(score, ord, d || null, o || null, ctx.dupes, S.data);
-  if (c.src === 'stage') reasons.unshift({ t: 'good', k: 'data', v: d });
+  if (c.src === 'stage') reasons.unshift({ t: c.trust >= 0.5 ? 'good' : 'warn', k: c.trust >= 0.5 ? 'data' : 'dataLow', v: d });
   else if (c.src === 'overall') reasons.unshift({ t: 'warn', k: 'dataAll', v: o });
   else reasons.unshift({ t: 'warn', k: 'noData' });
   if (c.m1) reasons.push({ t: 'good', k: 'm1' });
