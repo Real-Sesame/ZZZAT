@@ -49,6 +49,18 @@ try:
     if unknown: print("주의: usage.json에 아직 없는 에이전트 번호", unknown, "(무시하고 진행)")
 except FileNotFoundError:
     pass
+try:
+    P = L("picks.json")
+    for mode, pk in P.items():
+        if mode.startswith("_") or not pk: continue
+        for st in pk.get("stages", []):
+            for tier in ("best", "alt"):
+                for ids in st.get(tier, []):
+                    if len(ids) != 3: err.append(f"picks {mode}: 3명이 아님 {ids}")
+                    for x in ids:
+                        if x not in C: err.append(f"picks {mode}: 없는 에이전트 {x}")
+except FileNotFoundError:
+    pass
 print("agents", len(C), "teams", len(teams["list"]), "modes", len(contents["modes"]))
 print("ERRORS:", err or "none")
 sys.exit(1 if err else 0)

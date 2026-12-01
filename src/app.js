@@ -8,6 +8,7 @@ import guide from './data/guide.json';
 import contents from './data/contents.json';
 import rules from './data/builder-rules.json';
 import usage from './data/usage.json';
+import picks from './data/picks.json';
 import { buildParties, abilityState, roleOf, power, arrange } from './builder.js';
 const GID = {}; // gid → 에이전트
 
@@ -71,6 +72,8 @@ function multFor(modeId) {
 }
 const mainOf = cs => { const d = cs.filter(c => roleOf(c) === 'dps'); const pool = d.length ? d : cs; return pool.slice().sort((a, b) => power(b, rules.scoring.power) - power(a, rules.scoring.power))[0]; };
 const ordered = cs => { const m = mainOf(cs); return arrange(m, cs.filter(c => c !== m)); };
+// 이번 기간 커뮤니티 추천: contents의 시작일과 같을 때만 적용(기간이 바뀌면 자동으로 꺼짐)
+const activePicks = modeId => { const p = picks[modeId], m = MODE[modeId]; return p && m && p.start && p.start === m.start ? p : null; };
 const hasUsage = () => Object.keys(usage.overall || {}).some(k => (usage.overall[k] || []).length);
 const MODES = contents.modes;
 const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
@@ -185,7 +188,7 @@ const REASON = {
   data: v => `실전 ${v.phase} · 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점${v.score1 ? ` (1돌 ${Number(v.score1).toLocaleString()})` : ''}`,
   dataAll: v => `이 보스 기록 없음 · 전체 인기 조합(사용률 ${v.app}%)`,
   dataLow: v => `실전 기록 있으나 표본 적음(사용률 ${v.app}%) · 추정 반영`,
-  noData: () => '실전 기록 없음 · 추정 점수', dataNew: v => `이 보스 과거 기록이 출시 전뿐 → 최신 전체 통계(${v.phase} 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점)`, mult: v => `돌파 · 엔진 보정 ×${v.toFixed(2)}`, staleMix: v => `최신 ${v.phase} 통계와 합산(사용률 ${v.app}%)`, staleGone: () => '최신 기간엔 거의 안 쓰는 조합'
+  noData: () => '실전 기록 없음 · 추정 점수', pickBest: () => '커뮤니티 추천 · 베스트', pickAlt: () => '커뮤니티 추천 · 차선책', dataNew: v => `이 보스 과거 기록이 출시 전뿐 → 최신 전체 통계(${v.phase} 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점)`, mult: v => `돌파 · 엔진 보정 ×${v.toFixed(2)}`, staleMix: v => `최신 ${v.phase} 통계와 합산(사용률 ${v.app}%)`, staleGone: () => '최신 기간엔 거의 안 쓰는 조합'
 };
 const WHY = { attr: '같은 속성', faction: '같은 진영', spec: '특성 조건', parry: '패링 지원' };
 
@@ -241,7 +244,7 @@ function renderBuild() {
   const mode = MODE[state.mode];
   const stages = stagesOf(state.mode);
   const U = usageFor(state.mode);
-  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned, usageStages: U.stages, usageOverall: U.overall, mult: multFor(state.mode), stageNewest: U.meta.map(m => m.newest || ''), overallNewest: ((usage.phases || {})[state.mode] || [])[0] || '' });
+  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned, usageStages: U.stages, usageOverall: U.overall, picks: (activePicks(state.mode) || {}).stages || [], mult: multFor(state.mode), stageNewest: U.meta.map(m => m.newest || ''), overallNewest: ((usage.phases || {})[state.mode] || [])[0] || '' });
   const tl = $('#b-train-list'); if (tl && $('#b-train').open) tl.innerHTML = trainHtml();
   lastResult = r;
   const usedAll = new Set(r.parties.filter(Boolean).flatMap(p => p.team.map(u => u.id)));
@@ -263,7 +266,7 @@ function renderBuild() {
       ${raw.buff || raw.tip ? `<p class="note stage-tip">${raw.buff ? `<b>버프</b> ${esc(raw.buff)}<br>` : ''}${raw.tip ? esc(raw.tip) : ''}</p>` : ''}
       ${freeSel}
       <div class="row party-sel">${msel}</div>`;
-    if (!p) { h += `<div class="empty">남은 에이전트로 파티를 만들 수 없습니다. 보유 에이전트를 늘리거나 파티 수를 줄여 주세요.</div>${popularHtml(i, U, usedAll, null)}</div>`; continue; }
+    if (!p) { h += `<div class="empty">남은 에이전트로 파티를 만들 수 없습니다. 보유 에이전트를 늘리거나 파티 수를 줄여 주세요.</div>${picksHtml(i, usedAll, null)}${popularHtml(i, U, usedAll, null)}</div>`; continue; }
     h += `<div class="team-m">${p.team.map((u, j) => {
       const opts = ownedList.filter(c => c.id === u.id || !usedAll.has(c.id));
       const ab = p.abil[u.id];
@@ -278,6 +281,7 @@ function renderBuild() {
     }).join('')}</div>
     <div class="reasons">${p.reasons.map(z => `<span class="chip ${z.t === 'good' ? 'ok' : z.t === 'bad' ? 'bad' : 'warn'}">${esc(REASON[z.k] ? REASON[z.k](z.v) : z.k)}</span>`).join('')}</div>
     ${r.alts[i] && r.alts[i].length ? `<div class="alts"><span class="note">다른 후보</span>${r.alts[i].map((a, k) => `<button class="alt" data-alt="${i}:${k}">${a.team.map(u => esc(u.name)).join(' · ')} <b>${a.score}</b></button>`).join('')}</div>` : ''}
+    ${picksHtml(i, usedAll, p)}
     ${popularHtml(i, U, usedAll, p)}
     </div>`;
   }
@@ -287,6 +291,25 @@ function renderBuild() {
   out.innerHTML = h;
 }
 
+function teamRow(i, cs, usedAll, p, extra) {
+  const miss = cs.filter(c => !state.owned.includes(c.id));
+  const busy = cs.filter(c => state.owned.includes(c.id) && usedAll.has(c.id) && !(p && p.team.some(u => u.id === c.id)));
+  const cur = p && cs.map(c => c.id).sort().join() === p.team.map(u => u.id).sort().join();
+  const can = !miss.length && !busy.length && !cur && cs.length === 3;
+  return `<li class="${cur ? 'cur' : miss.length ? 'miss' : ''}"><span class="pop-m">${cs.map(c => `<span class="${state.owned.includes(c.id) ? '' : 'no'}" title="${esc(c.name)}">${pf(c, 'xs')}</span>`).join('')}</span>
+    <span class="pop-t"><b>${cs.map(c => esc(c.name)).join(' · ')}</b>${extra || ''}
+    ${miss.length ? `<span class="note bad">미보유: ${miss.map(c => esc(c.name)).join(', ')}</span>` : busy.length ? `<span class="note warn">다른 파티 사용 중: ${busy.map(c => esc(c.name)).join(', ')}</span>` : ''}</span>
+    ${cur ? '<span class="chip ok">현재 편성</span>' : can ? `<button class="btn sm" data-use="${i}:${cs.map(c => c.gid).join(',')}">이 조합 쓰기</button>` : ''}</li>`;
+}
+function picksHtml(i, usedAll, p) {
+  const pk = activePicks(state.mode); const st = pk && pk.stages[i];
+  if (!st) return '';
+  const row = (ids, tier) => teamRow(i, ids.map(id => CH[id]).filter(Boolean), usedAll, p, `<span class="note"><span class="chip ${tier === 'best' ? 'ok' : ''}">${tier === 'best' ? '베스트' : '차선책'}</span>${st.notes && st.notes[ids.join(',')] ? ' ' + esc(st.notes[ids.join(',')]) : ''}</span>`);
+  return `<details class="pop picks" open><summary><b>커뮤니티 추천</b> <span class="note">${esc(pk.source || '')}</span></summary><ol>
+    ${(st.best || []).map(x => row(x, 'best')).join('')}${(st.alt || []).map(x => row(x, 'alt')).join('')}
+    ${(st.upcoming || []).map(u => `<li class="miss"><span class="pop-m"></span><span class="pop-t"><b>${esc(u.names)}</b><span class="note"><span class="chip ${u.tier === 'best' ? 'ok' : ''}">${u.tier === 'best' ? '베스트' : '차선책'}</span> 출시 예정 에이전트 포함 · 출시되면 자동 편성에 들어감</span></span><span></span></li>`).join('')}
+  </ol></details>`;
+}
 function popularHtml(i, U, usedAll, p) {
   const list = (U.stages[i] && U.stages[i].length ? U.stages[i] : []).slice(0, 8);
   const meta = U.meta[i];
@@ -376,6 +399,7 @@ views.content = () => `
     ${s.buff ? `<p class="note"><b>버프</b> ${esc(s.buff)}</p>` : ''}
     ${s.tip ? `<p class="note">${esc(s.tip)}</p>` : ''}
     ${(s.favor || {}).specs && s.favor.specs.length ? `<div class="row"><span class="note">유리</span>${s.favor.specs.map(spec).join('')}</div>` : ''}
+    ${(() => { const pk = activePicks(m.id); const st = pk && pk.stages[i]; if (!st) return ''; const line = (ids, tier) => `<div class="row">${ids.map(id => CH[id]).filter(Boolean).map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}<span class="note">${tier}</span></div>`; return `<div class="pop-mini"><span class="note">커뮤니티 추천</span>${(st.best || []).map(x => line(x, '베스트')).join('')}${(st.alt || []).map(x => line(x, '차선책')).join('')}${(st.upcoming || []).map(u => `<div class="note">${esc(u.names)} (출시 예정)</div>`).join('')}</div>`; })()}
     ${(() => { const U = usageFor(m.id); const top = (U.stages[i] || []).slice(0, 3); return top.length ? `<div class="pop-mini"><span class="note">많이 쓴 조합 (${esc((U.meta[i].matched || [])[0] || '')})</span>${top.map(t => `<div class="row">${ordered(t.ids.map(g => GID[g]).filter(Boolean)).map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}<span class="note">${t.app}% · ${Number(t.score).toLocaleString()}점</span></div>`).join('')}</div>` : `<div class="row sugg"><span class="note">딜러 후보(추정)</span>${suggest({ ...s, favor: s.favor }).map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}</div>`; })()}
   </div>`).join('')}</div>
   ${m.extra ? `<div class="card"><b>${esc(m.extra.name)}</b> <span class="chips" style="display:inline-flex">${wr(m.extra)}</span> <span class="note">${esc(m.extra.tip || '')}</span></div>` : ''}
