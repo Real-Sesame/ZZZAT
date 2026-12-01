@@ -1,6 +1,7 @@
 # 공개 게임 데이터 자동 갱신: 3시간마다(또는 Actions → 게임 데이터 자동 갱신 → Run workflow)
 # 1) 에이전트: EnkaNetwork(이름 · 등급 · 특성 · 속성 · 추가 능력 · 아이콘) + 진영 → src/data/characters.json · public/img/
 # 2) 콘텐츠: nanoka(또는 npm 데이터 묶음 + ShiyuStats 기간표) → 지금 기간의 강습전 · 시유 보스 · 약점 · 저항 · 버프 → src/data/contents.json
+# 3) 실전 조합: Prydwen 통계(ShiyuStats · Hugging Face) → 지금 보스와 같은 보스가 나온 기간의 조합 사용률 · 평균 점수 → src/data/usage.json
 # 바뀌면 커밋 → (main이면) 재배포 → 검토 이슈 갱신. main이 아닌 브랜치에서 수동 실행하면 그 브랜치에만 커밋합니다(시험용).
 name: 게임 데이터 자동 갱신
 
@@ -10,7 +11,7 @@ on:
     - cron: '17 */3 * * *'  # 3시간마다(한국 시간 00:17 · 03:17 · 06:17 …) — 04:00 기간 교체 · 업데이트 당일을 빨리 반영. 바뀐 게 없으면 커밋하지 않음
   push:
     branches: [main]
-    paths: ['tools/sync_enka.py', 'tools/sync_contents.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
+    paths: ['tools/sync_enka.py', 'tools/sync_contents.py', 'tools/sync_teams.py', '.github/workflows/sync.yml', 'assets-src/manual/**']
 
 permissions:
   contents: write
@@ -35,6 +36,8 @@ jobs:
         run: python3 tools/sync_enka.py
       - name: 콘텐츠(강습전 · 시유) 데이터 받기
         run: python3 tools/sync_contents.py
+      - name: 실전 조합(사용률 · 평균 점수) 받기
+        run: python3 tools/sync_teams.py
       - name: 데이터 점검
         run: python3 tools/validate.py src/data
       - name: 바뀐 내용 커밋

@@ -42,6 +42,13 @@ for m in contents["modes"]:
         if s not in S: err.append(f"{m['id']}: 없는 출처 {s}")
 for f in guide["free"]:
     if f["id"] not in C: err.append(f"guide.free: 없는 에이전트 {f['id']}")
+G = {c.get("gid") for c in ch["list"]}
+try:
+    U = L("usage.json")
+    unknown = sorted({g for grp in list((U.get("stages") or {}).values()) for st in grp for t in st.get("teams", []) for g in t["ids"] if g not in G})
+    if unknown: print("주의: usage.json에 아직 없는 에이전트 번호", unknown, "(무시하고 진행)")
+except FileNotFoundError:
+    pass
 print("agents", len(C), "teams", len(teams["list"]), "modes", len(contents["modes"]))
 print("ERRORS:", err or "none")
 sys.exit(1 if err else 0)

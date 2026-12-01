@@ -274,3 +274,25 @@ a.card:hover { border-color: var(--gold); }
 .party-bar > .row { flex: none; flex-wrap: nowrap; }
 .party .stage-tip { min-height: 3.4em; }
 a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); color: var(--ink); }
+
+/* 돌파 · 실전 조합 */
+.ri { display: grid; gap: 3px; justify-items: center; }
+.ri .ms { width: 100%; max-width: 72px; min-height: 26px !important; padding: 0 2px !important; font-size: 11.5px; text-align: center; }
+.ri .ms:disabled { opacity: .25; }
+.ri.own .ms { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.pop { border-top: 1px dashed var(--line); padding-top: 8px; }
+.pop summary { cursor: pointer; font-size: 13.5px; }
+.pop ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: p; }
+.pop li { counter-increment: p; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px; border-radius: 10px; background: var(--surface-2); }
+.pop li.cur { outline: 1px solid var(--good); }
+.pop li.miss { opacity: .62; }
+.pop-m { display: flex; gap: 3px; }
+.pop-m .pf.xs { width: 30px; border-radius: 8px; }
+.pop-m .no .pf { filter: grayscale(1); opacity: .45; }
+.pop-t { display: grid; font-size: 12.5px; min-width: 0; }
+.pop-t b { font-size: 12.5px; }
+.note.bad { color: var(--bad); } .note.warn { color: var(--warn); }
+.pop-mini { display: grid; gap: 4px; }
+.pop-mini .row { gap: 4px; }
+.pop-mini .pf.xs { width: 34px; }
+.pop-none { margin: 0; }

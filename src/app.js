@@ -7,7 +7,9 @@ import teams from './data/teams.json';
 import guide from './data/guide.json';
 import contents from './data/contents.json';
 import rules from './data/builder-rules.json';
+import usage from './data/usage.json';
 import { buildParties, abilityState, roleOf, power } from './builder.js';
+const GID = {}; // gid → 에이전트
 
 const DATA = { characters, teams, rules };
 const BASE = import.meta.env.BASE_URL; // '/ZZZAT/'
@@ -24,6 +26,13 @@ const FAC = Object.fromEntries(meta.factions.map(f => [f.id, f]));
 const ALL = characters.list;
 const CH = Object.fromEntries(ALL.map(c => [c.id, c]));
 const SRC = Object.fromEntries(meta.sources.map(s => [s.id, s]));
+ALL.forEach(c => { GID[c.gid] = c; });
+const usageFor = modeId => {
+  const st = (usage.stages || {})[modeId];
+  const ov = modeId === 'free' ? [...((usage.overall || {}).deadly || []), ...((usage.overall || {}).shiyu || [])] : (usage.overall || {})[modeId] || [];
+  return { stages: st ? st.map(x => x.teams || []) : [], overall: ov, meta: st || [] };
+};
+const hasUsage = () => Object.keys(usage.overall || {}).some(k => (usage.overall[k] || []).length);
 const MODES = contents.modes;
 const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
 const SPEC_ICON = { attack: 'IconAttackType', stun: 'IconStun', anomaly: 'IconAnomaly', support: 'IconSupport', defense: 'IconDefense', rupture: 'IconRupture' };
@@ -62,10 +71,12 @@ const enablers = c => ALL.filter(t => t.id !== c.id && abilityState(c, [c, t]).o
 
 // ---------- 상태 ----------
 const blankFree = () => [0, 1, 2].map(() => ({ weak: '', resist: '', spec: '' }));
-const defaults = { owned: ALL.map(c => c.id), parties: 3, mode: 'deadly', buffs: {}, free: blankFree(), mains: ['', '', ''], pinned: [null, null, null] };
+const defaults = { owned: ALL.map(c => c.id), dupes: {}, parties: 3, mode: 'deadly', buffs: {}, free: blankFree(), mains: ['', '', ''], pinned: [null, null, null] };
 let state = structuredClone(defaults);
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { /* 저장소 못 씀 */ }
 state.owned = (state.owned || []).filter(id => CH[id]);
+if (!state.dupes || typeof state.dupes !== 'object') state.dupes = {};
+const dupe = id => Math.max(0, Math.min(6, +state.dupes[id] || 0));
 if (!MODE[state.mode]) state.mode = 'deadly';
 if (!Array.isArray(state.free) || state.free.length !== 3) state.free = blankFree();
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* 무시 */ } };
@@ -129,12 +140,16 @@ const REASON = {
   aaMainOn: v => `${nm(v)} 추가 능력 발동`, aaMainOff: v => `${nm(v)} 추가 능력 꺼짐`, aaSubOff: v => `추가 능력 꺼짐: ${v.map(nm).join('·')}`,
   weak: v => `약점 ${AT[v].name}`, resist: v => `저항 ${AT[v].name}`,
   favSpec: v => `버프 대상 ${L.spec[v]}`, favAttr: v => `버프 속성 ${AT[v].name}`, avoid: v => `불리: ${L.spec[v]}`,
-  preset: v => `추천 편성: ${v}`
+  preset: v => `추천 편성: ${v}`,
+  data: v => `실전 ${v.phase} · 사용률 ${v.app}% · 평균 ${Number(v.score).toLocaleString()}점${v.score1 ? ` (1돌 ${Number(v.score1).toLocaleString()})` : ''}`,
+  dataAll: v => `이 보스 기록 없음 · 전체 인기 조합(사용률 ${v.app}%)`,
+  dataLow: v => `실전 기록 있으나 표본 적음(사용률 ${v.app}%) · 추정 반영`,
+  noData: () => '실전 기록 없음 · 추정 점수', m1: () => '1돌 유저 통계 적용', mind: v => `돌파 가점 +${v}`
 };
 const WHY = { attr: '같은 속성', faction: '같은 진영', spec: '특성 조건', parry: '패링 지원' };
 
 views.builder = (q) => {
-  if (q.get('o')) { state.owned = q.get('o').split('.').filter(id => CH[id]); state.pinned = [null, null, null]; }
+  if (q.get('o')) { const pairs = q.get('o').split('.').map(x => x.split('~')); state.owned = pairs.map(p => p[0]).filter(id => CH[id]); state.dupes = {}; pairs.forEach(([id, m]) => { if (CH[id] && +m > 0) state.dupes[id] = Math.min(6, +m); }); state.pinned = [null, null, null]; }
   if (q.get('p')) state.parties = Math.max(1, Math.min(3, +q.get('p') || 1));
   if (q.get('mode') && MODE[q.get('mode')]) { if (state.mode !== q.get('mode')) { state.pinned = [null, null, null]; state.mains = ['', '', '']; } state.mode = q.get('mode'); }
   if (q.get('main') && CH[q.get('main')]) { const m = q.get('main'); state.mains = [m, '', '']; state.pinned = [null, null, null]; if (!state.owned.includes(m)) state.owned.push(m); }
@@ -142,7 +157,7 @@ views.builder = (q) => {
   const m = MODE[state.mode];
   const byRank = r => ALL.filter(c => c.rank === r).sort((a, b) => ATTRS.findIndex(x => x.id === a.attr) - ATTRS.findIndex(x => x.id === b.attr));
   return `
-  <div class="page-h"><h1>파티 편성</h1><p>보유 에이전트로 겹치지 않는 1~3파티를 짭니다. 추가 능력이 켜지는지, 딜러 + 격파 + 보조(또는 이상 2명 무질서) 구성인지, 방마다 약점 · 저항 · 버프가 맞는지로 점수를 매깁니다.</p></div>
+  <div class="page-h"><h1>파티 편성</h1><p>보유 에이전트와 돌파로 겹치지 않는 1~3파티를 짭니다. <b>그 보스에서 실제로 많이 쓰이고 점수가 잘 나온 조합</b>(Prydwen 통계)을 기준으로, 1돌 이상이면 1돌 유저 통계를 씁니다. 통계에 없는 조합만 추가 능력 · 구성 · 약점으로 추정합니다.</p></div>
   <div class="card filters">
     <div class="seg" id="b-mode" role="tablist" aria-label="콘텐츠">${MODES.map(x => `<button data-v="${x.id}" aria-pressed="${x.id === state.mode}">${esc(x.name)}</button>`).join('')}</div>
     <span class="note" id="b-mode-info">${m.period ? `${esc(m.period)} · ${esc(m.version)}` : ''}</span>${modeBadge(m)}
@@ -157,14 +172,14 @@ views.builder = (q) => {
     <button class="btn sm" id="b-copy">편성 텍스트 복사</button>
   </div>
   <details class="card roster-box" ${state.owned.length ? '' : 'open'}>
-    <summary class="row" style="justify-content:space-between"><b>보유 에이전트 <span class="note" id="b-count">${state.owned.length}/${ALL.length}</span></b><span class="note">눌러서 편집</span></summary>
+    <summary class="row" style="justify-content:space-between"><b>보유 에이전트 · 돌파 <span class="note" id="b-count">${state.owned.length}/${ALL.length}</span></b><span class="note">눌러서 편집 · 초상화 = 보유, 아래 칸 = 돌파(0~6돌)</span></summary>
     <div class="row" style="justify-content:flex-end;margin:10px 0"><button class="btn sm" data-act="all">전체</button><button class="btn sm" data-act="S">S급만</button><button class="btn sm" data-act="A">A급만</button><button class="btn sm" data-act="none">해제</button></div>
     <h4 class="rost-h">S급</h4><div class="roster">${byRank('S').map(rosterItem).join('')}</div>
     <h4 class="rost-h">A급</h4><div class="roster">${byRank('A').map(rosterItem).join('')}</div>
   </details>
   <div id="b-out"></div>`;
 };
-const rosterItem = c => `<label title="${esc(c.name)} · ${L.spec[c.spec]} · ${AT[c.attr]?.name}"><input type="checkbox" value="${c.id}" ${state.owned.includes(c.id) ? 'checked' : ''}>${pf(c, 'sm')}<span>${esc(c.name)}</span></label>`;
+const rosterItem = c => { const own = state.owned.includes(c.id); return `<div class="ri${own ? ' own' : ''}"><label title="${esc(c.name)} · ${L.spec[c.spec]} · ${AT[c.attr]?.name}"><input type="checkbox" value="${c.id}" ${own ? 'checked' : ''}>${pf(c, 'sm')}<span>${esc(c.name)}</span></label><select class="ms" data-ms="${c.id}" aria-label="${esc(c.name)} 돌파" ${own ? '' : 'disabled'}>${[0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${dupe(c.id) === n ? 'selected' : ''}>${n}돌</option>`).join('')}</select></div>`; };
 
 let lastResult = null;
 function renderBuild() {
@@ -172,11 +187,12 @@ function renderBuild() {
   const N = state.parties;
   const mode = MODE[state.mode];
   const stages = stagesOf(state.mode);
-  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned });
+  const U = usageFor(state.mode);
+  const r = buildParties(DATA, state.owned, { parties: N, stages, fixedMains: state.mains, pinned: state.pinned, usageStages: U.stages, usageOverall: U.overall, dupes: state.dupes });
   lastResult = r;
   const usedAll = new Set(r.parties.filter(Boolean).flatMap(p => p.team.map(u => u.id)));
   const ownedList = ALL.filter(c => state.owned.includes(c.id));
-  let h = `<div class="sec-h"><h2>${esc(mode.name)} 편성 결과</h2><span class="note">${r.total.toLocaleString()}개 조합 채점 · 합계 <b class="score sm">${r.parties.reduce((s, p) => s + (p ? p.score : 0), 0)}</b> ${conf('estimate')}</span></div>`;
+  let h = `<div class="sec-h"><h2>${esc(mode.name)} 편성 결과</h2><span class="note">${r.total.toLocaleString()}개 조합 채점 · 기대 점수 합계 <b class="score sm">${r.parties.reduce((s, p) => s + (p ? p.score : 0), 0)}</b> ${hasUsage() ? `<span class="conf official" title="Prydwen 통계 ${esc(usage.updated)}">실전 데이터</span>` : conf('estimate')}</span></div>`;
   if (mode.rule) h += `<p class="note" style="margin:0">${esc(mode.rule)}</p>`;
   h += `<div class="parties n${N}">`;
   for (let i = 0; i < N; i++) {
@@ -189,11 +205,11 @@ function renderBuild() {
     h += `<div class="card team party p${i + 1}${p && p.pinned ? ' pinned' : ''}">
       <h3 class="party-t"><span class="pno">${i + 1}</span>${esc(mode.id === 'free' ? `${i + 1}파티` : st.name || `${i + 1}파티`)}</h3>
       <div class="row party-bar"><div class="chips">${wr(st) || '<span class="note">약점 · 저항 무관</span>'}</div>
-        <span class="row">${p ? `<span class="score">${p.score}</span>` : ''}<button class="btn sm pin" data-pin="${i}" aria-pressed="${!!(p && p.pinned)}" ${p ? '' : 'disabled'}>${p && p.pinned ? '📌 고정됨' : '📌 고정'}</button></span></div>
+        <span class="row">${p ? `<span class="score" title="기대 점수: 이 방 상위 조합 = 100 기준">${p.score}</span>` : ''}<button class="btn sm pin" data-pin="${i}" aria-pressed="${!!(p && p.pinned)}" ${p ? '' : 'disabled'}>${p && p.pinned ? '📌 고정됨' : '📌 고정'}</button></span></div>
       ${raw.buff || raw.tip ? `<p class="note stage-tip">${raw.buff ? `<b>버프</b> ${esc(raw.buff)}<br>` : ''}${raw.tip ? esc(raw.tip) : ''}</p>` : ''}
       ${freeSel}
       <div class="row party-sel">${msel}</div>`;
-    if (!p) { h += `<div class="empty">남은 에이전트로 파티를 만들 수 없습니다. 보유 에이전트를 늘리거나 파티 수를 줄여 주세요.</div></div>`; continue; }
+    if (!p) { h += `<div class="empty">남은 에이전트로 파티를 만들 수 없습니다. 보유 에이전트를 늘리거나 파티 수를 줄여 주세요.</div>${popularHtml(i, U, usedAll, null)}</div>`; continue; }
     h += `<div class="team-m">${p.team.map((u, j) => {
       const opts = ownedList.filter(c => c.id === u.id || !usedAll.has(c.id));
       const ab = p.abil[u.id];
@@ -208,6 +224,7 @@ function renderBuild() {
     }).join('')}</div>
     <div class="reasons">${p.reasons.map(z => `<span class="chip ${z.t === 'good' ? 'ok' : z.t === 'bad' ? 'bad' : 'warn'}">${esc(REASON[z.k] ? REASON[z.k](z.v) : z.k)}</span>`).join('')}</div>
     ${r.alts[i] && r.alts[i].length ? `<div class="alts"><span class="note">다른 후보</span>${r.alts[i].map((a, k) => `<button class="alt" data-alt="${i}:${k}">${a.team.map(u => esc(u.name)).join(' · ')} <b>${a.score}</b></button>`).join('')}</div>` : ''}
+    ${popularHtml(i, U, usedAll, p)}
     </div>`;
   }
   h += `</div>
@@ -216,10 +233,28 @@ function renderBuild() {
   out.innerHTML = h;
 }
 
+function popularHtml(i, U, usedAll, p) {
+  const list = (U.stages[i] && U.stages[i].length ? U.stages[i] : []).slice(0, 8);
+  const meta = U.meta[i];
+  if (!list.length) return hasUsage() && state.mode !== 'free' ? `<p class="note pop-none">이 보스는 지난 기간 기록이 없어 전체 인기 조합으로 대신 계산합니다.</p>` : '';
+  const mine = p ? p.team.map(u => u.gid).sort().join() : '';
+  return `<details class="pop"><summary><b>이 보스 인기 조합 TOP ${list.length}</b> <span class="note">${meta && meta.matched ? esc(meta.matched.slice(0, 3).join(' · ')) + ' 기간 기록' : ''}</span></summary><ol>${list.map((t, k) => {
+    const cs = t.ids.map(g => GID[g]).filter(Boolean);
+    const miss = cs.filter(c => !state.owned.includes(c.id));
+    const busy = cs.filter(c => state.owned.includes(c.id) && usedAll.has(c.id) && !(p && p.team.some(u => u.id === c.id)));
+    const cur = cs.map(c => c.gid).sort().join() === mine;
+    const can = !miss.length && !busy.length && !cur && cs.length === 3;
+    return `<li class="${cur ? 'cur' : miss.length ? 'miss' : ''}"><span class="pop-m">${cs.map(c => `<span class="${state.owned.includes(c.id) ? '' : 'no'}" title="${esc(c.name)}">${pf(c, 'xs')}</span>`).join('')}</span>
+      <span class="pop-t"><b>${cs.map(c => esc(c.name)).join(' · ')}</b><span class="note">사용률 ${t.app}% · 평균 ${Number(t.score).toLocaleString()}점${t.score1 ? ` · 1돌 ${Number(t.score1).toLocaleString()}` : ''} · ${esc(t.phase)}</span>
+      ${miss.length ? `<span class="note bad">미보유: ${miss.map(c => esc(c.name)).join(', ')}</span>` : busy.length ? `<span class="note warn">다른 파티 사용 중: ${busy.map(c => esc(c.name)).join(', ')}</span>` : ''}</span>
+      ${cur ? '<span class="chip ok">현재 편성</span>' : can ? `<button class="btn sm" data-use="${i}:${t.ids.join(',')}">이 조합 쓰기</button>` : ''}</li>`;
+  }).join('')}</ol></details>`;
+}
+
 function teamText() {
   if (!lastResult) return '';
   const mode = MODE[state.mode]; const st = stagesOf(state.mode);
-  return `[${mode.name}${mode.period ? ' ' + mode.period : ''}]\n` + lastResult.parties.slice(0, state.parties).map((p, i) => p ? `${i + 1}. ${mode.id === 'free' ? '' : (st[i].name + ': ')}${p.team.map(u => u.name).join(' / ')} [${p.score}]` : `${i + 1}. -`).join('\n') + `\n— ${SITE_NAME}`;
+  return `[${mode.name}${mode.period ? ' ' + mode.period : ''}]\n` + lastResult.parties.slice(0, state.parties).map((p, i) => p ? `${i + 1}. ${mode.id === 'free' ? '' : (st[i].name + ': ')}${p.team.map(u => u.name + (dupe(u.id) ? `(${dupe(u.id)}돌)` : '')).join(' / ')} [${p.score}]` : `${i + 1}. -`).join('\n') + `\n— ${SITE_NAME}`;
 }
 async function copy(text, btn) {
   try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = '복사됨 ✓'; setTimeout(() => { btn.textContent = o; }, 1400); }
@@ -230,7 +265,8 @@ function bindBuilder(root) {
   const rerender = () => { save(); renderBuild(); };
   root.addEventListener('change', e => {
     const t = e.target;
-    if (t.matches('.roster input')) { state.owned = [...root.querySelectorAll('.roster input:checked')].map(i => i.value); state.pinned = [null, null, null]; updateCount(root); rerender(); }
+    if (t.matches('.roster input')) { state.owned = [...root.querySelectorAll('.roster input:checked')].map(i => i.value); state.pinned = [null, null, null]; const box = t.closest('.ri'); box.classList.toggle('own', t.checked); box.querySelector('.ms').disabled = !t.checked; updateCount(root); rerender(); }
+    else if (t.matches('.ms')) { const v = +t.value; if (v) state.dupes[t.dataset.ms] = v; else delete state.dupes[t.dataset.ms]; rerender(); }
     else if (t.id === 'b-buff') { state.buffs[state.mode] = t.value; rerender(); }
     else if (t.dataset.free) { state.free[+t.dataset.free][t.dataset.k] = t.value; rerender(); }
     else if (t.dataset.main) { const i = +t.dataset.main; state.mains[i] = t.value; state.pinned[i] = null; rerender(); }
@@ -250,16 +286,18 @@ function bindBuilder(root) {
     if (n) { state.parties = +n.dataset.v; root.querySelectorAll('#b-n button').forEach(b => b.setAttribute('aria-pressed', b === n)); rerender(); return; }
     const pin = e.target.closest('[data-pin]');
     if (pin) { const i = +pin.dataset.pin; const p = lastResult.parties[i]; state.pinned[i] = p && !p.pinned ? p.team.map(u => u.id) : null; rerender(); return; }
+    const use = e.target.closest('[data-use]');
+    if (use) { const [i, ids] = use.dataset.use.split(':'); state.pinned[+i] = ids.split(',').map(g => GID[+g].id); state.mains[+i] = ''; rerender(); return; }
     const alt = e.target.closest('[data-alt]');
     if (alt) { const [i, k] = alt.dataset.alt.split(':').map(Number); state.pinned[i] = lastResult.alts[i][k].team.map(u => u.id); rerender(); return; }
     if (e.target.closest('#b-reset')) { state.pinned = [null, null, null]; state.mains = ['', '', '']; route(true); return; }
-    if (e.target.closest('#b-share')) { copy(location.origin + href('builder') + `?mode=${state.mode}&o=${state.owned.join('.')}&p=${state.parties}`, e.target.closest('button')); return; }
+    if (e.target.closest('#b-share')) { copy(location.origin + href('builder') + `?mode=${state.mode}&o=${state.owned.map(id => dupe(id) ? `${id}~${dupe(id)}` : id).join('.')}&p=${state.parties}`, e.target.closest('button')); return; }
     if (e.target.closest('#b-copy')) { copy(teamText(), e.target.closest('button')); return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
     state.owned = ALL.filter(c => act === 'all' || c.rank === act).map(c => c.id);
     state.pinned = [null, null, null];
-    root.querySelectorAll('.roster input').forEach(i => { i.checked = state.owned.includes(i.value); });
+    root.querySelectorAll('.roster input').forEach(i => { i.checked = state.owned.includes(i.value); const box = i.closest('.ri'); box.classList.toggle('own', i.checked); box.querySelector('.ms').disabled = !i.checked; });
     updateCount(root); rerender();
   });
 }
@@ -284,8 +322,7 @@ views.content = () => `
     ${s.buff ? `<p class="note"><b>버프</b> ${esc(s.buff)}</p>` : ''}
     ${s.tip ? `<p class="note">${esc(s.tip)}</p>` : ''}
     ${(s.favor || {}).specs && s.favor.specs.length ? `<div class="row"><span class="note">유리</span>${s.favor.specs.map(spec).join('')}</div>` : ''}
-    <div class="row sugg"><span class="note">딜러 후보</span>${suggest({ ...s, favor: s.favor })
-      .map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}</div>
+    ${(() => { const U = usageFor(m.id); const top = (U.stages[i] || []).slice(0, 3); return top.length ? `<div class="pop-mini"><span class="note">많이 쓴 조합 (${esc((U.meta[i].matched || [])[0] || '')})</span>${top.map(t => `<div class="row">${t.ids.map(g => GID[g]).filter(Boolean).map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}<span class="note">${t.app}% · ${Number(t.score).toLocaleString()}점</span></div>`).join('')}</div>` : `<div class="row sugg"><span class="note">딜러 후보(추정)</span>${suggest({ ...s, favor: s.favor }).map(c => `<a href="${href('agent/' + c.id)}" data-link title="${esc(c.name)}">${pf(c, 'xs')}</a>`).join('')}</div>`; })()}
   </div>`).join('')}</div>
   ${m.extra ? `<div class="card"><b>${esc(m.extra.name)}</b> <span class="chips" style="display:inline-flex">${wr(m.extra)}</span> <span class="note">${esc(m.extra.tip || '')}</span></div>` : ''}
   <p class="note">출처: ${srcLinks(m.sources)}</p>`).join('')}
@@ -434,7 +471,7 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; themeBtn.te
 let theme = 'dark'; try { theme = localStorage.getItem('zzzat-theme') || 'dark'; } catch (e) { /* 무시 */ }
 applyTheme(theme);
 themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(theme); try { localStorage.setItem('zzzat-theme', theme); } catch (e) { /* 무시 */ } });
-$('#foot-ver').textContent = `자동 갱신 · 에이전트 ${characters.updated || meta.updated} · 콘텐츠 ${contents.updated || meta.updated}`;
+$('#foot-ver').textContent = `자동 갱신 · 에이전트 ${characters.updated || meta.updated} · 콘텐츠 ${contents.updated || meta.updated} · 실전 조합 ${usage.updated || '준비 중'}`;
 
 route(true);
 loadImages().then(() => route(true));
