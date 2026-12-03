@@ -1559,6 +1559,35 @@
    "limited": true
   },
   {
+   "id": "sunbringer",
+   "gid": 1601,
+   "name": "태양을 가져온 자",
+   "nameEn": "Sunbringer",
+   "rank": "S",
+   "spec": "armorer",
+   "attr": "fire",
+   "faction": "roscaelifer",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "defense",
+     "armorer"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "리더의 증표",
+    "cond": "파티에 [격파] 캐릭터, [방어] 캐릭터 혹은 다른 [단조] 캐릭터 존재 시 발동:",
+    "desc": "전투 진입 시, 혹은 태양을 가져온 자가 임의의 [강화 특수 스킬], [일반 공격: 깃발을 든 자·모인 칼날], [콤보 스킬], [대시 공격: 원정·그림자 영역 급습] 시전 시, 파티 내 모든 [단조] 에이전트가  상태에 진입한다. [하나의 소원] 상태에서는 가 25% 증가한다. 지속 시간: 45초, [하나의 소원] 상태에 다시 진입하면 지속 시간이 새로고침된다."
+   },
+   "icon": "IconRoleCircle1601",
+   "ver": "3.5",
+   "limited": true
+  },
+  {
    "id": "claret",
    "gid": 1611,
    "name": "클라렛",
@@ -1671,37 +1700,6 @@
    "limited": true
   },
   {
-   "id": "sunbringer",
-   "gid": 1601,
-   "name": "태양을 가져온 자",
-   "nameEn": "Sunbringer",
-   "rank": "S",
-   "spec": "armorer",
-   "attr": "fire",
-   "subName": "요원",
-   "faction": "roscaelifer",
-   "parry": true,
-   "syn": {
-    "attr": false,
-    "faction": false,
-    "specs": [
-     "stun",
-     "defense",
-     "armorer"
-    ],
-    "parry": false
-   },
-   "aa": {
-    "name": "리더의 증표",
-    "cond": "파티에 [격파] 캐릭터, [방어] 캐릭터 혹은 다른 [단조] 캐릭터 존재 시 발동:",
-    "desc": "전투 진입 시, 혹은 태양을 가져온 자가 임의의 [강화 특수 스킬], [일반 공격: 깃발을 든 자·모인 칼날], [콤보 스킬], [대시 공격: 원정·그림자 영역 급습] 시전 시, 파티 내 모든 [단조] 에이전트가  상태에 진입한다. [하나의 소원] 상태에서는 가 25% 증가한다. 지속 시간: 45초, [하나의 소원] 상태에 다시 진입하면 지속 시간이 새로고침된다."
-   },
-   "icon": "IconRoleCircle1601",
-   "ver": "3.5",
-   "upcoming": true,
-   "limited": true
-  },
-  {
    "id": "kafka",
    "gid": 1651,
    "name": "카프카",
@@ -1709,7 +1707,7 @@
    "rank": "S",
    "spec": "anomaly",
    "attr": "electric",
-   "faction": "unknownrealm",
+   "faction": "unknown",
    "parry": true,
    "syn": {
     "attr": false,
@@ -1727,7 +1725,6 @@
    },
    "icon": "IconRoleCircle1651",
    "ver": "3.5",
-   "upcoming": true,
    "limited": true
   },
   {
@@ -1738,7 +1735,7 @@
    "rank": "S",
    "spec": "defense",
    "attr": "ether",
-   "faction": "unknownrealm",
+   "faction": "unknown",
    "parry": true,
    "syn": {
     "attr": false,
@@ -1751,12 +1748,11 @@
    },
    "aa": {
     "name": "강음 공진",
-    "cond": "파티에 [단조] 혹은 [격파] 캐릭터가 있을 때 발동:",
+    "cond": "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:",
     "desc": "전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
    },
    "icon": "IconRoleCircle1661",
    "ver": "3.5",
-   "upcoming": true,
    "limited": true
   },
   {
@@ -1821,5 +1817,5 @@
    "kr-tier"
   ]
  },
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
