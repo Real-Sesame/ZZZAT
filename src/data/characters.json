@@ -1783,6 +1783,36 @@
    "ver": "3.5",
    "upcoming": true,
    "limited": true
+  },
+  {
+   "id": "agent1691",
+   "gid": 1691,
+   "name": "신규 에이전트 1691(이름 미정)",
+   "nameEn": "Unannounced 1691",
+   "rank": "S",
+   "spec": "rupture",
+   "attr": "ice",
+   "faction": "campridutimes",
+   "parry": true,
+   "syn": {
+    "attr": false,
+    "faction": false,
+    "specs": [
+     "stun",
+     "support",
+     "defense"
+    ],
+    "parry": false
+   },
+   "aa": {
+    "name": "",
+    "cond": "",
+    "desc": ""
+   },
+   "icon": "IconRoleCircle1691",
+   "ver": "?",
+   "upcoming": true,
+   "limited": true
   }
  ],
  "starborn": {
@@ -1817,5 +1847,5 @@
    "kr-tier"
   ]
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-05"
 }

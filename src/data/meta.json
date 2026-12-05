@@ -188,6 +188,11 @@
       "en": "Unknown Realm"
     },
     {
+      "id": "campridutimes",
+      "name": "CampRiduTimes",
+      "en": "CampRiduTimes"
+    },
+    {
       "id": "unknown",
       "name": "미확인",
       "en": "Unknown"
