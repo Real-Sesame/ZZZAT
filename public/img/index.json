@@ -1,6 +1,8 @@
 {
  "updated": "2026-12-05",
  "agents": {
+  "agent1671": "img/agents/agent1671.webp",
+  "agent1691": "img/agents/agent1691.webp",
   "alice": "img/agents/alice.webp",
   "anby": "img/agents/anby.webp",
   "anby0": "img/agents/anby0.webp",
