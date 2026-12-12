@@ -1796,11 +1796,10 @@
    "parry": true,
    "syn": {
     "attr": false,
-    "faction": false,
+    "faction": true,
     "specs": [
      "stun",
-     "support",
-     "defense"
+     "support"
     ],
     "parry": false
    },
@@ -1847,5 +1846,5 @@
    "kr-tier"
   ]
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }
