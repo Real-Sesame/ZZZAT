@@ -1769,8 +1769,7 @@
     "attr": false,
     "faction": true,
     "specs": [
-     "attack",
-     "stun"
+     "attack"
     ],
     "parry": false
    },
