@@ -1345,7 +1345,7 @@
    "spec": "attack",
    "attr": "electric",
    "faction": "publicsec",
-   "parry": false,
+   "parry": true,
    "syn": {
     "attr": true,
     "faction": false,
@@ -1845,5 +1845,5 @@
    "kr-tier"
   ]
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
